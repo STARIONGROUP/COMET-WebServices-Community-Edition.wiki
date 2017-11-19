@@ -10,3 +10,4 @@ The CDP4 Web Serviceces are available in 2 flavors: The **Community Edition** an
 | Time Travel | x | x | Access a complete data set at specified moment in time
 | Database authentication | x | x | Basic Authentication using the CDP4 database for password matching
 | LDAP |  | x | Basic Authentication using LDAP for password matching
+| Support |  | x | Support from the Concurrent Design & Engineering team, including training, certification, and first, second and third line support.
