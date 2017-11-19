@@ -15,7 +15,3 @@
 ## Integration Test
 
 ## Configuration Control
-
-## Other Links
-
-## Code Contributions
