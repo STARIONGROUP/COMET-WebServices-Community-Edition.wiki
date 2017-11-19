@@ -1,0 +1,1 @@
+The easiest way to deploy the CDP4 Services Community Edition is to make use of Docker
