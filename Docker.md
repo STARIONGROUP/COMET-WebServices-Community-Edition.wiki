@@ -1,1 +1,1 @@
-The easiest way to deploy the CDP4 Services Community Edition is to make use of Docker
+The easiest way to deploy the CDP4 Services Community Edition is to make use of Docker. The [RHEA Group | https://www.rheagroup.com] maintains multiple docker images on [Docker Hub | https://hub.docker.com/u/rheagroup/]
