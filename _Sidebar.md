@@ -10,7 +10,7 @@
 5. [[CDP4-ORM]]
 6. [[CDP4Webservices.API]]
 7. [[Authentication]]
-  - [[Database Authentication]]
-  - [[LDAP Authentication]]
+    - [[Database Authentication]]
+    - [[LDAP Authentication]]
 
 ## Integration Test
