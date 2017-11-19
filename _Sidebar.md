@@ -1,18 +1,16 @@
 ## Introduction
-* [[Introduction]]
+1. [[Introduction]]
 
 ## Deployment
-* [[Docker]]
-* [[Ubuntu]]
+2. [[Docker]]
+3. [[Ubuntu]]
 
 ## Architecture
-* [[CDP4-SDK]]
-* [[CDP4-ORM]]
-* [[CDP4Webservices.API]]
-* [[Authentication]]
+4. [[CDP4-SDK]]
+5. [[CDP4-ORM]]
+6. [[CDP4Webservices.API]]
+7. [[Authentication]]
   - [[Database Authentication]]
   - [[LDAP Authentication]]
 
 ## Integration Test
-
-## Configuration Control
