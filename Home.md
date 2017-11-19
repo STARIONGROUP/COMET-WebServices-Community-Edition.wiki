@@ -29,3 +29,7 @@ The [[RHEA Group|https://www.rheagroup.com]] also provides the [[CDP4 Web Servic
 * [[Getting the source code]]
 
 ## Other Links
+
+* [[RHEA Group|https://www.rheagroup.com/cdp]]
+* [[ECSS-E-TM-10-25 on Wikipedia|https://en.wikipedia.org/wiki/ECSS-E-TM-10-25A]]
+* [[ESA CDF|http://www.esa.int/Our_Activities/Space_Engineering_Technology/CDF]]
