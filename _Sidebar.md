@@ -14,7 +14,7 @@
 
 ## Integration Test
 
-## Configuration
+## Configuration Control
 
 ## Other Links
 
