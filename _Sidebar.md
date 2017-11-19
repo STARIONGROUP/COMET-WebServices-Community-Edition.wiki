@@ -1,8 +1,8 @@
 ## Introduction
 
 ## Deployment
-* [Docker]
-* [Ubuntu]
+* [[Docker]]
+* [[Ubuntu]]
 
 ## Architecture
 * [[CDP4-SDK]]
