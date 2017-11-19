@@ -1,4 +1,4 @@
-## Introduction
+## What is the CDP4-WebServices-Community-Edition
 
 The CDP4 is the [[RHEA Group|https://www.rheagroup.com]] Concurrent Design Solution that allows a team of engineers to perform Concurrent Design. Concurrent Design is a methodology that is applied to the design of complex multidisciplinary systems. Concurrent Design is a design approach in which all design disciplines and stakeholders are brought together to create an integrated design in a collaborative way of working. The CDP4 is used to collaboratively create a design that is shared by means of a central repository that is the **single-source-of-truth**. The CDP4 Web Services function as the **single-source-of-truth** where all the relevant design information is stored and shared between the stakeholders.
 
