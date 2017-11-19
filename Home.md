@@ -11,7 +11,7 @@ The CDP4 Web services CE is developed using the [[CDP4-SDK Community Edition|htt
 
 ###  CDP4 Web Services Enterprise Edition
 
-The [[RHEA Group|https://www.rheagroup.com]] also provides the [[CDP4 Web Services Enterprise Edition|CDP4 Webservices Enterprise Edition]] which comes with commercial support and more features.
+The [[RHEA Group|https://www.rheagroup.com]] also provides the [[CDP4 Web Services Enterprise Edition|CDP4 Web Services Enterprise Edition]] which comes with commercial support and more features.
 
 ## Documentation
 
