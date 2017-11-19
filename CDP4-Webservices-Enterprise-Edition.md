@@ -1,6 +1,6 @@
 ## Features
 
-The CDP4 Web Serviceces are available in 2 flavors: The **Community Edition** and the **Enterprise Edition*. The Community Edition is made freely available with an **AGPL** license while the Enterprise Edition is sold with a commercial license. The following table lists the features that are available in both versions:
+The CDP4 Web Serviceces are available in 2 flavors: The **Community Edition** and the **Enterprise Edition**. The Community Edition is made freely available with an **AGPL** license while the Enterprise Edition is sold with a commercial license. The following table lists the features that are available in both versions:
 
 | Features      | Community Edition | Enterprise Edition | Description |
 | ------------- |:-----------------:| :-----------------:|-------------|
