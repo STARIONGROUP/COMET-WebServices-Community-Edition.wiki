@@ -8,4 +8,4 @@ Currently the CDP4 Web Services are implemented using the [[Nancy|https://nancy.
 
 ### PostgreSQL 10
 
-The CDP4 Web Services make use of [[PostgreSQL||https://www.postgresql.org/]] version 9.6.6 to store the data. PostgreSQL version 10 has recently been released. The database will be migrated to version 10.
+The CDP4 Web Services make use of [[PostgreSQL|https://www.postgresql.org]] version 9.6.6 to store the data. PostgreSQL version 10 has recently been released. The database will be migrated to version 10.
