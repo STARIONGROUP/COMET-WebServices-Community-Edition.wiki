@@ -7,7 +7,10 @@ The CDP4 is the [[RHEA Group|https://www.rheagroup.com]] Concurrent Design Solut
 The CDP4 Web services CE is an implementation of [[ECSS-E-TM-10-25A|http://ecss.nl/hbstms/ecss-e-tm-10-25a-engineering-design-model-data-exchange-cdf-20-october-2010/]] Annex A and Annex C. ECSS-E-TM-10-25A is a Technical Memorandum under the E-10 System engineering branch in the [[ECSS|http://ecss.nl/]] series of standards, handbooks and technical memoranda. ECSS-E-TM-10-25 facilitates and promotes common data definitions and exchange among organisations, which are interested to collaborate on concurrent design, sharing analysis and design outputs and related reviews. This comprises a system decomposition up to equipment level and related standard lists of parameters and disciplines. Further it provides the starting point of the space system life cycle defining the parameter sets required to cover all project phases, although the present Technical Memorandum only addresses Phases 0, A and B1.
 
 ###  CDP4-SDK
-The CDP4 Web services CE is developed using the [[CDP4-SDK Community Edition|https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition]]. The SDK contains multiple libraries that are each packaged as a nuget and avaialble from [[nuget.org|https://www.nuget.org/packages?q=cdp]]. The CDP4 Web services run on [[Ubuntu|https://www.ubuntu.com/]] using [[Mono|http://www.mono-project.com/]].
+
+The CDP4 Web services CE is developed using the [[CDP4-SDK Community Edition|https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition]]. The SDK contains multiple libraries that are each packaged as a nuget and avaialble from [[nuget.org|https://www.nuget.org/packages?q=cdp]]. The CDP4-SDK is also available as [Enterprise Edition](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/CDP4-SDK-Enterprise-Edition).
+
+The CDP4 Web services run on [[Ubuntu|https://www.ubuntu.com/]] using [[Mono|http://www.mono-project.com/]].
 
 ###  CDP4 Web Services Enterprise Edition
 
