@@ -1,0 +1,38 @@
+# PostgreSQL
+
+The CDP4 Datastore is built using the [[PostgreSQL|https://www.postgresql.org] relational database. PostgreSQL is a powerful, open source object-relational database system. It has more than 15 years of active development and a proven architecture that has earned it a strong reputation for reliability, data integrity, and correctness. It runs on all major operating systems, including Linux, UNIX (AIX, BSD, HP-UX, macOS, Solaris), and Windows. It is fully ACID compliant, has full support for foreign keys, joins, views, triggers, and stored procedures (in multiple languages). It includes most SQL:2008 data types, including INTEGER, NUMERIC, BOOLEAN, CHAR, VARCHAR, DATE, INTERVAL, and TIMESTAMP.
+
+> CDP4 is supported on PostgreSQL version 9.6.6
+
+An enterprise class database, PostgreSQL boasts sophisticated features such as Multi-Version Concurrency Control (MVCC), point in time recovery, tablespaces, asynchronous replication, nested transactions (savepoints), online/hot backups, a sophisticated query planner/optimizer, and write ahead logging for fault tolerance. It supports international character sets, multibyte character encodings, Unicode, and it is locale-aware for sorting, case-sensitivity, and formatting. It is highly scalable both in the sheer quantity of data it can manage and in the number of concurrent users it can accommodate. There are active PostgreSQL instances in production environments that manage many terabytes of data, as well as clusters managing petabytes. Some general PostgreSQL limits are included in the table below:
+
+| Limit | Value |
+| - | - |
+| Maximum Database Size | Unlimited |
+| Maximum Table Size | 32 TB |
+| Maximum Row Size | 1.6 TB |
+| Maximum Field Size | 1 GB |
+| Maximum Rows per Table | Unlimited |
+| Maximum Columns per Table | 250 - 1600 depending on column types |
+| Maximum Indexes per Table | Unlimited |
+
+> These details have been taken from the [[PostgreSQL Aout page|https://www.postgresql.org/about/]]. The many enterprise level features and virtually unlimited storage capability have led RHEA to select this RDBMS as datastore for the CDP4. RHEA has relied on PostgreSQL for many years, the CDP3 relies on PostgreSQL as well.
+
+# Database Structure
+
+The CDP4 makes use of 3 databases in the PostgreSQL cluster:
+  - cdp4server
+  - cdp4serverrestore
+  - cdp4manage
+
+## cdp4server
+
+All the active data of the CDP4 is stored in the **cdp4server** database.
+
+## cdp4serverrestore
+
+> More information coming soon
+
+## cdp4manage
+
+> More information coming soon

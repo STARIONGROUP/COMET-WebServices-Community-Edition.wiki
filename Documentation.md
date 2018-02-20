@@ -9,7 +9,7 @@
 4. [[CDP4-SDK]]
 5. [[CDP4-ORM]]
 6. [[CDP4Webservices.API]]
-7. [[Authentication]]
+7. [[Authentication-Authorization]]
     - [[Database Authentication]]
     - [[LDAP Authentication]]
 
