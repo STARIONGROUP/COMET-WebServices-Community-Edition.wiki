@@ -186,7 +186,7 @@ cdp4@ubuntu:~$ sudo sed -i 's/POSTGRESPORT/5432/g' /opt/cdp4/midtier/nancyfx/con
 
 Download the initscript and move it to the `/etc/init.d` folder:
 
-
+```
 cdp4@ubuntu:~$ wget https://raw.githubusercontent.com/RHEAGROUP/CDP4-WebServices-Community-Edition/master/scripts/cdp4-web-services
 ```
 
