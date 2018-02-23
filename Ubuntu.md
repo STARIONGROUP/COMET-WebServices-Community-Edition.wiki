@@ -14,7 +14,7 @@ The following high-level steps need to be executed to install a CDP4 Server
 * install ssh and wget
 * install PostgreSQL 9.6
 * install mono
-* install nginx and certbot
+* install nginx
 * initialize the PostgreSQL 9.6 cluster
 * deploy the CDP4 WebServices
 * Configure nginx
@@ -87,7 +87,7 @@ cdp4@ubuntu:~$ sudo apt-get install mono-complete
 
 ```
 
-## Nginx and Lets's Encrypt
+## Nginx
 
 Nginx is an HTTP and reverse proxy server. Multiple instances of the CDP4 Web Services can be deployed on one Ubuntu box. The `proxy_pass` derictive is used to route traffic intended for a specific hostname to be routed to the proper instance of the CDP4 Web Services. Nginx should also be used to wrap the CDP4 Services with SSL, use [[Lets's Encrypt|https://letsencrypt.org]] to get free trusted certificates.
 
@@ -96,16 +96,6 @@ Install Nginx
 ```
 cdp4@ubuntu:~$ sudo apt-get install nginx
 
-```
-
-Install `Certbot`, an easy-to-use automatic client that fetches and deploys SSL/TLS certificates for your webserver, to acquire SSL/TLS certificates from [[Lets's Encrypt|https://letsencrypt.org]].
-
-```
-cdp4@ubuntu:~$ sudo apt-get update
-cdp4@ubuntu:~$ sudo apt-get install software-properties-common
-cdp4@ubuntu:~$ sudo add-apt-repository ppa:certbot/certbot
-cdp4@ubuntu:~$ sudo apt-get update
-cdp4@ubuntu:~$ sudo apt-get install python-certbot-nginx 
 ```
 
 ## Initialize the CDP4 Database cluster
@@ -236,7 +226,7 @@ To verify that the CDP4 Web Services are running and can connect to the CDP4 Web
 cdp4@ubuntu:~$ wget --user=admin --password=pass http://localhost:5000/SiteDirectory
 ```
 
-This will save the `SiteDirectory` object as a [[JSON}http://json.org]] file. You can inspect the contents of the file using `cat`.
+This will save the `SiteDirectory` object as a [[JSON|http://json.org]] file. You can inspect the contents of the file using `cat`.
 
 ```
 cdp4@ubuntu:~$ cat SiteDirectory
@@ -305,5 +295,16 @@ The last step is to clean up the files that were downloaded and are no longer ne
 ```
 cdp4@ubuntu:~$ rm cdp4server.sql
 cdp4@ubuntu:~$ rm CDP4WebServices-1.0.0.zip
+```
 
+## SSL and Certbot
+
+Install `Certbot`, an easy-to-use automatic client that fetches and deploys SSL/TLS certificates for your webserver, to acquire SSL/TLS certificates from [[Lets's Encrypt|https://letsencrypt.org]].
+
+```
+cdp4@ubuntu:~$ sudo apt-get update
+cdp4@ubuntu:~$ sudo apt-get install software-properties-common
+cdp4@ubuntu:~$ sudo add-apt-repository ppa:certbot/certbot
+cdp4@ubuntu:~$ sudo apt-get update
+cdp4@ubuntu:~$ sudo apt-get install python-certbot-nginx 
 ```
