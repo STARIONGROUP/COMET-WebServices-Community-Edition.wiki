@@ -256,6 +256,7 @@ To configure nginx, download the configuration file and update the settings base
 
 ```
 cdp4@ubuntu:~$ wget https://raw.githubusercontent.com/RHEAGROUP/CDP4-WebServices-Community-Edition/master/scripts/nginx --output-document=cdp4-web-services-host
+```
 
 If your server has a hostname replace the SERVERNAME token in the nginx config file with that hostname. Otherwise use the below script to put the IP Address of your server in it's place
 
