@@ -2,20 +2,22 @@
 1. [[Introduction]]
 
 ## Deployment
-2. [[Docker]]
-3. [[Ubuntu]]
+1. [[Docker]]
+1. [[Ubuntu]]
+1. [[CentOS]]
+1. [[openSUSE]]
 
 ## Architecture
-4. [[CDP4-SDK]]
-5. [[CDP4-ORM]]
-6. [[CDP4Webservices.API]]
-7. [[Authentication]]
+1. [[CDP4-SDK]]
+1. [[CDP4-ORM]]
+1. [[CDP4Webservices.API]]
+1. [[Authentication]]
     - [[Database Authentication]]
     - [[LDAP Authentication]]
 
 ## Integration Test
-8. [[Integration Test Suite]]
+1. [[Integration Test Suite]]
 
 ## Roadmap
-9. [[Roadmap]]
+1. [[Roadmap]]
 

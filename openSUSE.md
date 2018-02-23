@@ -1,0 +1,1 @@
+> openSUSE Installation instructions coming soon
