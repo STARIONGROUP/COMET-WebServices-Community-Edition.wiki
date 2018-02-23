@@ -182,10 +182,11 @@ The configuration file, called `config.json`, needs to be updated to reflect the
 ```
 cdp4@ubuntu:~$ sudo sed -i 's/HOSTNAMEOFTHEDATABASE/127.0.0.1/g' /opt/cdp4/midtier/nancyfx/config.json
 cdp4@ubuntu:~$ sudo sed -i 's/POSTGRESPORT/5432/g' /opt/cdp4/midtier/nancyfx/config.json
+```
 
 Download the initscript and move it to the `/etc/init.d` folder:
 
-```
+
 cdp4@ubuntu:~$ wget https://raw.githubusercontent.com/RHEAGROUP/CDP4-WebServices-Community-Edition/master/scripts/cdp4-web-services
 ```
 
