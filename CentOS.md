@@ -1,5 +1,3 @@
-> DISCLAIMER: THESE INSTRUCTIONS ARE A WORK IN PROGRESS. THE NGINX CONFIGURATION IS INCOMPLETE AND WILL CURRENTLY FAIL
-
 # CentOS Installation Guide
 
 The CDP4 Server, a combination of the CDP4 Web Services and the CDP4 Database, can be deployed on CentOS. The following CentOS versions have been tested and are therefore supported:
@@ -214,41 +212,28 @@ The output should look like the following:
 
 ## Configure nginx
 
-To configure nginx, download the configuration file and update the settings based on the current configuration
+SELinux may be configured to prevent any connection, this needs to be enabled. Run the following command:
 
 ```
-cdp4@centos:~$ wget https://raw.githubusercontent.com/RHEAGROUP/CDP4-WebServices-Community-Edition/master/scripts/nginx --output-document=cdp4-web-services-host
+cdp4@centos:~$ sudo setsebool -P httpd_can_network_connect true
 ```
 
-Replace the SERVERNAME token in the nginx config file with the hostname of the CentOS box. In case this box does not have a domain name then replace the SERVERNAME with the IP Addres.
-
-Now update the ROOTPATH token with the location where the CDP4 Web Services are installed, in our case this is `/opt/cdp4/midtier/nancyfx`. Update the PROXYPASS token with the `Url` and `Port` that the installed CDP4 Web Services are listening on, in our case this is `http://127.0.0.1:5000`.
-
-```
-cdp4@centos:~$ sed -i 's/ROOTPATH/\/opt\/cdp4\/midtier\/nancyfx/g' cdp4-web-services-host
-cdp4@centos:~$ sed -i 's/PROXYPASS/http:\/\/127.0.0.1:5000/g' cdp4-web-services-host
-```
-
-Set up the directory where server blocks will be stored in, as well as the directory that tells Nginx that a server block is ready to serve to visitors. The sites-available directory will keep all the server block files, while the sites-enabled directory will hold symbolic links to server blocks that we want to publish.
+Update the nginx configuration with the following server section:
+  - replace the `SERVERNAME` token with the ip-addres or hostname of the server
+  - replade the `ROOTPATH` token with the path to the CDP4 Web Services installation: /opt/cdp4/midtier/nancyfx
+  - replace the `PROXYPASS` token with the ip and port the CDP4 Web Services are listening: http://127.0.0.1:5000
 
 ```
-cdp4@centos:~$ sudo mkdir /etc/nginx/sites-available
-cdp4@centos:~$ sudo mkdir /etc/nginx/sites-enabled
-```
+server {
+        listen 80;
+        server_name SERVERNAME;
+        root ROOTPATH;
 
-Edit the Nginx's main configuration file,, `/etc/nginx/nginx.conf`, and add a line declaring an optional directory for additional configuration files in the `http {}` block:
+        location / {
+                proxy_pass PROXYPASS;
+        }
+    }
 
-```
-include /etc/nginx/sites-enabled/*.conf;
-server_names_hash_bucket_size 64;
-```
-
-Move the nginx file to the following location: `/etc/nginx/sites-available/` and create a symbolic link to the `enabled` folder. This will make sure it is picked-up by nginx.
-
-```
-cdp4@centos:~$ sudo mv cdp4-web-services-host /etc/nginx/sites-available/
-cdp4@centos:~$ sudo chown 0.0 /etc/nginx/sites-available/cdp4-web-services-host
-cdp4@centos:~$ sudo ln -s /etc/nginx/sites-available/cdp4-web-services-host /etc/nginx/sites-enabled/cdp4-web-services-host
 ```
 
 Verify that the nginx configuration has no errors
@@ -265,7 +250,7 @@ cdp4@centos:~$ sudo service nginx reload
 
 The CDP4 Web Services should not be available via the web browser of a device connected to the same network as the CDP4 Web Services are. Navigate to the following url `http://SERVERNAME/SiteDirectory`. You should be prompted for a username and password. The same username and password apply: `admin` and `pass`. The same JSON content should be displayed in the browser as was downloaded in the earlier using `wget` on the linux box hosting the CDP4 Web Services.
 
-Provided the CDP4 Web Services have been installed on a linux box that is exposed to the public internet, it is now possible to install an [[Lets's Encrypt|https://letsencrypt.org]] SSL certificate. 
+Provided the CDP4 Web Services have been installed on a linux box that is exposed to the public internet, it is now possible to install an [[Lets's Encrypt|https://letsencrypt.org]] SSL certificate.
 
 > It is recommended to always make use of nginx with SSL to expose the CDP4 Web Services. The CDP4 Web Services makes use of Basic Authentication, the username and password are transmitten only encoded as a base64 string.
 
@@ -280,7 +265,3 @@ cdp4@centos:~$ rm CDP4WebServices-1.0.0.zip
 ## SSL and Certbot
 
 Install `Certbot`, an easy-to-use automatic client that fetches and deploys SSL/TLS certificates for your webserver, to acquire SSL/TLS certificates from [[Lets's Encrypt|https://letsencrypt.org]].
-
-```
-cdp4@centos:~$
-```
