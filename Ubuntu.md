@@ -5,13 +5,13 @@ The CDP4 Server, a combination of the CDP4 Web Services and the CDP4 Database, c
   - 14.04.5 LTS (Trusty Tahr)
   - 16.04.3 LTS (Xenial Xerus)
 
- Other versions may work as well. If you have successfully deployed the CDP4 Web Services on another version of Ubuntu, or other OS, feel free to update this page. 
- 
- > These installation instructions are the same for all supported versions of Ubuntu, unless specified otherwise.
+Other versions may work as well. If you have successfully deployed the CDP4 Web Services on another version of Ubuntu, or other OS, feel free to update this page.
+
+> These installation instructions are the same for all supported versions of Ubuntu, unless specified otherwise.
 
 The following high-level steps need to be executed to install a CDP4 Server
 
-* install ssh and wget
+* install ssh, wget and unzip
 * install PostgreSQL 9.6
 * install mono
 * install nginx
@@ -23,22 +23,10 @@ One Ubuntu box can host multiple CDP4 Servers. Make use of nginx to act as rever
 
 ## SSH, wget and unzip
 
-Make sure that SSH is installed so the configiration of the box does not need to be done on the console of the box itself, but via [[putty|https://www.putty.org/]].
+Make sure that `SSH` is installed so the configiration of the box does not need to be done on the console of the box itself, but via [[putty|https://www.putty.org/]]. Install `wget` to import the PostgreSQL repository signing key and dowload the CDP4 Web Services package. Install `unzip` the unzip the CDP4 Web Services pacakge.
 
 ```
-cdp4@ubuntu:~$ sudo apt-get install ssh
-```
-
-Install `wget` to Import the PostgreSQL repository signing key:
-
-```
-cdp4@ubuntu:~$ sudo apt-get install wget
-```
-
-Install `unzip` to unzip the CDP4 Web Services package
-
-```
-cdp4@ubuntu:~$ sudo apt-get install unzip
+cdp4@ubuntu:~$ sudo apt-get install ssh wget unzip
 ```
 
 ## PostgreSQL 9.6
@@ -84,7 +72,6 @@ Install Mono
 
 ```
 cdp4@ubuntu:~$ sudo apt-get install mono-complete
-
 ```
 
 ## Nginx
@@ -248,7 +235,9 @@ To configure nginx, download the configuration file and update the settings base
 cdp4@ubuntu:~$ wget https://raw.githubusercontent.com/RHEAGROUP/CDP4-WebServices-Community-Edition/master/scripts/nginx --output-document=cdp4-web-services-host
 ```
 
-If your server has a hostname replace the SERVERNAME token in the nginx config file with that hostname. Otherwise use the below script to put the IP Address of your server in it's place
+If your server has a hostname replace the SERVERNAME token in the nginx config file with that hostname. Otherwise use the below script to put the IP Address of your server in it's place. This script assumes the name of the targeted network card is alled `eth0`.
+
+> On Ubuntu 16.04 `eth0` may be called `ens33`. Update the script accordingly.
 
 ```
 cdp4@ubuntu:~$ SERVERNAME=`ifconfig eth0 2>/dev/null|awk '/inet addr:/ {print $2}'|sed 's/addr://'`
