@@ -195,10 +195,10 @@ cdp4@ubuntu:~$ cd
 The `cdp4server` supports the following commands:
 
 ```
-service cdp4server start
-service cdp4server stop
-service cdp4server restart
-service cdp4server status
+service cdp4-web-services start
+service cdp4-web-services stop
+service cdp4-web-services restart
+service cdp4-web-services status
 ```
 
 Start the CDP4 Web Services with the following command:
