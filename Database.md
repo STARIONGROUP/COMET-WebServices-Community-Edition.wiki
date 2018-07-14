@@ -25,6 +25,18 @@ The CDP4 makes use of 3 databases in the PostgreSQL cluster:
   - cdp4serverrestore
   - cdp4manage
 
+## design principles
+
+> More information coming soon
+
+  - inheritance
+  - value properties - HSTORE
+  - one-to-many
+  - many-to-many
+  - transaction safe
+  - caching tables
+  - temporal data
+
 ## cdp4server
 
 All the active data of the CDP4 is stored in the **cdp4server** database.

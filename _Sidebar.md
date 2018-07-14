@@ -9,6 +9,7 @@
 
 ## Architecture
 1. [[CDP4-SDK]]
+1. [[Bootstrapper]]
 1. [[CDP4-ORM]]
 1. [[CDP4Webservices.API]]
 1. [[Authentication]]
