@@ -105,7 +105,9 @@ Download the `cdp4server.sql` file and initialize the CDP4 Database.
 ```
 cdp4@centos:~$ wget https://raw.githubusercontent.com/RHEAGROUP/CDP4-Docker/master/cdp4-database-community-edition/cdp4server.sql
 cdp4@centos:~$ sudo -i -u postgres psql -p 5432 < cdp4server.sql
+cdp4@centos:~$ sudo -i -u postgres psql -p 5432  -d cdp4server --command="VACUUM FULL;"
 ```
+
 > The PostgreSQL configuration for this cluster is located in `/var/lib/pgsql/9.6/data`. Please refer to the PostgreSQL [[documentation|https://www.postgresql.org/docs/9.6/static/runtime-config.html]] for further configuration of PostgreSQL.
 
 ## deploy the CDP4 WebServices

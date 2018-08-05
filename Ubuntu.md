@@ -115,6 +115,7 @@ Download the `cdp4server.sql` file and initialize the CDP4 Database.
 ```
 cdp4@ubuntu:~$ wget https://raw.githubusercontent.com/RHEAGROUP/CDP4-Docker/master/cdp4-database-community-edition/cdp4server.sql
 cdp4@ubuntu:~$ sudo -i -u postgres psql -p 5432 < cdp4server.sql
+cdp4@ubuntu:~$ sudo -i -u postgres psql -p 5432  -d cdp4server --command="VACUUM FULL;"
 ```
 
 > The PostgreSQL configuration for this cluster is located in `/etc/postgresql/9.6/cdp4/`. Please refer to the PostgreSQL [[documentation|https://www.postgresql.org/docs/9.6/static/runtime-config.html]] for further configuration of PostgreSQL.
