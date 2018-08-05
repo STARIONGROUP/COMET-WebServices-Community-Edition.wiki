@@ -26,6 +26,7 @@ One Ubuntu box can host multiple CDP4 Servers. Make use of nginx to act as rever
 Make sure that `SSH` is installed so the configiration of the box does not need to be done on the console of the box itself, but via [[putty|https://www.putty.org/]]. Install `wget` to import the PostgreSQL repository signing key and dowload the CDP4 Web Services package. Install `unzip` the unzip the CDP4 Web Services pacakge.
 
 ```
+cdp4@ubuntu:~$ sudo apt-get update
 cdp4@ubuntu:~$ sudo apt-get install ssh wget unzip
 ```
 
