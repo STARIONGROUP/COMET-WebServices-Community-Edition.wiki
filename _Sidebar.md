@@ -12,13 +12,16 @@
 1. [[Bootstrapper]]
 1. [[CDP4-ORM]]
 1. [[CDP4Webservices.API]]
-1. [[Authentication]]
+1. [[Authentication and Authorization|Authentication-Authorization]]
     - [[Database Authentication]]
     - [[LDAP Authentication]]
 
 ## Integration Test
 1. [[Integration Test Suite]]
 
+## Build and Release
+1. [[Build]]
+2. [[Dockerize]]
+
 ## Roadmap
 1. [[Roadmap]]
-
