@@ -134,7 +134,7 @@ The CDP4 Web Services can be deployed to the same linux box. The following table
 Download the latest version of the CDP4 Web Services from Github. Visit the [[releases page|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases]] to get the copy the Url of the latest version.
 
 ```
-cdp4@ubuntu:~$ wget https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases/download/1.0.8/CDP4WebServices-1.0.8.zip
+cdp4@ubuntu:~$ wget https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases/download/1.0.10/CDP4WebServices-1.0.10.zip
 ```
 
 Create the directory where the CDP4 Web Services will be deployed.
@@ -146,7 +146,7 @@ cdp4@ubuntu:~$ sudo mkdir -p /opt/cdp4/midtier/nancyfx
 Unzip the downloaded package to the installation directory:
 
 ```
-cdp4@ubuntu:~$ sudo unzip CDP4WebServices-1.0.8.zip -d /opt/cdp4/midtier/nancyfx/
+cdp4@ubuntu:~$ sudo unzip CDP4WebServices-1.0.10.zip -d /opt/cdp4/midtier/nancyfx/
 ```
 
 Create a daemon user that will run the CDP4 Web services, and make this user the owner of the CDP4 Web Services installation directory.
@@ -285,7 +285,7 @@ The last step is to clean up the files that were downloaded and are no longer ne
 
 ```
 cdp4@ubuntu:~$ rm cdp4server.sql
-cdp4@ubuntu:~$ rm CDP4WebServices-1.0.8.zip
+cdp4@ubuntu:~$ rm CDP4WebServices-1.0.10.zip
 ```
 
 ## SSL and Certbot
