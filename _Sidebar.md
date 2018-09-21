@@ -15,6 +15,7 @@
 1. [[Authentication and Authorization|Authentication-Authorization]]
     - [[Database Authentication]]
     - [[LDAP Authentication]]
+1. [[Migrations]]
 
 ## Integration Test
 1. [[Integration Test Suite]]
