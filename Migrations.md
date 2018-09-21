@@ -14,7 +14,7 @@ A specific naming schema is used for migration scripts. Hereafter is the regex d
 * **applicableDomain** defines the kind of partition that the script is applied on. Supported values are **SiteDirectory**, **EngineeringModel**, **Iteration** and **All**. The engine is responsible for executing scripts on all applicable partitions. If there are N Iterations partitions, the script shall be executed on all of them if the script targets "Iteration" partitions.
 * **migrationClass** is optional and defines what migration handler executes the script. The different handlers are described below. By default if the field is missing, the GenericMigration handler is used.
 * **date** The date the script was added
-* **version** indicates the version of the web-service the script was included and is important as the engine executes them in order from the oldest to the latest.
+* **version** indicates the version of the web-service the script was included and is important as the engine executes them in order from the oldest to the latest. **The version shall be unique**.
 * **name** is just a readable name that may indicate what the script is about.
 
 example: 
