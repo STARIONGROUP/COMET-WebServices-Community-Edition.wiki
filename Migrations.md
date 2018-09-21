@@ -35,4 +35,3 @@ This handler takes the script as input and applies it on all classes representin
 Any new handler may be created and shall derive from the MigrationBase class.
 
 
-
