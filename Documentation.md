@@ -6,6 +6,7 @@
 1. [[Ubuntu]]
 1. [[CentOS]]
 1. [[openSUSE]]
+1. [[Configuration]]
 
 ## Architecture
 1. [[CDP4-SDK]]
