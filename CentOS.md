@@ -110,6 +110,35 @@ cdp4@centos:~$ sudo -i -u postgres psql -p 5432  -d cdp4server --command="VACUUM
 
 > The PostgreSQL configuration for this cluster is located in `/var/lib/pgsql/9.6/data`. Please refer to the PostgreSQL [[documentation|https://www.postgresql.org/docs/9.6/static/runtime-config.html]] for further configuration of PostgreSQL.
 
+### VACUUM
+
+In order to keep the database fast and responsive, a frequent `VACUUM` is required. The CDP4 database keeps track of all changes made to the data in temporal history tables. These tables tend to become large and may slow the database down over time. A cronjob with the following `vacummdb` statements will keep the database clean:
+
+> use `sudo crontab -e` to edit the crontab
+
+```
+0 0 * * 1-6 su postgres -c "vacuumdb -d cdp4server --analyze"
+0 0 * * 7 su postgres -c "vacuumdb --full --analyze"
+```
+
+### Backups
+
+It is advisable to create backups of the CDP4 Database. Backups can be stored anywhere on the filesystem, but we like to keep the files close to the installation. Create a `backup` in the installation directory of the CDP4 and place the downloadscript in this directory.
+
+```
+cdp4@centos:~$ sudo mkdir -p /opt/cdp4/backtier/backup
+cdp4@centos:~$ wget https://raw.githubusercontent.com/RHEAGROUP/CDP4-WebServices-Community-Edition/master/scripts/cdp4-backup
+cdp4@centos:~$ sudo mv cdp4-backup /opt/cdp4/backtier/backup/
+cdp4@centos:~$ sudo chmod 700 /opt/cdp4/backtier/backup/cdp4-backup
+cdp4@centos:~$ sudo chown -R postgres:postgres /opt/cdp4/backtier/backup
+```
+
+Add cronjob that runs the backup script using the crontab command: `sudo crontab -e`
+
+```
+0 19 * * 1-5 /opt/cdp4/backtier/backup/cdp4-backup
+```
+
 ## deploy the CDP4 WebServices
 
 The CDP4 Web Services can be deployed to the same linux box. The following table presents the settings that need to be taken into account.
