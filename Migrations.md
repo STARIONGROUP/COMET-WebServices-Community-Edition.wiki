@@ -2,6 +2,11 @@
 The CDP4-Web Service has a migration engine that allows it to update the database with new sql scripts that are applied on top of the initial one. 
 The purpose of this page is to describe how it works and what the developer shall do to create other additional scripts to add features or fix bugs.
 
+# Runtime
+The system checks migrations at the startup of the Web server.
+It searches for migrations in the database ("SiteDirectory"."MigrationManagement") and runs migrations that are unknown.
+It updates the MigrationManagement table when migrating is finished, so we can be sure that a specific migration only runs once.
+
 # Scripts location and convention
 The scripts shall be added within the solution under **CDP4Orm.MigrationScript** as **Embedded resources**.
 The content of the file shall be compliant with postgresql version 9.6 and may or may not contain string that are replaced by the migration-script handler before execution (for instance the partition name).
