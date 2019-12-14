@@ -1,12 +1,13 @@
 ## Development Environment
 
-The CDP4 Services are developed using Visual Studio 2017. At the time of writing the team is using version 15.7.6. The CDP4 Webservices contain multiple projects that target multiple .NET Frameworks, the CDP4WebServer targets `net472`. `net472` is not yet a part of Visual Studio, the **.NET Framework 4.7.2 Developer pack** needs to be downloaded from the Microsoft website and installed. It is listed [here](https://www.microsoft.com/net/download), or can be downloaded directly from [here](https://www.microsoft.com/net/download/thank-you/net472-developer-pack).
+The CDP4 Services are developed using Visual Studio 2017 and Visual Studio 2019. The CDP4 Webservices contain multiple projects that target `net472`. `net472` is not yet a part of Visual Studio, the **.NET Framework 4.7.2 Developer pack** needs to be downloaded from the Microsoft website and installed. It is listed [here](https://www.microsoft.com/net/download), or can be downloaded directly from [here](https://www.microsoft.com/net/download/thank-you/net472-developer-pack).
 
 > It may be that the **.NET Framework 4.7.1 Developer pack** needs to be seperately installed as well.
 
 The following tools are used by the RHEA development team:
 
   - Visual Studio 2017 Professional (Community Edtion will work as well)
+  - Visual Studio 2019 Professional (Community Edtion will work as well)
   - Resharper Ultimate 2018.1.3 or later
   - Git Extensions
   - Docker
