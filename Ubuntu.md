@@ -334,7 +334,7 @@ cdp4@ubuntu:~$ sudo apt-get install python-certbot-nginx
 After the CDP4 Server has been installed, it may be that new versions are [released](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases) and that an upgrade is required. The update process is very simple:
 
   - stop the CDP4 Web Service: `cdp4@ubuntu:~$ service cdp4-web-services stop`
-  - Create a backup of your database; we hope you are doing this [frequently](###Backups)
+  - Create a backup of your database; we hope you are doing this [frequently](#Backups)
   - Download the latest [release](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases) of the CDP4 Web Services
   - Replace the files located in the `/opt/cdp4/midtier/nancyfx` folder (and subfolders) using the updated files from the distribution. You will need to replace the `.dll` and `.exe` files. Make sure you keep your configuration files, you will still need them.
   - start the CDP4 Web Service: `cdp4@ubuntu:~$ service cdp4-web-services start`
