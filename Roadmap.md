@@ -10,4 +10,4 @@ In order to benefit from .NET Core (preferably version 3.1) and the super fast [
 
 ### PostgreSQL 12
 
-The CDP4 Web Services make use of [[PostgreSQL|https://www.postgresql.org]] **version 9.6.x** to store the data. PostgreSQL version 12 is available, the CDP4 will be updated to be compatible with this version. Tthe goal is to be compatible with 9.6.x and greater to allow a seamless upgrade between PostgreSQL versions.
+The CDP4 Web Services make use of [[PostgreSQL|https://www.postgresql.org]] **version 9.6.x** to store the data. PostgreSQL version 12 is available. The code has been updated to be compatible with versions higher than 9.6 and preliminary tests have shown the CDP4 now to work with version 10, 11 and 12. Thorough testing is planned and we expect the next release of the CDP4 Services to be with PostgreSQL 12.

@@ -51,7 +51,7 @@ Install PostgreSQL package as well as the contributions package
 cdp4@ubuntu:~$ sudo apt-get install postgresql-9.6 postgresql-contrib-9.6
 ```
 
-By default a new PostgreSQL cluster, named `main` is installed. We will delete this cluster. In case you want to host multiple CDP4 Servers on one linux box we will deploy a cluster per CDP4 Server and provide it with a sensible `cdp4` name.
+By default, a new PostgreSQL cluster, named `main` is installed. We will delete this cluster. In case you want to host multiple CDP4 Servers on one Linux box we will deploy a cluster per CDP4 Server and provide it with a sensible `cdp4` name.
 
 ```
 cdp4@ubuntu:~$ sudo pg_dropcluster --stop 9.6 main
@@ -59,7 +59,7 @@ cdp4@ubuntu:~$ sudo pg_dropcluster --stop 9.6 main
 
 ## Mono
 
-[[Mono|http://www.mono-project.com/]] is an open source implementation of Microsoft's .NET Framework based on the ECMA standards for C# and the Common Language Runtime. The CDP4 Web Services are develop using C# and therefore need Mono to run on Linux. The installation instructions are taken from the Mono project [[download|http://www.mono-project.com/download/stable/#download-lin]] instructions.
+[[Mono|http://www.mono-project.com/]] is an open source implementation of Microsoft's .NET Framework based on the ECMA standards for C# and the Common Language Runtime. The CDP4 Web Services are developed using C# and therefore need Mono to run on Linux. The installation instructions are taken from the Mono project [[download|http://www.mono-project.com/download/stable/#download-lin]] instructions.
 
 First add the Mono repository to your system 
 
@@ -77,7 +77,7 @@ cdp4@ubuntu:~$ sudo apt-get install mono-complete
 
 ## Nginx
 
-Nginx is an HTTP and reverse proxy server. Multiple instances of the CDP4 Web Services can be deployed on one Ubuntu box. The `proxy_pass` derictive is used to route traffic intended for a specific hostname to be routed to the proper instance of the CDP4 Web Services. Nginx should also be used to wrap the CDP4 Services with SSL, use [[Lets's Encrypt|https://letsencrypt.org]] to get free trusted certificates.
+Nginx is an HTTP and reverse proxy server. Multiple instances of the CDP4 Web Services can be deployed on one Ubuntu box. The `proxy_pass` directive is used to route traffic intended for a specific hostname to be routed to the proper instance of the CDP4 Web Services. Nginx should also be used to wrap the CDP4 Services with SSL, use [[Let's Encrypt|https://letsencrypt.org]] to get free trusted certificates.
 
 Install Nginx
 
@@ -88,7 +88,7 @@ cdp4@ubuntu:~$ sudo apt-get install nginx
 
 ## Initialize the CDP4 Database cluster
 
-Multiple versions of PostgreSQL can be installed on the same box. Mulitple PostgreSQL clusters can be instantiated on the same box as well. In order to distinguish the different PostgreSQL clusters that are deployed on a server they are given a `name` and are exposed a specific `port`. The default port for PostgreSQL is port 5432.
+Multiple versions of PostgreSQL can be installed on the same box. Multiple PostgreSQL clusters can be instantiated on the same box as well. In order to distinguish the different PostgreSQL clusters that are deployed on a server they are given a `name` and are exposed a specific `port`. The default port for PostgreSQL is port 5432.
 
 Initialize the CDP4 Database cluster with the following settings:
 
@@ -133,7 +133,7 @@ In order to keep the database fast and responsive, a frequent `VACUUM` is requir
 
 ### Backups
 
-It is advisable to create backups of the CDP4 Database. Backups can be stored anywhere on the filesystem, but we like to keep the files close to the installation. Create a `backup` in the installation directory of the CDP4 and place the downloadscript in this directory.
+It is advisable to create backups of the CDP4 Database. Backups can be stored anywhere on the file system, but we like to keep the files close to the installation. Create a `backup` in the installation directory of the CDP4 and place the backup script in this directory.
 
 ```
 cdp4@ubuntu:~$ sudo mkdir -p /opt/cdp4/backtier/backup
@@ -143,7 +143,7 @@ cdp4@ubuntu:~$ sudo chmod 700 /opt/cdp4/backtier/backup/cdp4-backup
 cdp4@ubuntu:~$ sudo chown -R postgres:postgres /opt/cdp4/backtier/backup
 ```
 
-Add cronjob that runs the backup script using the crontab command: `sudo crontab -e`
+Add a cronjob that runs the backup script using the crontab command: `sudo crontab -e`
 
 ```
 0 19 * * 1-5 /opt/cdp4/backtier/backup/cdp4-backup
@@ -151,19 +151,19 @@ Add cronjob that runs the backup script using the crontab command: `sudo crontab
 
 ## deploy the CDP4 WebServices
 
-The CDP4 Web Services can be deployed to the same linux box. The following table presents the settings that need to be taken into account.
+The CDP4 Web Services can be deployed to the same Linux box. The following table presents the settings that need to be taken into account.
 
 | Setting    | Value     |
 | ---------- | --------- |
 | name       | cdp4      |
 | location   | /opt/cdp4/midtier/nancyfx |
-| linux user | cdp4_host |
+| Linux user | cdp4_host |
 | port       | 5000      |
 
 Download the latest version of the CDP4 Web Services from Github. Visit the [[releases page|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases]] to get the copy the Url of the latest version.
 
 ```
-cdp4@ubuntu:~$ wget https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases/download/4.0.0/CDP4WebServices-4.0.0.zip
+cdp4@ubuntu:~$ wget https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases/download/5.1.0/CDP4WebServices-5.1.0.zip
 ```
 
 Create the directory where the CDP4 Web Services will be deployed.
@@ -175,7 +175,7 @@ cdp4@ubuntu:~$ sudo mkdir -p /opt/cdp4/midtier/nancyfx
 Unzip the downloaded package to the installation directory:
 
 ```
-cdp4@ubuntu:~$ sudo unzip CDP4WebServices-4.0.0.zip -d /opt/cdp4/midtier/nancyfx/
+cdp4@ubuntu:~$ sudo unzip CDP4WebServices-5.1.0.zip -d /opt/cdp4/midtier/nancyfx/
 ```
 
 Create a daemon user that will run the CDP4 Web services, and make this user the owner of the CDP4 Web Services installation directory.
@@ -213,7 +213,7 @@ cdp4@ubuntu:~$ sudo sed -i 's/CDP4USER/cdp4_host/g' cdp4-web-services
 cdp4@ubuntu:~$ sudo mv cdp4-web-services /etc/init.d
 ```
 
-> When multiple CDP4 Web Services are hosted on the same linux box don't forget to update the `Provides: cdp4-web-services` to a name that reflects the intent of any other instance of the services.
+> When multiple CDP4 Web Services are hosted on the same Linux box don't forget to update the `Provides: cdp4-web-services` to a name that reflects the intent of any other instance of the services.
 
 ```
 cdp4@ubuntu:~$ sudo chown 0.0 /etc/init.d/cdp4-web-services
@@ -238,7 +238,7 @@ Start the CDP4 Web Services with the following command:
 cdp4@ubuntu:~$ sudo service cdp4-web-services start
 ```
 
-To verify that the CDP4 Web Services are running and can connect to the CDP4 Web Server, perorm a GET request using wget:
+To verify that the CDP4 Web Services are running and can connect to the CDP4 Web Server, perform a GET request using wget:
 
 ```
 cdp4@ubuntu:~$ wget --user=admin --password=pass http://localhost:5000/SiteDirectory
@@ -266,7 +266,7 @@ To configure nginx, download the configuration file and update the settings base
 cdp4@ubuntu:~$ wget https://raw.githubusercontent.com/RHEAGROUP/CDP4-WebServices-Community-Edition/master/scripts/nginx --output-document=cdp4-web-services-host
 ```
 
-If your server has a hostname replace the SERVERNAME token in the nginx config file with that hostname. Otherwise use the below script to put the IP Address of your server in it's place. This script assumes the name of the targeted network card is alled `eth0`.
+If your server has a hostname replace the SERVERNAME token in the nginx config file with that hostname. Otherwise use the below script to put the IP Address of your server in its place. This script assumes the name of the targeted network card is alled `eth0`.
 
 > On Ubuntu 16.04 `eth0` may be called `ens33`. Update the script accordingly.
 
@@ -302,9 +302,9 @@ In case there are no errors in the nginx configuration, reload nginx.
 cdp4@ubuntu:~$ sudo service nginx reload
 ```
 
-The CDP4 Web Services should not be available via the web browser of a device connected to the same network as the CDP4 Web Services are. Navigate to the following url `http://SERVERNAME/SiteDirectory`. You should be prompted for a username and password. The same username and password apply: `admin` and `pass`. The same JSON content should be displayed in the browser as was downloaded in the earlier using `wget` on the linux box hosting the CDP4 Web Services.
+The CDP4 Web Services should now be available via the web browser of a device connected to the same network as the CDP4 Web Services are. Navigate to the following url `http://SERVERNAME/SiteDirectory`. You should be prompted for a username and password. The same username and password apply: `admin` and `pass`. The same JSON content should be displayed in the browser as was downloaded in the earlier using `wget` on the linux box hosting the CDP4 Web Services.
 
-Provided the CDP4 Web Services have been installed on a linux box that is exposed to the public internet, it is now possible to install an [[Lets's Encrypt|https://letsencrypt.org]] SSL certificate. 
+Provided the CDP4 Web Services have been installed on a Linux box that is exposed to the public internet, it is now possible to install an [[Let's Encrypt|https://letsencrypt.org]] SSL certificate. 
 
 > It is recommended to always make use of nginx with SSL to expose the CDP4 Web Services. The CDP4 Web Services makes use of Basic Authentication, the username and password are transmitten only encoded as a base64 string.
 
@@ -314,12 +314,12 @@ The last step is to clean up the files that were downloaded and are no longer ne
 
 ```
 cdp4@ubuntu:~$ rm cdp4server.sql
-cdp4@ubuntu:~$ rm CDP4WebServices-4.0.0.zip
+cdp4@ubuntu:~$ rm CDP4WebServices-5.1.0.zip
 ```
 
 ## SSL and Certbot
 
-Install `Certbot`, an easy-to-use automatic client that fetches and deploys SSL/TLS certificates for your webserver, to acquire SSL/TLS certificates from [[Lets's Encrypt|https://letsencrypt.org]].
+Install `Certbot`, an easy-to-use automatic client that fetches and deploys SSL/TLS certificates for your webserver, to acquire SSL/TLS certificates from [[Let's Encrypt|https://letsencrypt.org]].
 
 ```
 cdp4@ubuntu:~$ sudo apt-get update
