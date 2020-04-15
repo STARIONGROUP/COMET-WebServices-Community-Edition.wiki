@@ -8,6 +8,8 @@ Similar to the CDP4-SDK and CDP4-IME, the CDP4 development team makes use of cod
 
 The classess that are code generated are generated as `partial` classess, which allows hand-coding algorithms in other code files that do not lend themselves to code-generation.
 
+> Dependeny injection is at the heart of the application, where we rely on [Autofac](https://autofac.org/) to perform (primarily) property injection.
+
 # CDP4&reg; Web Services Solution
 
 The CDP4&reg; Web Services soltuion contains the following projects:
@@ -28,7 +30,7 @@ Each generated `Dao` class is responsible for performing the Read, Write, Update
 
 The database design is such that for each class in the CDP4&reg; Data Model a table exists that is responsible for the persistence of the value and reference properties. This includes tables for **abstract** classes. Hence, for each write, update and delete operation the write, update and delete operation of the base class is invoked as well, concluding at the [ThingDao](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/blob/development/CDP4Orm/AutoGenDao/ThingDao.cs) class.
 
-The `ThingDao` class, which represents the `Thing` class from the CDP4&reg; Data Model, also derives from the [BaseDao](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/blob/master/CDP4Orm/Dao/Supplemental/BaseDao.cs) class. The `BaseDao` class provides virtual methods that allow to _inject_ code that is exexuted before or after any Update, Delete and Write operation. These methods can be implemented with hand-written code in the `Dao\Supplemental` folder by creating a partial class file that corresponds to the class that needs an implementation of any of the `before\after` methods.
+The `ThingDao` class, which represents the `Thing` class from the CDP4&reg; Data Model, itself derives from the [BaseDao](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/blob/master/CDP4Orm/Dao/Supplemental/BaseDao.cs) class. The `BaseDao` class provides virtual methods that allow to _inject_ code that is exexuted before or after any Update, Delete and Write operation. These methods can be implemented (override) with hand-written code in the `Dao\Supplemental` folder by creating a partial class file that corresponds to the class that needs an implementation of any of the `before\after` methods.
 
 The structure of the ORM Dao classess is further explained [[here|ORM-Dao]].
 
