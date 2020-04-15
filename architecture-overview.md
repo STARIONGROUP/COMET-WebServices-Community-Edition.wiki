@@ -34,6 +34,8 @@ The `ThingDao` class, which represents the `Thing` class from the CDP4&reg; Data
 
 The structure of the ORM Dao classess is further explained [[here|ORM-Dao]].
 
+> The CDP4Orm also provides the capability to migrate data between different versions of the CDP4. The migration engine documenation can be found [[here|Migrations]].
+
 ## CDP4WebServices.API
 
 > More information coming soon
