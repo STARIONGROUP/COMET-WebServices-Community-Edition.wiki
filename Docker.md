@@ -1,33 +1,7 @@
-## Deployment
-
-The easiest way to deploy the CDP4 Services Community Edition is to make use of Docker. The [[RHEA Group|https://www.rheagroup.com]] maintains multiple docker images on [[Docker Hub|https://hub.docker.com/u/rheagroup/]]. Two docker images are required:
-
-  * [[CDP4 Database Community Edition|https://hub.docker.com/r/rheagroup/cdp4-database-community-edition/]]
-  * [[CDP4 Services Community Edition|https://hub.docker.com/r/rheagroup/cdp4-services-community-edition/]]
-
-Perform the following steps to deploy:
-
-```
-docker network create cdp4
-
-docker pull rheagroup/cdp4-database-community-edition:1.3.0
-docker run -p 5432:5432 -it -d --name cdp4-database-community-edition --net cdp4 rheagroup/cdp4-database-community-edition:1.3.0
-
-docker pull rheagroup/cdp4-services-community-edition:4.0.0
-docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4 rheagroup/cdp4-services-community-edition:4.0.0
-```
-
-Make use of Nginx or Apache to act as a reverse proxy using SSL. Forward port 443 to port 5000 and verify that the Web Services are running by navigating to https://your-host-name/SiteDirectory. The default username and password are `admin` and `pass`
-
-## Docker File
-
-The Dockerfile files for the CDP4 Services Community Edition are available in a dedicated [Github repository](https://github.com/RHEAGROUP/CDP4-Docker).
-
-## Docker Compose
+## Docker Compose Deployment
 
 ### Introduction
-
-This repository includes a handy script to run the webservices in a dockerized fashion. This is intended for development use. For docker compose installations of the webservices, including in production environments, refer to [CDP4-Docker-Compose](https://github.com/RHEAGROUP/CDP4-Docker-Compose) which uses the officially released images.
+The easiest way to deploy the CDP4 Services Community Edition is to make use of Docker Compose. This repository includes a handy script to run the webservices in a dockerized fashion. This is intended for development use. For docker compose installations of the webservices, including in production environments, refer to [CDP4-Docker-Compose](https://github.com/RHEAGROUP/CDP4-Docker-Compose) which uses the officially released images.
 
 The script makes a release build of the source code, creates an image, pulls the latest database image and fires up the containers in a linked fashion.
 
@@ -74,3 +48,30 @@ Runs only the bare database, webservices should be running alongside in e.g. Vis
 - `devtestdown` - stops and removes the container. Volume information is not lost.
 
 To verify that the services are running navigate to `localhost:5000/SiteDirectory` you should be prompted for standard credentials which are `admin/pass`.
+
+## Pure Docker Deployment
+
+The [[RHEA Group|https://www.rheagroup.com]] maintains multiple docker images on [[Docker Hub|https://hub.docker.com/u/rheagroup/]]. Two docker images are required:
+
+  * [[CDP4 Database Community Edition|https://hub.docker.com/r/rheagroup/cdp4-database-community-edition/]]
+  * [[CDP4 Services Community Edition|https://hub.docker.com/r/rheagroup/cdp4-services-community-edition/]]
+
+Release candidate images are hosted in the packages of this repository (https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/packages/265915).
+
+Perform the following steps to deploy:
+
+```
+docker network create cdp4
+
+docker pull rheagroup/cdp4-database-community-edition:1.3.0
+docker run -p 5432:5432 -it -d --name cdp4-database-community-edition --net cdp4 rheagroup/cdp4-database-community-edition:1.3.0
+
+docker pull rheagroup/cdp4-services-community-edition:4.0.0
+docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4 rheagroup/cdp4-services-community-edition:4.0.0
+```
+
+Make use of Nginx or Apache to act as a reverse proxy using SSL. Forward port 443 to port 5000 and verify that the Web Services are running by navigating to https://your-host-name/SiteDirectory. The default username and password are `admin` and `pass`
+
+## Docker File
+
+The Dockerfile files for the CDP4 Services Community Edition are available in a dedicated [Github repository](https://github.com/RHEAGROUP/CDP4-Docker).
