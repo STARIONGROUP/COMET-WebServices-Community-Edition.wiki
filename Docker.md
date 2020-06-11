@@ -1,4 +1,4 @@
-## Docker Compose Deployment
+## Docker Compose
 
 ### Introduction
 The easiest way to deploy the CDP4 Services Community Edition is to make use of Docker Compose. This repository includes a handy script to run the webservices in a dockerized fashion. This is intended for development use. For docker compose installations of the webservices, including in production environments, refer to [CDP4-Docker-Compose](https://github.com/RHEAGROUP/CDP4-Docker-Compose) which uses the officially released images.
