@@ -7,6 +7,7 @@
 1. [[CentOS]]
 1. [[openSUSE]]
 1. [[Configuration]]
+1. [[Restore default admin password]]
 
 ## Architecture
 1. [[Overview|architecture-overview]]
