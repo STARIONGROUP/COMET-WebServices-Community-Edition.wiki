@@ -30,6 +30,8 @@ Available commands:
 - `down` - stops and removes the containers. Volume information is not lost.
 - `reboot` - performs the `down` and `up` commands in sequence.
 - `rebuild` - performs the `down` and `rebuild` commands in sequence.
+- `nginx` - builds the latest from solution and launches it behind an nginx container with basic setup. The services are accessible through `http://localhost:8088` and no longer through port `5000`.
+- `nginxdown` - stops and removes all containers in the nginx configuration.
 
 ### For Developers
 
