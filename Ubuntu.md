@@ -4,6 +4,7 @@ The CDP4 Server, a combination of the CDP4 Web Services and the CDP4 Database, c
 
   - 14.04.5 LTS (Trusty Tahr)
   - 16.04.3 LTS (Xenial Xerus)
+  - 20.04.1 LTS (Focal Fossa)
 
 Other versions may work as well. If you have successfully deployed the CDP4 Web Services on another version of Ubuntu, or other OS, feel free to update this page.
 
@@ -12,10 +13,10 @@ Other versions may work as well. If you have successfully deployed the CDP4 Web 
 The following high-level steps need to be executed to install a CDP4 Server
 
 * install ssh, wget and unzip
-* install PostgreSQL 9.6
+* install PostgreSQL 12
 * install mono
 * install nginx
-* initialize the PostgreSQL 9.6 cluster
+* initialize the PostgreSQL 12 cluster
 * deploy the CDP4 WebServices
 * Configure nginx
 
@@ -30,9 +31,9 @@ cdp4@ubuntu:~$ sudo apt-get update
 cdp4@ubuntu:~$ sudo apt-get install ssh wget unzip
 ```
 
-## PostgreSQL 9.6
+## PostgreSQL 12
 
-The CDP4 Database requires **PostgreSQL 9.6**, other versions are not supported. To make sure this version is installed it is necessary to use the PostgreSQL Apt repository.
+The CDP4 Database requires **PostgreSQL 12**. To make sure this version is installed it is necessary to use the PostgreSQL Apt repository.
 
 ```
 cdp4@ubuntu:~$ sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt/ `lsb_release -cs`-pgdg main" >> /etc/apt/sources.list.d/pgdg.list'
@@ -48,13 +49,13 @@ cdp4@ubuntu:~$ sudo apt-get update
 Install PostgreSQL package as well as the contributions package
 
 ```
-cdp4@ubuntu:~$ sudo apt-get install postgresql-9.6 postgresql-contrib-9.6
+cdp4@ubuntu:~$ sudo apt-get install postgresql-12 postgresql-contrib-12
 ```
 
 By default, a new PostgreSQL cluster, named `main` is installed. We will delete this cluster. In case you want to host multiple CDP4 Servers on one Linux box we will deploy a cluster per CDP4 Server and provide it with a sensible `cdp4` name.
 
 ```
-cdp4@ubuntu:~$ sudo pg_dropcluster --stop 9.6 main
+cdp4@ubuntu:~$ sudo pg_dropcluster --stop 12 main
 ```
 
 ## Mono
@@ -96,7 +97,7 @@ Initialize the CDP4 Database cluster with the following settings:
 | -------  | -------- |
 | name     | cdp4     |
 | user     | postgres |
-| version  | 9.6      |
+| version  | 12       |
 | port     | 5432     | 
 | locale   | UTF-8    |
 | location | /opt/cdp4/backtier/postgres/data |
@@ -106,7 +107,7 @@ Initialize the CDP4 Database cluster with the following settings:
 ```
 cdp4@ubuntu:~$ sudo mkdir -p /opt/cdp4/backtier/postgres/data
 cdp4@ubuntu:~$ sudo chown -R postgres:postgres /opt/cdp4/backtier/postgres
-cdp4@ubuntu:~$ sudo pg_createcluster -u postgres -d /opt/cdp4/backtier/postgres/data -p 5432 -e UTF8 9.6 cdp4
+cdp4@ubuntu:~$ sudo pg_createcluster -u postgres -d /opt/cdp4/backtier/postgres/data -p 5432 -e UTF8 12 cdp4
 cdp4@ubuntu:~$ sudo service postgresql start
 ```
 
@@ -118,7 +119,7 @@ cdp4@ubuntu:~$ sudo -i -u postgres psql -p 5432 < cdp4server.sql
 cdp4@ubuntu:~$ sudo -i -u postgres psql -p 5432  -d cdp4server --command="VACUUM FULL;"
 ```
 
-> The PostgreSQL configuration for this cluster is located in `/etc/postgresql/9.6/cdp4/`. Please refer to the PostgreSQL [[documentation|https://www.postgresql.org/docs/9.6/static/runtime-config.html]] for further configuration of PostgreSQL.
+> The PostgreSQL configuration for this cluster is located in `/etc/postgresql/12/cdp4/`. Please refer to the PostgreSQL [[documentation|https://www.postgresql.org/docs/12/static/runtime-config.html]] for further configuration of PostgreSQL.
 
 ### VACUUM
 
@@ -256,7 +257,7 @@ The output should look like the following:
 [{"classKind":"SiteDirectory","createdOn":"2017-11-11T09:00:00.000Z","defaultParticipantRole":"34585c65-d20c-41de-b17c-40d611618eb8","defaultPersonRole":"e3b2f0f5-3e29-4ba3-94ba-05738e5b3307","domain":["8790fe92-d1fa-42ea-9520-e0ddac52f1ad","6a0f665a-d794-4d3e-9af9-24b336fbad35","26749965-69c5-4ef3-826d-ef45e63c4e15","2696d9eb-7715-4bb1-bf3f-5c44c1cbc5ab","36ca0c70-4e05-4736-8cfa-69b066e2433e","3169ffbe-19ad-4e3c-b655-cdb0159d32db","9f48ef62-7890-4283-aa63-80206d042330","5a938039-cfc2-460a-a306-621c70136b49","e045a98b-6cfe-44dd-86cf-4f9be382487f","7d75fa20-77e3-4b5f-a27c-19653cb08f33","c3bbc2d0-e650-4fc4-af3a-6d4ceddeed3a","18cfb947-980a-451e-8e6f-b740d2327905","d0c432e6-5a1a-45a3-a6d9-bf04d8079c0d","e674c1a2-8fcf-4b88-9c76-9edfdf6073c8","1d354256-7ec6-49cc-97fb-e6c70634c156","309be074-0a9e-46b9-98cd-1ad4ab05c7e4","e5b68ae3-544a-4d81-bf5f-45b3dfe202a1","1f254a92-f165-4020-9dfc-ea015ac492db","53bf20d0-b085-443d-9665-cb01686a2768","42557b89-bfe0-4c72-be94-f0f9002815f3","c52d8b32-6a9c-4ef4-87b6-1e4f97e28e96","9ae8f3d1-7d9d-4223-98c7-cf920ecaaaed","6c374b6b-971a-48ca-a8fe-3a69e4bed7b8","9f61bda9-a808-4baf-b20e-1a1725c31ec1","cf380be6-e400-44fd-abe1-b609229d9a7d","6ec9de88-0dcc-419e-bf02-4ed7c5f11d98","34f26b79-277a-492f-953f-bfd271e5a9b7","4f033a5d-a1c8-45ea-b3db-b43cbbc77447","8eb10ff7-4512-46d5-85a1-f2a91fd57abb","fb2fcc3b-091f-40dc-a5ac-fd7d9b1bf18b"],"domainGroup":[],"iid":"f8a8a10f-6eb2-4ab6-a544-26221066f869","lastModifiedOn":"2017-11-11T09:00:00.000Z","logEntry":[],"model":["c6766dd0-d0c2-4990-95a1-8ce958eba129"],"name":"RHEA CDP4 Site Directory","naturalLanguage":[],"organization":["44d1ff16-8195-47d0-abfa-163bbba9bf39","1f57e78a-1ecf-4fdc-ad92-0da32ad3f2e8","f0cd3d14-cd6c-4e0a-98cb-93024cd8a794","c4e6b931-a564-4cb6-a35b-44f114d3dd50","57f04906-8bb8-440e-afb3-0cfc64d65421","4e6b5f26-148a-4c30-9e7c-4320f8af7dac"],"participantRole":["34585c65-d20c-41de-b17c-40d611618eb8","603846ff-8180-404b-a254-1facb7ea80e6","2670c6a0-9d73-432e-a91e-ea8ca5e909a2","4ae99817-87c8-4b1e-8fff-a04cad2abfdd","48a088ba-8aa2-4801-9e5c-183253b146e8","9a7fb66d-4f20-4ec6-b5be-44ec0248a8fb","31691b85-7869-4040-a447-38bf11c2f4ca"],"person":["1c2466ed-ddb9-4546-b458-5b3dbcb58924"],"personRole":["e3b2f0f5-3e29-4ba3-94ba-05738e5b3307","9282040e-a137-4232-ac36-b6643cc2956e","7a528a44-d1e3-4c5a-b43e-2ed7c13875b4"],"revisionNumber":1,"shortName":"RHEA-CDP-SiteDir","siteReferenceDataLibrary":["bff9f871-3b7f-4e57-ac82-5ab499f9baf5"]}]
 ```
 
-> Note: the default username and password for the CDP4 Web Services is `admin` and `pass`. Use the [[CDP4 IME|http://products.rheagroup.com/cdp4]] to connect to the CDP4 Web Services you just installed, change the password and more users.
+> Note: the default username and password for the CDP4 Web Services is `admin` and `pass`. Use the [[CDP4 IME|http://products.rheagroup.com/cdp4]] to connect to the CDP4 Web Services you just installed, change the password and add more users.
 
 ## Configure nginx
 
@@ -331,6 +332,8 @@ cdp4@ubuntu:~$ sudo apt-get install python-certbot-nginx
 
 ## Upgrade
 
+### CDP4 Services
+
 After the CDP4 Server has been installed, it may be that new versions are [released](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases) and that an upgrade is required. The update process is very simple:
 
   - stop the CDP4 Web Service: `cdp4@ubuntu:~$ service cdp4-web-services stop`
@@ -340,3 +343,7 @@ After the CDP4 Server has been installed, it may be that new versions are [relea
   - start the CDP4 Web Service: `cdp4@ubuntu:~$ service cdp4-web-services start`
 
 > Note: The CDP4 Web Services will make any required updates to the database (schema changes) when it starts.
+
+### PostgreSQL
+
+> MORE INFORMATION COMING SOON

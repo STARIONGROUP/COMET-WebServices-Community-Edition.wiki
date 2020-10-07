@@ -32,3 +32,4 @@ In order to create a new release of the CDP4 Web Services the following steps ne
   1. Via the GitHub web-ui `draft a new release` referencing the tag and set the `release title` to `Version MAJOR.MINOR.PATCH`. The description of the release shall mention the updates referencing the GitHub issue numbers.
   1. Upload the ZIP archive to the drafted release
   1. Save the new release
+  1. Update any installation documentation on the Wiki to reflect version changes and potential updated installation instructions
