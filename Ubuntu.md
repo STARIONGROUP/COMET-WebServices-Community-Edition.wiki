@@ -336,6 +336,7 @@ cdp4@ubuntu:~$ sudo apt-get install python-certbot-nginx
 
 After the CDP4 Server has been installed, it may be that new versions are [released](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases) and that an upgrade is required. The update process is very simple:
 
+  - check whether your PostgreSQL setup is the latest supported version, currently this is version PostgreSQL version 12
   - stop the CDP4 Web Service: `cdp4@ubuntu:~$ service cdp4-web-services stop`
   - Create a backup of your database; we hope you are doing this [frequently](#Backups)
   - Download the latest [release](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases) of the CDP4 Web Services
@@ -344,6 +345,11 @@ After the CDP4 Server has been installed, it may be that new versions are [relea
 
 > Note: The CDP4 Web Services will make any required updates to the database (schema changes) when it starts.
 
-### PostgreSQL
+### PostgreSQL update
 
-> MORE INFORMATION COMING SOON
+The CDP4 has been upgraded to support version 12 of PostgreSQL. In order to upgrade to this version of the database you should install `PostgreSQL 12` on your box, this can be installed next to your earlier version (most likely 9.6). Please follow these steps:
+  - stop the CDP4 Web Service: `cdp4@ubuntu:~$ service cdp4-web-services stop`
+  - Create a backup of your database; we hope you are doing this [frequently](#Backups). The resulting sql dump will be used to seed the new PostgreSQL 12 cluster
+  - follow the [PostgreSQL version 12 installation instructions](#postgresql-12). 
+  - Initialize a new PostgreSQL cluster using these [instructions](#initialize-the-cdp4-database-cluster). Instead of downloading the `cdp4server.sql file` to initialize the CDP4 Database, make use of the sql dump created in an earlier step. Make sure that your new cluster is not listening on the same port as your existing cluster.
+  - update the `config.json` to point to the new PostgreSQL cluster
