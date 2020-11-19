@@ -7,6 +7,7 @@
 1. [[CentOS]]
 1. [[openSUSE]]
 1. [[Configuration]]
+1. [[Restore default admin password]]
 
 ## Architecture
 1. [[Overview|architecture-overview]]
@@ -18,6 +19,7 @@
 1. [[Authentication and Authorization|Authentication-Authorization]]
     - [[Database Authentication]]
     - [[LDAP Authentication]]
+1. [[Cyclic Cycles|Cyclic-Cycles]]
 1. [[Migrations]]
 
 ## Integration Test
