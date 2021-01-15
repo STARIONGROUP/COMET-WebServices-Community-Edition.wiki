@@ -355,3 +355,11 @@ The CDP4 has been upgraded to support version 12 of PostgreSQL. In order to upgr
   - follow the [PostgreSQL version 12 installation instructions](#postgresql-12). 
   - Initialize a new PostgreSQL cluster using these [instructions](#initialize-the-cdp4-database-cluster). Instead of downloading the `cdp4server.sql file` to initialize the CDP4 Database, make use of the sql dump created in an earlier step. Make sure that your new cluster is not listening on the same port as your existing cluster.
   - update the `config.json` to point to the new PostgreSQL cluster
+
+## Troubleshooting
+
+In case the the installation is not succesful please check the log files of both the following components:
+  - CDP4 Web Services: located at /opt/cdp4/midtier/nancyfx/logs
+  - nginx: lolcated at /var/logs/nginx
+
+If these do not provide you with a hint on how to resolve installation issues, feel free to raise an issue on [[GitHub|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/issues]] or contact us via RHEA Group website [[contact form|https://www.rheagroup.com/contact/]]
