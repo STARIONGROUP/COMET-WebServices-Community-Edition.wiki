@@ -186,12 +186,14 @@ cdp4@ubuntu:~$ sudo useradd cdp4_host -r
 cdp4@ubuntu:~$ sudo chown -R cdp4_host:cdp4_host /opt/cdp4/midtier
 ```
 
-The configuration file, called `config.json`, needs to be updated to reflect the settings chosen for the database.
+The configuration file, called `config.json`, needs to be updated to reflect the settings chosen for the database. 
 
 ```
 cdp4@ubuntu:~$ sudo sed -i 's/HOSTNAMEOFTHEDATABASE/127.0.0.1/g' /opt/cdp4/midtier/nancyfx/config.json
 cdp4@ubuntu:~$ sudo sed -i 's/POSTGRESPORT/5432/g' /opt/cdp4/midtier/nancyfx/config.json
 ```
+
+After the `config.json` has been updated, please verify the contents using your favourite editor such as `vi`. The settings of the `config.json` are explained [[here|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/wiki/Configuration]].
 
 Download the initscript and move it to the `/etc/init.d` folder:
 
