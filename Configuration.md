@@ -1,6 +1,6 @@
 ## Configuration
 
-The CDP4 Web Services are configured using multiple json files. The main application is configured using the `config.json` in the root of the application. The authentication provideres are configured using their respective configuration files. The Community Edition provides support for CDP4 Database authentication, the Enterprse Edition provides support for other authentication providers such as LDAP.
+The CDP4 Web Services are configured using multiple json files. The main application is configured using the `config.json` in the root of the application. The authentication providers are configured using their respective configuration files. The Community Edition provides support for CDP4 Database authentication, the Enterprise Edition provides support for other authentication providers such as LDAP.
 
 ### Main Configuration
 
@@ -43,19 +43,19 @@ The main configuration is used to setup the so-called Midtier, the application s
 The `Midtier` section is used to configure the application server
 
   - Protocol: The HTTP protocol that should be used; possible values are `http` and `https`. It is advised to use `http` and to make use of a reverse proxy server such as Nginx to provide the SSL capability.
-  - HostName: The hostname of the server, this can be a FQDN or an IPv4 ip address. When used in combination with a reverse proxy localhost is a good choice.
-  - Port: The port on which the server is listening. When used in combination with a reverse proxy that handles HTTPS any value will do that is not in conflict with a used port.Your best bet is to select a value above 1000.
-  - UploadDirectory: The directory used to upload temporary files, this is a relative apth with respect to the root of the application.
-  - FileStorageDirectory: The directory used to store files, this is a relative apth with respect to the root of the application.
+  - HostName: The hostname of the server, this can be a FQDN or an IPv4 IP address. When used in combination with a reverse proxy localhost is a good choice.
+  - Port: The port on which the server is listening. When used in combination with a reverse proxy that handles HTTPS any value will do that is not in conflict with a used port. Your best bet is to select a value above 1000.
+  - UploadDirectory: The directory used to upload temporary files, this is a relative path with respect to the root of the application.
+  - FileStorageDirectory: The directory used to store files, this is a relative path with respect to the root of the application.
 
 #### Backtier
 
 The `Midtier` section is used to configure the connection to the database
 
-  - HostName: The hostname or ip address of the PostgreSQL database, this can be a FQDN or an IPv4 ip address, when the midtier and backtier are installed on the same box your best choice is 127.0.0.1
+  - HostName: The hostname or IP address of the PostgreSQL database, this can be a FQDN or an IPv4 IP address, when the midtier and backtier are installed on the same box your best choice is 127.0.0.1
   - Port: The port on which the PostgreSQL cluster is listening.
-  - UserName: The usrename that is used to connect to the PostgreSQL database. The default installation uses "cdp4".
-  - Password: The passwr that is used to connect to the PostgreSQL database. The default installation uses "cdp4".
+  - UserName: The username that is used to connect to the PostgreSQL database. The default installation uses "cdp4".
+  - Password: The password that is used to connect to the PostgreSQL database. The default installation uses "cdp4".
   - Database: The name of the CDP4 database on the PostgreSQL cluster. The default installation uses "cdp4server".
   - DatabaseRestore: The name of the CDP4 Restore database on the PostgreSQL cluster. The default installation uses "cdp4serverrestore".
   - DatabaseManage: The name of the CDP4 management database on the PostgreSQL cluster. The default installation uses "cdp4manage".
