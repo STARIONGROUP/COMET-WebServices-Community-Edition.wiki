@@ -39,21 +39,21 @@ This image can be pushed to a [private repository](https://www.sonatype.com/nexu
 > Make sure to update the version number to the version of the CDP4WebServer project
 
 ```
-docker build -t cdp4-services-community-edition:4.0.0 .
+docker build -t cdp4-services-community-edition:x.y.z .
 ```
 
 Deploy and test the CDP4 Web Services locally prior to tagging and pushing them to Docker Hub.
 
-> The services now need a running CDP4 Database due to the implementation of a migration engine. If the database cannot be accessed the CDP4 Services stopp running immediately.
+> The services now need a running CDP4 Database due to the implementation of a migration engine. If the database cannot be accessed the CDP4 Services stop running immediately.
 
 ```
-docker run -p 5432:5432 -it -d --name cdp4-database-community-edition --net cdp4 cdp4-database-community-edition:1.3.0
-docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4 cdp4-services-community-edition:4.0.0
+docker run -p 5432:5432 -it -d --name cdp4-database-community-edition --net cdp4 cdp4-database-community-edition:2.0.0
+docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4 cdp4-services-community-edition:x.y.z
 ```
 
 Tag and Push the CDP4 Web Services to Docker Hub
 
 ```
-docker tag cdp4-services-community-edition:4.0.0 rheagroup/cdp4-services-community-edition:4.0.0
-docker push rheagroup/cdp4-services-community-edition:4.0.0
+docker tag cdp4-services-community-edition:x.y.z rheagroup/cdp4-services-community-edition:x.y.z
+docker push rheagroup/cdp4-services-community-edition:x.y.z
 ```
