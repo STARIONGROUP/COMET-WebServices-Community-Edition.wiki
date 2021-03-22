@@ -1,13 +1,13 @@
 ## Features
 
-The CDP4 Web Serviceces are available in 2 flavors: The **Community Edition** and the **Enterprise Edition**. The Community Edition is made freely available with an **AGPL** license while the Enterprise Edition is sold with a commercial license. The following table lists the features that are available in both versions:
+The COMET Web Serviceces are available in 2 flavors: The **Community Edition** and the **Enterprise Edition**. The Community Edition is made freely available with an **AGPL** license while the Enterprise Edition is sold with a commercial license. The following table lists the features that are available in both versions:
 
 | Features      | Community Edition | Enterprise Edition | Description |
 | ------------- |:-----------------:| :-----------------:|-------------|
 | ECSS-E-TM-10-25 Annex C.2 | x | x | Full implementation of the REST API defined by ECSS-E-TM-10-25 Annex C.2
 | ECSS-E-TM-10-25 Annex C.3 | x | x | Export selected Engineering Models to a ZIP archive
-| Revision History | x | x | The CDP4 Services store for each transaction **who did what when**
+| Revision History | x | x | The COMET Services store for each transaction **who did what when**
 | Time Travel | x | x | Access a complete data set at specified moment in time
-| Database authentication | x | x | Basic Authentication using the CDP4 database for password matching
+| Database authentication | x | x | Basic Authentication using the COMET database for password matching
 | LDAP |  | x | Basic Authentication using LDAP for password matching
 | Support |  | x | Support from the Concurrent Design & Engineering team, including training, certification, and first, second and third line support.
