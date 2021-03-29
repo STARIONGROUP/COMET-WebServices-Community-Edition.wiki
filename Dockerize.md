@@ -1,12 +1,12 @@
 # Introduction
 
-The CDP4 Webservices and database are available as Docker images. This page describes how to create the Docker images. To deploy these images refer to the [[Docker]] page. For complete documentation on Docker itself, please refer to the [official docs](https://docs.docker.com/)
+The COMET Webservices and database are available as Docker images. This page describes how to create the Docker images. To deploy these images refer to the [[Docker]] page. For complete documentation on Docker itself, please refer to the [official docs](https://docs.docker.com/)
 
 > These docs are written for developers that have access to the RHEA Group account on Docker Hub. However, if you don't have such an account you can still use these steps to build, tag and push to your own private docker repository.
 
 # Release Script
 
-The repository contains a `release.bat` file intended for pushing new containers to DockerHub and the release candidate registry on Github (https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/packages/265915).
+The repository contains a `release.bat` file intended for pushing new containers to DockerHub and the release candidate registry on Github (https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/packages/265915).
 
 **NOTE**: In order to push the images to the registry you have to login by running `docker login` command and providing your DockerHub credentials for full releases and Github for Release Candidate releases ([How-To Authenticate](https://help.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages#authenticating-to-github-packages)). Owner privileges on the registry are required.
 
@@ -30,7 +30,7 @@ release-rc.bat [version] [dry]
 
 # Building Web Services Image Manually (instead of release.bat)
 
-Once the CDP4 Web Services have been [[Built|Build]] execute the docker command from the root directory to create a new image. This directory contains the *DockerFile*.
+Once the COMET Web Services have been [[Built|Build]] execute the docker command from the root directory to create a new image. This directory contains the *DockerFile*.
 
 > Use the Docker CLI to execute the docker commands
 
@@ -51,7 +51,7 @@ docker run -p 5432:5432 -it -d --name cdp4-database-community-edition --net cdp4
 docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4 cdp4-services-community-edition:x.y.z
 ```
 
-Tag and Push the CDP4 Web Services to Docker Hub
+Tag and Push the COMET Web Services to Docker Hub
 
 ```
 docker tag cdp4-services-community-edition:x.y.z rheagroup/cdp4-services-community-edition:x.y.z

@@ -1,24 +1,24 @@
-## What is the CDP4-WebServices-Community-Edition
+## What is the COMET-WebServices-Community-Edition
 
-The CDP4 is the [[RHEA Group|https://www.rheagroup.com]] Concurrent Design Solution that allows a team of engineers to perform Concurrent Design. Concurrent Design is a methodology that is applied to the design of complex multidisciplinary systems. Concurrent Design is a design approach in which all design disciplines and stakeholders are brought together to create an integrated design in a collaborative way of working. The CDP4 is used to collaboratively create a design that is shared by means of a central repository that is the **single-source-of-truth**. The CDP4 Web Services function as the **single-source-of-truth** where all the relevant design information is stored and shared between the stakeholders.
+The COMET is the [[RHEA Group|https://www.rheagroup.com]] Concurrent Design Solution that allows a team of engineers to perform Concurrent Design. Concurrent Design is a methodology that is applied to the design of complex multidisciplinary systems. Concurrent Design is a design approach in which all design disciplines and stakeholders are brought together to create an integrated design in a collaborative way of working. The COMET is used to collaboratively create a design that is shared by means of a central repository that is the **single-source-of-truth**. The COMET Web Services function as the **single-source-of-truth** where all the relevant design information is stored and shared between the stakeholders.
 
-> The releases of the CDP4 Web Services can be found [[here|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases]] 
+> The releases of the COMET Web Services can be found [[here|https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases]] 
 
 ### ECSS-E-TM-10-25A
 
-The CDP4 Web services CE is an implementation of [[ECSS-E-TM-10-25A|http://ecss.nl/hbstms/ecss-e-tm-10-25a-engineering-design-model-data-exchange-cdf-20-october-2010/]] Annex A and Annex C. ECSS-E-TM-10-25A is a Technical Memorandum under the E-10 System engineering branch in the [[ECSS|http://ecss.nl/]] series of standards, handbooks and technical memoranda. ECSS-E-TM-10-25 facilitates and promotes common data definitions and exchange among organisations, which are interested to collaborate on concurrent design, sharing analysis and design outputs and related reviews. This comprises a system decomposition up to equipment level and related standard lists of parameters and disciplines. Further it provides the starting point of the space system life cycle defining the parameter sets required to cover all project phases, although the present Technical Memorandum only addresses Phases 0, A and B1.
+The COMET Web services CE is an implementation of [[ECSS-E-TM-10-25A|http://ecss.nl/hbstms/ecss-e-tm-10-25a-engineering-design-model-data-exchange-cdf-20-october-2010/]] Annex A and Annex C. ECSS-E-TM-10-25A is a Technical Memorandum under the E-10 System engineering branch in the [[ECSS|http://ecss.nl/]] series of standards, handbooks and technical memoranda. ECSS-E-TM-10-25 facilitates and promotes common data definitions and exchange among organisations, which are interested to collaborate on concurrent design, sharing analysis and design outputs and related reviews. This comprises a system decomposition up to equipment level and related standard lists of parameters and disciplines. Further it provides the starting point of the space system life cycle defining the parameter sets required to cover all project phases, although the present Technical Memorandum only addresses Phases 0, A and B1.
 
-More information about ECSS-E-TM-10-25A and how it is implemented in the CDP4 can be found [[here|https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/ECSS-E-TM-10-25A]]
+More information about ECSS-E-TM-10-25A and how it is implemented in the COMET can be found [[here|https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki/ECSS-E-TM-10-25A]]
 
-###  CDP4-SDK
+###  COMET-SDK
 
-The CDP4 Web services CE is developed using the [[CDP4-SDK Community Edition|https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition]]. The SDK contains multiple libraries that are each packaged as a nuget and avaialble from [[nuget.org|https://www.nuget.org/packages?q=cdp4]]. The SDK is distributed with LGPL license.
+The COMET Web services CE is developed using the [[COMET-SDK Community Edition|https://github.com/RHEAGROUP/COMET-SDK-Community-Edition]]. The SDK contains multiple libraries that are each packaged as a nuget and avaialble from [[nuget.org|https://www.nuget.org/packages?q=cdp4]]. The SDK is distributed with LGPL license.
 
 ### Supporting OS
 
-The CDP4 Web services run both Linux and Windows platforms. RHEA hosts its own instances on [[Ubuntu|https://www.ubuntu.com/]] using [[Mono|http://www.mono-project.com/]], or using Docker. The required Docker images are available on [[Docker Hub|https://hub.docker.com/u/rheagroup/]]
+The COMET Web services run both Linux and Windows platforms. RHEA hosts its own instances on [[Ubuntu|https://www.ubuntu.com/]] using [[Mono|http://www.mono-project.com/]], or using Docker. The required Docker images are available on [[Docker Hub|https://hub.docker.com/u/rheagroup/]]
 
-###  CDP4 Web Services Enterprise Edition
+###  COMET Web Services Enterprise Edition
 
 The [[RHEA Group|https://www.rheagroup.com]] also provides the [[CDP4 Web Services Enterprise Edition|CDP4 Web Services Enterprise Edition]] which comes with commercial support and more features.
 
@@ -28,7 +28,7 @@ The [[RHEA Group|https://www.rheagroup.com]] also provides the [[CDP4 Web Servic
 
 ## Community
 
-  - [[CDP4 tag|https://stackoverflow.com/questions/tagged/cdp4]] on Stack Overflow for question / answers
+  - [[COMET tag|https://stackoverflow.com/questions/tagged/comet]] on Stack Overflow for question / answers
   - [[CDP3 Youtubu introduction | https://www.youtube.com/watch?v=cV8y-H23mUQ&t=31s]] for an introduction to CDP3
   - [[Concurrent Design at ESA | https://www.youtube.com/watch?v=RkKtHclOf68]] Massimo Bandecchi speaks about the work being done in ESA's Concurrent Design Facility (CDF).
 

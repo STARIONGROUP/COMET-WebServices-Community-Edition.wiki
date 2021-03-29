@@ -1,7 +1,7 @@
 ## Docker Compose
 
 ### Introduction
-The easiest way to deploy the CDP4 Services Community Edition is to make use of Docker Compose. This repository includes a handy script to run the webservices in a dockerized fashion. This is intended for development use. For docker compose installations of the webservices, including in production environments, refer to [CDP4-Docker-Compose](https://github.com/RHEAGROUP/CDP4-Docker-Compose) which uses the officially released images.
+The easiest way to deploy the COMET Services Community Edition is to make use of Docker Compose. This repository includes a handy script to run the webservices in a dockerized fashion. This is intended for development use. For docker compose installations of the webservices, including in production environments, refer to [CDP4-Docker-Compose](https://github.com/RHEAGROUP/CDP4-Docker-Compose) which uses the officially released images.
 
 The script makes a release build of the source code, creates an image, pulls the latest database image and fires up the containers in a linked fashion.
 
@@ -55,8 +55,8 @@ To verify that the services are running navigate to `localhost:5000/SiteDirector
 
 The [[RHEA Group|https://www.rheagroup.com]] maintains multiple docker images on [[Docker Hub|https://hub.docker.com/u/rheagroup/]]. Two docker images are required:
 
-  * [[CDP4 Database Community Edition|https://hub.docker.com/r/rheagroup/cdp4-database-community-edition/]]
-  * [[CDP4 Services Community Edition|https://hub.docker.com/r/rheagroup/cdp4-services-community-edition/]]
+  * [[COMET Database Community Edition|https://hub.docker.com/r/rheagroup/cdp4-database-community-edition/]]
+  * [[COMET Services Community Edition|https://hub.docker.com/r/rheagroup/cdp4-services-community-edition/]]
 
 Release candidate images are hosted in the packages of this repository (https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/packages/265915).
 

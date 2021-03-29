@@ -1,12 +1,11 @@
 ## Development Environment
 
-The CDP4 Services are developed using Visual Studio 2017 and Visual Studio 2019. The CDP4 Webservices contain multiple projects that target `net472`. `net472` is not yet a part of Visual Studio, the **.NET Framework 4.7.2 Developer pack** needs to be downloaded from the Microsoft website and installed. It is listed [here](https://www.microsoft.com/net/download), or can be downloaded directly from [here](https://www.microsoft.com/net/download/thank-you/net472-developer-pack).
+The COMET Services are developed using Visual Studio 2019. The COMET Webservices contain multiple projects that target `net472`. `net472` is not yet a part of Visual Studio, the **.NET Framework 4.7.2 Developer pack** needs to be downloaded from the Microsoft website and installed. It is listed [here](https://www.microsoft.com/net/download), or can be downloaded directly from [here](https://www.microsoft.com/net/download/thank-you/net472-developer-pack).
 
 > It may be that the **.NET Framework 4.7.1 Developer pack** needs to be seperately installed as well.
 
 The following tools are used by the RHEA development team:
 
-  - Visual Studio 2017 Professional (Community Edtion will work as well)
   - Visual Studio 2019 Professional (Community Edtion will work as well)
   - Resharper Ultimate 2018.1.3 or later
   - Git Extensions
@@ -14,7 +13,7 @@ The following tools are used by the RHEA development team:
 
 ## Build
 
-The CDP4 Web Services solution contains three *build* configurations:
+The COMET Web Services solution contains three *build* configurations:
 
   - test: used to test agains the [[Integration Test Suite]] on the [test database docker container](https://hub.docker.com/r/rheagroup/cdp4-test-database-community-edition/)
   - debug: used while developing new features
@@ -22,7 +21,7 @@ The CDP4 Web Services solution contains three *build* configurations:
 
 ## Release
 
-In order to create a new release of the CDP4 Web Services the following steps need to be taken.
+In order to create a new release of the COMET Web Services the following steps need to be taken.
 
   1. Make sure the version numbers are incremented when components have changed; the project makes use of [SEMVER](https://semver.org/). The version of the CDP4WebServer project shall be equal or higher than the highest version of any of it's project dependencies.
   1. Verify correctness of fixes using the test build configuration and the [[Integration Test Suite]]
