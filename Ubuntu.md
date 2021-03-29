@@ -2,8 +2,6 @@
 
 The CDP4 Server, a combination of the CDP4 Web Services and the CDP4 Database, can be deployed on Ubuntu. The following Ubuntu versions have been tested and are therefore supported:
 
-  - 14.04.5 LTS (Trusty Tahr)
-  - 16.04.3 LTS (Xenial Xerus)
   - 20.04.1 LTS (Focal Fossa)
 
 Other versions may work as well. If you have successfully deployed the CDP4 Web Services on another version of Ubuntu, or other OS, feel free to update this page.
@@ -164,7 +162,7 @@ The CDP4 Web Services can be deployed to the same Linux box. The following table
 Download the latest version of the CDP4 Web Services from Github. Visit the [[releases page|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases]] to get the copy the Url of the latest version.
 
 ```
-cdp4@ubuntu:~$ wget https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases/download/6.1.2/CDP4WebServices-6.1.2.zip
+cdp4@ubuntu:~$ wget https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases/download/6.1.3/CDP4WebServices-6.1.3.zip
 ```
 
 Create the directory where the CDP4 Web Services will be deployed.
@@ -176,7 +174,7 @@ cdp4@ubuntu:~$ sudo mkdir -p /opt/cdp4/midtier/nancyfx
 Unzip the downloaded package to the installation directory:
 
 ```
-cdp4@ubuntu:~$ sudo unzip CDP4WebServices-6.1.2.zip -d /opt/cdp4/midtier/nancyfx/
+cdp4@ubuntu:~$ sudo unzip CDP4WebServices-6.1.3.zip -d /opt/cdp4/midtier/nancyfx/
 ```
 
 Create a daemon user that will run the CDP4 Web services, and make this user the owner of the CDP4 Web Services installation directory.
@@ -317,7 +315,7 @@ The last step is to clean up the files that were downloaded and are no longer ne
 
 ```
 cdp4@ubuntu:~$ rm cdp4server.sql
-cdp4@ubuntu:~$ rm CDP4WebServices-6.1.2.zip
+cdp4@ubuntu:~$ rm CDP4WebServices-6.1.3.zip
 ```
 
 ## SSL and Certbot
