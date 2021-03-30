@@ -2,6 +2,7 @@
 
 The CDP4 Server, a combination of the CDP4 Web Services and the CDP4 Database, can be deployed on Ubuntu. The following Ubuntu versions have been tested and are therefore supported:
 
+  - 18.04.5 LTS (Bionic Beaver)
   - 20.04.1 LTS (Focal Fossa)
 
 Other versions may work as well. If you have successfully deployed the CDP4 Web Services on another version of Ubuntu, or other OS, feel free to update this page.
@@ -47,7 +48,7 @@ cdp4@ubuntu:~$ sudo apt-get update
 Install PostgreSQL package as well as the contributions package
 
 ```
-cdp4@ubuntu:~$ sudo apt-get install postgresql-12 postgresql-contrib-12
+cdp4@ubuntu:~$ sudo apt-get install postgresql-12
 ```
 
 By default, a new PostgreSQL cluster, named `main` is installed. We will delete this cluster. In case you want to host multiple CDP4 Servers on one Linux box we will deploy a cluster per CDP4 Server and provide it with a sensible `cdp4` name.
@@ -157,6 +158,7 @@ The CDP4 Web Services can be deployed to the same Linux box. The following table
 | name       | cdp4      |
 | location   | /opt/cdp4/midtier/nancyfx |
 | Linux user | cdp4_host |
+| hostname   | 127.0.0.1 |
 | port       | 5000      |
 
 Download the latest version of the CDP4 Web Services from Github. Visit the [[releases page|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/releases]] to get the copy the Url of the latest version.
@@ -242,7 +244,7 @@ cdp4@ubuntu:~$ sudo service cdp4-web-services start
 To verify that the CDP4 Web Services are running and can connect to the CDP4 Web Server, perform a GET request using wget:
 
 ```
-cdp4@ubuntu:~$ wget --user=admin --password=pass http://localhost:5000/SiteDirectory
+cdp4@ubuntu:~$ wget --user=admin --password=pass http://127.0.0.1:5000/SiteDirectory
 ```
 
 This will save the `SiteDirectory` object as a [[JSON|http://json.org]] file. You can inspect the contents of the file using `cat`.
@@ -268,8 +270,6 @@ cdp4@ubuntu:~$ wget https://raw.githubusercontent.com/RHEAGROUP/CDP4-WebServices
 ```
 
 If your server has a hostname replace the SERVERNAME token in the nginx config file with that hostname. Otherwise use the below script to put the IP Address of your server in its place. This script assumes the name of the targeted network card is alled `eth0`.
-
-> On Ubuntu 16.04 `eth0` may be called `ens33`. Update the script accordingly.
 
 ```
 cdp4@ubuntu:~$ SERVERNAME=`ifconfig eth0 2>/dev/null|awk '/inet addr:/ {print $2}'|sed 's/addr://'`
