@@ -26,7 +26,7 @@ In order to create a new release of the COMET Web Services the following steps n
   1. Make sure the version numbers are incremented when components have changed; the project makes use of [SEMVER](https://semver.org/). The version of the CDP4WebServer project shall be equal or higher than the highest version of any of it's project dependencies.
   1. Verify correctness of fixes using the test build configuration and the [[Integration Test Suite]]
   1. Build the solution in release mode
-  1. Archive the contents of the `CDP4-WebServices-Community-Edition\CDP4WebServer\bin\Release\net472` folder using ZIP and name the zip file: `CDP4WebServices-MAJOR.MINOR.PATCH.zip`, according to SEMVER and the versioning scheme explained above.
+  1. Archive the contents of the `CDP4-WebServices-Community-Edition\CDP4WebServer\bin\Release\net472` folder using ZIP and name the zip file: `COMETWebServices-MAJOR.MINOR.PATCH.zip`, according to SEMVER and the versioning scheme explained above.
   1. Create a tag (MAJOR.MINOR.PATCH) on the Git repository and push this to GitHub. The tag shall be the version number according to SEMVER and the versioning scheme explained above.
   1. Via the GitHub web-ui `draft a new release` referencing the tag and set the `release title` to `Version MAJOR.MINOR.PATCH`. The description of the release shall mention the updates referencing the GitHub issue numbers.
   1. Upload the ZIP archive to the drafted release
