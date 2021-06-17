@@ -23,6 +23,9 @@
 1. [[Migrations]]
 
 ## Database docs
+1. [[Schemas]]
+1. [[Tables]]
+1. [[Triggers]]
 
 ## Integration Test
 1. [[Integration Test Suite]]
