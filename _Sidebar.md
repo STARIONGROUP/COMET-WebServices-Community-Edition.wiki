@@ -23,6 +23,7 @@
 1. [[Migrations]]
 
 ## Database docs
+1. [[Databases]]
 1. [[Schemas]]
 1. [[Tables]]
 1. [[Triggers]]
