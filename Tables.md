@@ -26,9 +26,9 @@ As with the Thing table, these tables only contain currently active Things.
 Currently active in this case means that Things are present in the current state of the 10-25 model.
 
 ### Audit
-Audit tables are filled with data from the WebService, so from code.
+Audit tables are filled with data from the WebService, so from code, not database triggers.
 The idea is that every change to a Thing is written to an Audit table.
-Naming convention is "ThingName_"
+Naming convention is `ThingName_Audit`
 
 ### Cross table
 
