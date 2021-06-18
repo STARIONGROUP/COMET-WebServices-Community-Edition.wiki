@@ -27,6 +27,7 @@
 1. [[Schemas]]
 1. [[Tables]]
 1. [[Triggers]]
+1. [[Views]]
 
 ## Integration Test
 1. [[Integration Test Suite]]
