@@ -115,3 +115,5 @@ It is almost the same data as for a ???_revision table, but in this case only th
 In theory you can calculate the state of a non-abstract Thing using its ValueTypeDictonary data and its parent/generalization table's and cross tables' using the ???_Data() database Functions. That requires more database reads, thus slows down performance.
 
 Only normal tables have xyz_cache counterparts.
+
+A cache row is created in the WebService using the RevisionService class. The Things' complete object structure is serialized and saved to a new row in the Thing's xyz_cache table.
