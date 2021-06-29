@@ -105,3 +105,13 @@ A revision row is created in the WebService using the RevisionService class.
 The Things' complete object structure is serialized and saved to a new row in the Thing's Revision table.
 
 ### Cache
+Cache tables exists for performance reasons.
+A cache table contains the following data:
+- Iid -> Unique identifier
+- RevisionNumber -> The revision number of this specific version of the state of the Thing
+- Jsonb -> The state of the Thing as Json data
+
+It is almost the same data as for a ???_revision table, but in this case only the currently active version of the Thing is present in the table.
+In theory you can calculate the state of a non-abstract Thing using its ValueTypeDictonary data and its parent/generalization table's and cross tables' using the ???_Data() database Functions. That requires more database reads, thus slows down performance.
+
+Only normal tables have xyz_cache counterparts.
