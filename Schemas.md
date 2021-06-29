@@ -1,4 +1,4 @@
-## CDP4Server database schema's
+## CDP4Server Database Schema's
 The CDP4Server Database contains multiple [database schema's](https://www.postgresql.org/docs/12/ddl-schemas.html).
 
 ### SiteDirectory
