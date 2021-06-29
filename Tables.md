@@ -55,8 +55,8 @@ It is not present as a column in the ElementDefinition table.
 
 ### Audit
 The concept of auditing is that every change to a Thing is written to the database using specific audit tables.
-The naming convention for audit tables is `ThingName_Audit`, so ElementDefinition's Audit table name is `ElementDefinition_Audit`.
-For all Normal, Generalization and cross tables a `ThingName_Audit` counterpart exists in the database.
+The naming convention for audit tables is `[ThingName[_Audit`, so ElementDefinition's Audit table name is `ElementDefinition_Audit`.
+For all Normal, Generalization and cross tables a `[ThingName]_Audit` counterpart exists in the database.
 
 Rows in audit tables are created using several database triggers / functions that check for a specific setting that indicates that audit data must be stored.
 In the COMET WebService, this setting is set to the temporary `transaction_info` table, that is created in the WebService code (Cdp4TransactionManager) when a database transaction is created. The `transaction_info` table is removed immediately when the transaction is committed.
@@ -74,7 +74,7 @@ Every `UPDATE` SQL statement creates a new audit record only if the audit_enable
 Every `UPDATE` SQL statement sets the validity (column validTo) of the most recently created existing audit record only if the audit_enabled setting in the transaction_info table is set to true.
 Every `DELETE` SQL statement creates a new audit record only if the audit_enabled setting in the transaction_info table is set to true.
 
-Audit tables are used by the `ThingName_Data()` database functions. 
+Audit tables are used by the `[ThingName]_Data()` database functions. 
 These database functions are able to retrieve data for a specific moment in time.
 
 Audit tables are defined for normal tables but also for cross tables.
@@ -95,7 +95,7 @@ A revision number is actually a unique transaction number. Typically all updated
 EngineeringModel and SiteDirectory have their own separate Revision Number administration that can be found in their respective RevisionRegistry tables.
 The latest revision of all currently active Things can be found in the "normal" tables and in the Generalization tables.
 
-A revision table's naming convention is `[ThingName_Revision]`.
+A revision table's naming convention is `[ThingName]_Revision`.
 
 A revision table contains the following information:
 - `Iid` -> Unique identifier
@@ -110,7 +110,7 @@ The Things' complete object structure is serialized and saved to a new row in th
 ### Cache
 Cache tables exists for performance reasons.
 
-A cache table's naming convention is `[ThingName_Cache]`.
+A cache table's naming convention is `[ThingName]_Cache`.
 
 A cache table contains the following data:
 - `Iid` -> Unique identifier
