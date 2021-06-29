@@ -13,7 +13,7 @@ Next to these "default" columns, extra columns might also be defined, for exampl
 - Owner -> The Iid of the DomainOfExpertise that is the owner of this Thing.
 - Container -> The Iid of the Thing that contains this Thing.
 
-These extra columns only exist if the property is defined at the level of this Thing, not if it is defined in one of the Things in the Things' Generalization tree.
+These extra columns only exist if the property is defined at the level of this Thing, not if it is defined in one of the "parent Things" in the Things' Generalization tree.
 For example, ElementBase is a Generalization for ElementDefinition.
 ElementBase is a Generalization of OwnedThing, which means that the Owner property should be defined.
 This Owner property is defined as an extra column in the ElementBase table.
