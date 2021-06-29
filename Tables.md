@@ -1,27 +1,51 @@
 ## Tables
 
 ### Normal
-A "normal" Table is a table that holds a Thing's specific data.
+A "normal" Table is a table that holds a non-abstract Thing's specific data.
 For example, an ElementDefinition's specific data is stored in the ElementDefinition table that resides in the Iteration_xyz schema.
 
-A normal table contains more specific information about a Thing: 
-- Iid
-- Specific data stored in an hstore column named ValueTypeDirectory
-- Container: A reference to the Thing's container Thing.
-- Validity period
+A normal table contains more at least the following columns: 
+- Iid -> The row's unique identifier
+- ValueTypeDictionary -> Specific data stored in an hstore
+- Validity period -> ValidFrom and ValidTo columns that indicate the period in time this record is/was the current state of the Thing.
 
-As with the Thing table(s), these tables only contain currently active Things.
+Next to these "default" columns, extra columns might also be defined, for example:
+- Owner -> The Iid of the DomainOfExpertise that is the owner of this Thing.
+- Container -> The Iid of the Thing that contains this Thing.
+
+These extra columns only exist if he property is defined at the level of this Thing.
+
+Normal tables only contain data for currently active Things.
 Currently active in this case means that Things are still present in the current state of the 10-25 model.
 
 ### Generalization tables
 ECSS-E-TM-10-25 uses Generalization. In Object Oriented Programming (OOP) this is called Inheritance.
 A class can inherit its properties from another class. The other class is called a base class in OOP.
 In ECSS-E-TM-10-25 this base class is called a Generalization.
+
 There are specific tables for these Generalizations.
 For example, ElementBase is defined as a Generalization for ElementDefinition.
 In the Database a table for Elementbase and ElementDefinition can be found.
 DefinedThing is a generalization of ElementBase, so that table can also be found in the database.
 Thing is a generalization of DefinedThing, so that table can also be found in the database.
+
+As with normal tables, these tables only contain data for currently active Things.
+Currently active in this case means that Things are still present in the current state of the 10-25 model.
+
+A generalization table contains at least the following columns: 
+- Iid -> The row's unique identifier
+- ValueTypeDictionary -> Specific data stored in an hstore column named 
+- Validity period -> ValidFrom and ValidTo columns that indicate the period in time this record is/was the current state of the Thing.
+
+Next to these "default" columns, extra columns might also be defined, for example:
+- Owner -> The Iid of the DomainOfExpertise that is the owner of this Thing.
+- Container -> The Iid of the Thing that contains this Thing.
+
+These extra columns only exist if the property is defined at the level of this generalization.
+For example, ElementBase is a Generalization for ElementDefinition.
+ElementBase is a Generalization of OwnedThing, which means that the Owner property should be defined.
+This Owner property is defined as an extra column in the ElementBase table.
+It is not present as a column in the ElementDefinition table.
 
 ### Audit
 The idea is that every change to a Thing is written to an Audit table.
