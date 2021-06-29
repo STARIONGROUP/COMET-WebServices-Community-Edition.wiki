@@ -7,34 +7,37 @@ For example, an ElementDefinition's specific data is stored in the ElementDefini
 A normal table contains at least the following columns: 
 - Iid -> The row's unique identifier
 - ValueTypeDictionary -> Specific data stored in an hstore
-- Validity period -> ValidFrom and ValidTo columns that indicate the period in time this record is/was the current state of the Thing.
+- Validity period -> ValidFrom and ValidTo columns that indicate the period in time this record represents the current state of the Thing.
 
-Next to these "default" columns, extra columns might also be defined, for example:
+Next to these "default" columns, extra columns might also be defined. 
+For example:
 - Owner -> The Iid of the DomainOfExpertise that is the owner of this Thing.
 - Container -> The Iid of the Thing that contains this Thing.
 
-These extra columns only exist if the property is defined in ECSS-E-TM-10-25 at the level of this Thing. Not if it is defined at the level of one of the "parent Things" in the Things' Generalization tree.
+These extra columns only exist if the property is defined in ECSS-E-TM-10-25 at the level of the Thing. 
+If it is defined at the level of one of the "parent Things" in the Things' Generalization tree, the column is defined in the corresponding Generalization table.
+
 For example, ElementBase is a Generalization for ElementDefinition.
 ElementBase is a Generalization of OwnedThing, which means that the Owner property should be defined.
 This Owner property is defined as an extra column in the ElementBase table.
 It is not present as a column in the ElementDefinition table.
 
 Normal tables only contain data for currently active Things.
-Currently active in this case means that Things are still present in the current state of the 10-25 model.
+Currently active in this case means that Things are still present in the current state of the ECSS-E-TM-10-25 model.
 
 ### Generalization tables
-ECSS-E-TM-10-25 uses Generalization. In Object Oriented Programming (OOP) this is also called Inheritance.
-A class can partially inherit its properties from another (base)class. The other class is called a base class in OOP.
+ECSS-E-TM-10-25 uses the concept of Generalization. In Object Oriented Programming (OOP) this is also called Inheritance.
+A class can partially inherit its properties from another class, which is called a base class in OOP.
 In the ECSS-E-TM-10-25 UML model this base class is called a Generalization.
 
 Specific tables exist for all these Generalizations.
 For example, ElementBase is defined as a Generalization for ElementDefinition.
-In the Database tables for both ElementBase and ElementDefinition can be found.
+In the Database, tables for both ElementBase and ElementDefinition can be found.
 DefinedThing is a generalization of ElementBase, so a DefinedThing table can also be found in the database.
 Thing is a generalization of DefinedThing, so a Thing table can also be found in the database.
 
 As with normal tables, these tables only contain data for currently active Things.
-Currently active in this case means that Things are still present in the current state of the 10-25 model.
+Currently active in this case means that Things are still present in the current state of the ECSS-E-TM-10-25 model.
 
 A generalization table contains at least the following columns: 
 - Iid -> The row's unique identifier
@@ -54,11 +57,10 @@ It is not present as a column in the ElementDefinition table.
 ### Audit
 The concept of auditing is that every change to a Thing is written to the database using specific audit tables.
 The naming convention for audit tables is `ThingName_Audit`, so ElementDefinition's Audit table name is `ElementDefinition_Audit`.
-For all Normal, Generalization and cross tables an ???_Audit counterpart exists in the database.
+For all Normal, Generalization and cross tables an ThingName_Audit counterpart exists in the database.
 
-Rows in audit tables are created using several database triggers / functions.
-In the COMET WebService, a setting is set indicating that audit information needs to be written to the database.
-This setting can be found in the temporary `transaction_info` table, that is created in the WebService code (Cdp4TransactionManager) when a database transaction is created. The transaction_info table is removed immediately when the transaction is committed.
+Rows in audit tables are created using several database triggers / functions that check for a specific setting that indicates that audit data must be stored.
+In the COMET WebService, this setting is set to the temporary `transaction_info` table, that is created in the WebService code (Cdp4TransactionManager) when a database transaction is created. The transaction_info table is removed immediately when the transaction is committed.
 
 Every table that supports the creation of audit records contains two database triggers for this purpose:
 - [tableName]_audit_prepare
