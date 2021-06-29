@@ -4,7 +4,7 @@
 A "normal" Table is a table that holds a non-abstract Thing's specific data.
 For example, an ElementDefinition's specific data is stored in the ElementDefinition table that resides in the Iteration_xyz schema.
 
-A normal table contains more at least the following columns: 
+A normal table contains at least the following columns: 
 - Iid -> The row's unique identifier
 - ValueTypeDictionary -> Specific data stored in an hstore
 - Validity period -> ValidFrom and ValidTo columns that indicate the period in time this record is/was the current state of the Thing.
@@ -13,7 +13,7 @@ Next to these "default" columns, extra columns might also be defined, for exampl
 - Owner -> The Iid of the DomainOfExpertise that is the owner of this Thing.
 - Container -> The Iid of the Thing that contains this Thing.
 
-These extra columns only exist if the property is defined at the level of this Thing, not if it is defined in one of the "parent Things" in the Things' Generalization tree.
+These extra columns only exist if the property is defined in ECSS-E-TM-10-25 at the level of this Thing. Not if it is defined at the level of one of the "parent Things" in the Things' Generalization tree.
 For example, ElementBase is a Generalization for ElementDefinition.
 ElementBase is a Generalization of OwnedThing, which means that the Owner property should be defined.
 This Owner property is defined as an extra column in the ElementBase table.
@@ -23,15 +23,15 @@ Normal tables only contain data for currently active Things.
 Currently active in this case means that Things are still present in the current state of the 10-25 model.
 
 ### Generalization tables
-ECSS-E-TM-10-25 uses Generalization. In Object Oriented Programming (OOP) this is called Inheritance.
-A class can inherit its properties from another class. The other class is called a base class in OOP.
-In ECSS-E-TM-10-25 this base class is called a Generalization.
+ECSS-E-TM-10-25 uses Generalization. In Object Oriented Programming (OOP) this is also called Inheritance.
+A class can partially inherit its properties from another (base)class. The other class is called a base class in OOP.
+In the ECSS-E-TM-10-25 UML model this base class is called a Generalization.
 
-There are specific tables for these Generalizations.
+Specific tables exist for all these Generalizations.
 For example, ElementBase is defined as a Generalization for ElementDefinition.
-In the Database a table for Elementbase and ElementDefinition can be found.
-DefinedThing is a generalization of ElementBase, so that table can also be found in the database.
-Thing is a generalization of DefinedThing, so that table can also be found in the database.
+In the Database tables for both ElementBase and ElementDefinition can be found.
+DefinedThing is a generalization of ElementBase, so a DefinedThing table can also be found in the database.
+Thing is a generalization of DefinedThing, so a Thing table can also be found in the database.
 
 As with normal tables, these tables only contain data for currently active Things.
 Currently active in this case means that Things are still present in the current state of the 10-25 model.
@@ -52,13 +52,13 @@ This Owner property is defined as an extra column in the ElementBase table.
 It is not present as a column in the ElementDefinition table.
 
 ### Audit
-The idea is that every change to a Thing is written to an Audit table.
-Naming convention is `ThingName_Audit`, so ElementDefinition's Audit table name is `ElementDefinition_Audit`.
+The concept of auditing is that every change to a Thing is written to the database using specific audit tables.
+The naming convention for audit tables is `ThingName_Audit`, so ElementDefinition's Audit table name is `ElementDefinition_Audit`.
 For all Normal, Generalization and cross tables an ???_Audit counterpart exists in the database.
 
-Audit tables get filled with data using several database triggers.
-In the webservice, a setting is set to indicate that audit information needs to be written to the database.
-This setting can be found in the temporary transaction_info table, that is created in the WebService code (Cdp4TransactionManager) when a transaction is created. The transaction_info table is removed directly when the transaction is committed.
+Rows in audit tables are created using several database triggers / functions.
+In the COMET WebService, a setting is set indicating that audit information needs to be written to the database.
+This setting can be found in the temporary `transaction_info` table, that is created in the WebService code (Cdp4TransactionManager) when a database transaction is created. The transaction_info table is removed immediately when the transaction is committed.
 
 Every table that supports the creation of audit records contains two database triggers for this purpose:
 - [tableName]_audit_prepare
@@ -73,7 +73,8 @@ Every UPDATE statement creates a new audit record only if the audit_enabled sett
 Every UPDATE statement sets the validity (column validTo) of the most recently created existing audit record only if the audit_enabled setting in the transaction_info table is set to true.
 Every DELETE statement creates a new audit record only if the audit_enabled setting in the transaction_info table is set to true.
 
-Audit tables are used by the `ThingName_Data()` database functions. These tables retrieve data in the state it is/was at a specific moment in time.
+Audit tables are used by the `ThingName_Data()` database functions. 
+These database functions are able to retrieve data for a specific moment in time.
 
 Audit tables are defined for normal tables but also for cross tables.
 
@@ -89,8 +90,9 @@ A cross table contains the following information:
 
 ### Revision
 A revision table contains the complete state of a Thing in a specific revision.
-A revision number is a unique transaction number. Typically all updated/inserted rows in a single transaction share the same revision number.
-The latest revision of all currently active Things can be found in the "normal" tables and of course in the [schemaname].Thing table.
+A revision number is actually a unique transaction number. Typically all updated/inserted rows in a single transaction share the same revision number. 
+EngineeringModel and SiteDirectory have their own separate Revision Number administration that can be found in their respective RevisionRegistry tables.
+The latest revision of all currently active Things can be found in the "normal" tables and in the Generalization tables.
 
 A revision table contains the following information:
 - Iid -> Unique identifier
@@ -100,5 +102,6 @@ A revision table contains the following information:
 - Jsonb -> The state of the Thing as Json data
 
 A revision row is created in the WebService using the RevisionService class.
+The Things' complete object structure is serialized and saved to a new row in the Thing's Revision table.
 
 ### Cache
