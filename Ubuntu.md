@@ -128,7 +128,7 @@ In order to keep the database fast and responsive, a frequent `VACUUM` is requir
 
 ```
 0 0 * * 1-6 su postgres -c "vacuumdb -d cdp4server --analyze"
-0 0 * * 7 su postgres -c "vacuumdb --full --analyze"
+0 0 * * 7 su postgres -c "vacuumdb -d cdp4server --full --analyze"
 ```
 
 ### Backups
