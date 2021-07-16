@@ -1,23 +1,47 @@
 ## Functions
 
-**SiteDirectory:** 
+### SiteDirectory:
 **[ThingName]_Data()**
-For every normal Thing table, a Function exists that gets data from the (normal) [ThingName] table and combines that with data from the [ThingName_Audit] table, based on the current Session instant.
+
+For every normal and cross Thing table, a Function exists that gets data from the (normal/cross) [ThingName] table and combines that with data from the [ThingName_Audit] table, based on the current Session instant.
+
+**SiteDirectory.end_all_current_data_validity(partition_name text)**
+
+Loops through all the _Audit tables, disables all triggers, sets all `ValidTo` column values in the rows to 'Infinity'.
 
 
-- SiteDirectory.end_all_current_data_validity(partition_name text)
-- get_audit_enabled()
-- get_current_revision()
-- get_session_instant()
-- get_session_timeframe_start()
-- get_session_user()
-- get_transaction_time()
-- insert_data_from_audit(partition_name text, instant timestamp without time zone))
+**get_audit_enabled()**
 
-**EngineeringModel**
-- [ThingName]_Data()
-- get_current_revision()
+Checks if creation of rows in [*]\_Audit tables should be performed. This is a property that can be set in the `transaction_info` table that is (temporarily) created during a Database Transaction.
 
-**Iteration**
-- [ThingName]_Data()
+**get_current_revision()**
+
+Tries to get the current Revision number from the RevisionRegistry table for this transaction. Creates a new entry in the RevisionRegistry table if it is not yet there.
+
+**get_session_instant()**
+
+Tries to get the current Session instant (TimeStamp) from the `transaction_info` table that is (temporarily) created during a Database Transaction. Returns `infinity` if it isn't found.
+
+**get_session_timeframe_start()**
+
+Tries to get the period_start (TimeStamp) from the `transaction_info` table that is (temporarily) created during a Database Transaction. Returns `-infinity` (negative infinity) if it isn't found.
+
+**get_session_user()**
+**get_transaction_time()**
+**insert_data_from_audit(partition_name text, instant timestamp without time zone))**
+
+### EngineeringModel
+**[ThingName]_Data()**
+
+For every normal and cross Thing table, a Function exists that gets data from the (normal/cross) [ThingName] table and combines that with data from the [ThingName_Audit] table, based on the current Session instant.
+
+**get_current_revision()**
+
+
+
+
+### Iteration
+**[ThingName]_Data()**
+
+For every normal and cross Thing table, a Function exists that gets data from the (normal/cross) [ThingName] table and combines that with data from the [ThingName_Audit] table, based on the current Session instant.
 
