@@ -6,7 +6,8 @@
 1. [[Ubuntu]]
 1. [[CentOS]]
 1. [[openSUSE]]
-1. [[Configuration]]
+1. [[Configuration]] https://pgtune.leopard.in.ua/#/
+1. [[PostgreSQL Tuning|PostgreSQL_Tuning]]
 1. [[Restore default admin password]]
 
 ## Architecture
