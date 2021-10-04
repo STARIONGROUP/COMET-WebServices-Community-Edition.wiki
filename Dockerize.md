@@ -28,6 +28,8 @@ release-rc.bat [version] [dry]
 - **version** (required) - the version tag of the images. Should be in the form `x.y.z-rc#` the `#` should be the next incremented release candidate of that version.
 - **dry** (optional) - specify the word `dry` to make a dry-run of just building the images without pushing to the registry.
 
+After creating the **dry** version, please test the newly created docker image on your local computer.
+
 # Building Web Services Image Manually (instead of release.bat)
 
 Once the COMET Web Services have been [[Built|Build]] execute the docker command from the root directory to create a new image. This directory contains the *DockerFile*.
