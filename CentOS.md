@@ -1,3 +1,5 @@
+> DISCLAIMER: THESE INSTRUCTIONS ARE OUT OF DATE AND NO LONGER MAINTAINED. OUR PREFERED OS IS UBUNTU.
+
 # CentOS Installation Guide
 
 The CDP4 Server, a combination of the CDP4 Web Services and the CDP4 Database, can be deployed on CentOS. The following CentOS versions have been tested and are therefore supported:
