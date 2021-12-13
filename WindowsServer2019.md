@@ -14,6 +14,6 @@
 ### bin/config.json
 
 
-Updates:
-Coming soon...
+# Updates:
+### Coming soon...
 
