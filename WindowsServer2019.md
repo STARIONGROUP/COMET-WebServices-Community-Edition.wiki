@@ -1,6 +1,6 @@
 # Windows Server 2019 Installation Guide
 
-#First installation:
+# First installation:
 
 ## IIS Installation
 ### Install IIS
