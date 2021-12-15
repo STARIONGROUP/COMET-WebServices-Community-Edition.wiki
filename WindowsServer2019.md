@@ -18,75 +18,94 @@ If Internet Information Services isn't already installed on the server, then we 
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-01.png">
 
 >- Confirm using `Next` button
+
 ---
 <br/><br/>
 
+---
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-02.png">
 
 >- Select `Role-based or feature-based installation`
 >- Confirm using `Next` button
+
 ---
 <br/><br/>
 
+---
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-03.png">
 
 >- Select the correct Server, or virtual hard disk. 
 >- Confirm using `Next` button
+
 ---
 <br/><br/>
 
+---
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-04.png">
 
 >- Select the option `Web Server (IIS)`
 >- After you select this option a dialog pops up (see image below)
+
 ---
 <br/><br/>
 
+---
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-05.png">
 
 >- Confirm installation of IIS Management Console by clicking `Add Features`
+
 ---
 <br/><br/>
 
+---
 At this point the `Web Server (IIS)` option will be selected.<br/>
 Depending on previous installations, the option can be expandable (Image 1 below), or not (Image 2 below).
 
 **Image 1**
+
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-06.png">
 
 In case the option is expandable immediately, please select ASP.NET 4.7 (or higher) under `Web Server => Application Development` together with `ISAPI Extensions` and `ISAPI FIlters`.
 >- Confirm using `Next` button
 
 **Image 2**
+
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-11.png">
 
 In case the option is NOT expandable immediately then after the IIS installation is done, we need to execute `Add roles and features` in the Server Manager a second time and select the option as shown in Image 1 (see above) to finish the installation.
 
 >- Confirm using `Next` button
+
 ---
 <br/><br/>
 
+---
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-07.png">
 
 >- Select the option `ASP.NET 4.7` (or higher)
 >- Confirm using `Next` button
+
 ---
 <br/><br/>
 
+---
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-08.png">
 
 >- Confirm using `Next` button
+
 ---
 <br/><br/>
 
+---
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-09.png">
 
 >- Select the option `Basic Authentication` under `Web Server => Security`
 >- Confirm using `Next` button
+
 ---
 <br/><br/>
 
-
+---
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-10.png">
 
 >- Confirm using the `Install` button
@@ -97,30 +116,37 @@ Depending on previous steps we might need to run the installation again (see ima
 ---
 <br/><br/>
 
+---
 ## Install COMET Webservice for IIS
 Although the COMET Webservice can be added to an existing IIS Website (root, and subfolder), for this installation manual we have chosen to create a new Website and install the COMET Webservice in its root folder. 
 
 ### Create Website
 
 >- Open IIS Manager
+
 ---
 <br/><br/>
 
+---
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-12.png">
 
 >- Right click on the `Sites` node and choose `Add Website` from the menu  
+
 ---
 <br/><br/>
 
+---
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-13.png">
 
 >- Choose a Site name
 >- Choose the Application pool (preferred way is to create a new Application pool for optimal execution isolation of the COMET Webservice)
 >- Choose the physical path to the COMET Webservices' location on disk. 
 >- Set the binding data as preferred
+
 ---
 <br/><br/>
 
+---
 ### User Access rights
 The user that is defined in the Application Pool that was created for the web site should have correct access to the comet-webservice folder:
 
@@ -134,6 +160,7 @@ For more information on IIS user access see [Microsoft Documentation on Applicat
 ---
 <br/><br/>
 
+---
 ### Add Files to Website
 
 Download the latest `COMET-Webservices-IIS-x.x.x.zip` file from [COMET Webservice releases](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases)
@@ -147,6 +174,7 @@ The end result should be that the root folder contains two `.config` files and a
 ---
 <br/><br/>
 
+---
 ### bin/config.json
 
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-15.png">
@@ -159,9 +187,11 @@ For that to be the case we need to **rename the file** to `config.json`.
 The reason for this manual step is that we do not want to overwrite the config.json settings during **updates**. In every COMET-Webservices for IIS zip file, a new version of the `config.json.new` file can be found that can be used as a reference to update the `config.json` file.
 
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-16.png">
+
 ---
 <br/><br/>
 
+---
 After renaming `config.json.new` to `config.json` we open the file, for example using notepad.
 
 The only thing that needs to be changed is here is the Backtier section according to the COMET (Postgres) database installation.
@@ -176,9 +206,11 @@ Don't forget to save the file.
 Changes to parent (web server) config files are necessary for the COMET Webservice for IIS to execute correctly.
 
 To make these changes, please open the Configuration Editor (right panel) at the `WebServer level` as indicated in the left panel in the above image.
+
 ---
 <br/><br/>
 
+---
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-18.png">
 
 On the WebServer level in IIS, certain config values are locked for changes in deeper hierarchycal configuration levels ([Microsoft Documentation on IIS config file hierarchy](https://docs.microsoft.com/en-us/iis/get-started/planning-your-iis-architecture/iis-7-and-iis-8-configuration-reference)).
@@ -199,6 +231,7 @@ If you browse to the website, the COMET Webservices' Welcome page should show.
 ---
 <br/><br/>
 
+---
 # Updates
 Updating the COMET Webservice for IIS works pretty much the same as installing it for the first time.
 
@@ -209,6 +242,7 @@ Download the latest `COMET-Webservices-IIS-x.x.x.zip` file from [COMET Webservic
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-14.png">
 
 >- Extract the files from the latest COMET Webservice for IIS zipfile to the root folder of the IIS Website.
+
 <br/>
 
 The end result should be that the root folder contains two `.config` files and a `Bin` folder.
@@ -216,6 +250,7 @@ The end result should be that the root folder contains two `.config` files and a
 ---
 <br/><br/>
 
+---
 ### bin/config.json
 
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-15.png">
