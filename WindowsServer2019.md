@@ -93,6 +93,7 @@ In case the option is NOT expandable immediately then after the IIS installation
 
 IIS will now be installed and when it is finished the server should be restarted. 
 Depending on previous steps we might need to run the installation again (see image 1 and image 2 above).
+
 ---
 <br/><br/>
 
@@ -129,6 +130,7 @@ The user that is defined in the Application Pool that was created for the web si
 - Write
 
 For more information on IIS user access see [Microsoft Documentation on Application Pool Identities](https://docs.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities) 
+
 ---
 <br/><br/>
 
@@ -141,6 +143,7 @@ Download the latest `COMET-Webservices-IIS-x.x.x.zip` file from [COMET Webservic
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-14.png">
 
 The end result should be that the root folder contains two `.config` files and a `Bin` folder
+
 ---
 <br/><br/>
 
@@ -192,12 +195,11 @@ If the section is unlocked successfully, you will see the option `Lock Section` 
 Don't forget to Apply the changes.
 
 If you browse to the website, the COMET Webservices' Welcome page should show. 
+
 ---
 <br/><br/>
 
-
 # Updates
-
 Updating the COMET Webservice for IIS works pretty much the same as installing it for the first time.
 
 ### Update Website files
@@ -205,9 +207,12 @@ Updating the COMET Webservice for IIS works pretty much the same as installing i
 Download the latest `COMET-Webservices-IIS-x.x.x.zip` file from [COMET Webservice releases](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases)
 
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-14.png">
+
 >- Extract the files from the latest COMET Webservice for IIS zipfile to the root folder of the IIS Website.
+<br/>
 
 The end result should be that the root folder contains two `.config` files and a `Bin` folder.
+
 ---
 <br/><br/>
 
