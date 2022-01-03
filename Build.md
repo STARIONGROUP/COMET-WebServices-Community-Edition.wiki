@@ -37,6 +37,6 @@ In order to create a new release of the COMET Web Services the following steps n
   1. Compute the SHA256 hash of the zip archives
   1. Create a tag (MAJOR.MINOR.PATCH) on the Git repository and push this to GitHub. The tag shall be the version number according to SEMVER and the versioning scheme explained above.
   1. Via the GitHub web-ui `draft a new release` referencing the tag and set the `release title` to `Version MAJOR.MINOR.PATCH`. The description of the release shall mention the updates referencing the GitHub issue numbers.
-  1. Upload the ZIP archives to the drafted release, add the previously computed SHA256 hash to the release notes
+  1. Upload the ZIP archives to the drafted release, add the previously computed SHA256 hashes to the release notes
   1. Save the new release
   1. Update any installation documentation on the Wiki to reflect version changes and potential updated installation instructions
