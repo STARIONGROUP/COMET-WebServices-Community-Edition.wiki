@@ -7,15 +7,15 @@ This page describes the procedure for a COMET Webservice for IIS initial install
 
 # Postgres Installation
 
->- Download the latest PostgreSql version 12.x release from the [PostgreSql download website ](https://www.postgresql.org/download/).
->- Install PostgreSql version 12.x
->   - Make sure that all components that can be installed in the installation are installed.
->   - Don't forget the admin user password that you need to define during installation. We need it for later use.
->   - Leave the option `Default Locale` when asked for a locale to use for the database cluster.
->- After PostgreSql installation, make sure that the PostgreSql database can be accessed from the server where the COMET Webservice for IIS will be running.
->- Download the [PostgreSql initialization script](https://github.com/RHEAGROUP/COMET-Docker/blob/development/cdp4-database-community-edition/cdp4server.sql) and save it somewhere on disk (<FileLocation>\cdp4server.sql).
->- Run the PostgreSql initialization script as a PostgreSql admin user using psql, which is located in the `Program Files\PostgreSQL\12\bin` folder:
->    -  `psql -h localhost -U postgres -p 5432 -q -f <FileLocation>\cdp4server.sql`
+- Download the latest PostgreSql version 12.x release from the [PostgreSql download website ](https://www.postgresql.org/download/).
+- Install PostgreSql version 12.x
+   - Make sure that all components that can be installed in the installation are installed.
+   - Don't forget the admin user password that you need to define during installation. We need it for later use.
+   - Leave the option `Default Locale` when asked for a locale to use for the database cluster.
+- After PostgreSql installation, make sure that the PostgreSql database can be accessed from the server where the COMET Webservice for IIS will be running.
+- Download the [PostgreSql initialization script](https://github.com/RHEAGROUP/COMET-Docker/blob/development/cdp4-database-community-edition/cdp4server.sql) and save it somewhere on disk (<FileLocation>\cdp4server.sql).
+- Run the PostgreSql initialization script as a PostgreSql admin user using psql, which is located in the `Program Files\PostgreSQL\12\bin` folder:
+    -  `psql -h localhost -U postgres -p 5432 -q -f <FileLocation>\cdp4server.sql`
 
 <br/><br/>
 
