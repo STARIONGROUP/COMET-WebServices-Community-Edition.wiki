@@ -55,7 +55,7 @@ It is not present as a column in the ElementDefinition table.
 
 ### Audit
 The concept of auditing is that every change to a Thing is written to the database using specific audit tables.
-The naming convention for audit tables is `[ThingName[_Audit`, so ElementDefinition's Audit table name is `ElementDefinition_Audit`.
+The naming convention for audit tables is `[ThingName]_Audit`, so ElementDefinition's Audit table name is `ElementDefinition_Audit`.
 For all Normal, Generalization and cross tables a `[ThingName]_Audit` counterpart exists in the database.
 
 Rows in audit tables are created using several database triggers / functions that check for a specific setting that indicates that audit data must be stored.
