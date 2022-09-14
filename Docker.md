@@ -65,10 +65,10 @@ Perform the following steps to deploy:
 ```
 docker network create cdp4
 
-docker pull rheagroup/cdp4-database-community-edition:1.3.0
+docker pull rheagroup/cdp4-database-community-edition:2.0.0
 docker run -p 5432:5432 -it -d --name cdp4-database-community-edition --net cdp4 rheagroup/cdp4-database-community-edition:2.0.0
 
-docker pull rheagroup/cdp4-services-community-edition:4.0.0
+docker pull rheagroup/cdp4-services-community-edition:6.0.0
 docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4 rheagroup/cdp4-services-community-edition:6.0.0
 ```
 
