@@ -21,6 +21,9 @@ The COMET Web Services solution contains three *build* configurations:
 
 ## Release
 
+**LAST STEP IS CREATING AND PUSHING THE DOCKER CONTAINER. DON'T FORGET THAT!!!**
+[Link to dockerize Wiki](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/wiki/Dockerize)
+
 In order to create a new release of the COMET Web Services the following steps need to be taken.
 
   1. Make sure the version numbers are incremented when components have changed; the project makes use of [SEMVER](https://semver.org/). The version of the CDP4WebServer project shall be equal or higher than the highest version of any of it's project dependencies.
