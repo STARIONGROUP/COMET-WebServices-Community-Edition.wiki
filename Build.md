@@ -41,5 +41,5 @@ In order to create a new release of the COMET Web Services the following steps n
   1. Save the new release
   1. Update any installation documentation on the Wiki to reflect version changes and potential updated installation instructions
 
-LAST STEP IS CREATING AND PUSHING THE DOCKER CONTAINER. DON'T FORGET THAT!!!
+**LAST STEP IS CREATING AND PUSHING THE DOCKER CONTAINER. DON'T FORGET THAT!!!**
 [Link to dockerize Wiki](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/wiki/Dockerize)
