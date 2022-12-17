@@ -1,13 +1,11 @@
 ## Development Environment
 
-The COMET Services are developed using Visual Studio 2019. The COMET Webservices contain multiple projects that target `net472`. `net472` is not yet a part of Visual Studio, the **.NET Framework 4.7.2 Developer pack** needs to be downloaded from the Microsoft website and installed. It is listed [here](https://www.microsoft.com/net/download), or can be downloaded directly from [here](https://www.microsoft.com/net/download/thank-you/net472-developer-pack).
-
-> It may be that the **.NET Framework 4.7.2 Developer pack** needs to be separately installed as well.
+The COMET Services are developed using Visual Studio 2022. The COMET Webservices contain multiple projects that target `netstandard2.0` or `net472`.
 
 The following tools are used by the RHEA development team:
 
-  - Visual Studio 2019 Professional (Community Edtion will work as well)
-  - Resharper Ultimate 2018.1.3 or later
+  - Visual Studio 2022 Professional (Community Edtion will work as well)
+  - Resharper Ultimate 2022.1.2 or later
   - Git Extensions
   - Docker
 
