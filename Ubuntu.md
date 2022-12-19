@@ -4,6 +4,7 @@ The COMET Server, a combination of the COMET Web Services and the COMET Database
 
   - 18.04.5 LTS (Bionic Beaver)
   - 20.04.1 LTS (Focal Fossa)
+  - 22.04.1 LTS (Jammy Jellyfish)
 
 Other versions may work as well. If you have successfully deployed the COMET Web Services on another version of Ubuntu, or other OS, feel free to update this page.
 
@@ -101,7 +102,7 @@ Initialize the COMET Database cluster with the following settings:
 | locale   | UTF-8    |
 | location | /opt/comet/backtier/postgres/data |
 
-> Make sure that when you change any of the settings stated in the table above these are reflected in the following steps as well.
+> Make sure that when you change any of the settings stated in the table above these are reflected in the following steps as well. The `name` property should not contain spaces, hyphens or other special characters.
 
 ```
 sudo mkdir -p /opt/comet/backtier/postgres/data
