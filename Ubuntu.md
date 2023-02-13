@@ -165,7 +165,7 @@ The COMET Web Services can be deployed to the same Linux box. The following tabl
 Download the latest version of the COMET Web Services from Github. Visit the [[releases page|https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases]] to get the copy the Url of the latest version.
 
 ```
-wget https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases/download/7.1.0/COMETWebservices-7.1.0.zip
+wget https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases/download/7.1.1/COMETWebservices-7.1.1.zip
 ```
 
 Create the directory where the COMET Web Services will be deployed.
@@ -177,7 +177,7 @@ sudo mkdir -p /opt/comet/midtier/nancyfx
 Unzip the downloaded package to the installation directory:
 
 ```
-sudo unzip COMETWebservices-7.1.0.zip -d /opt/comet/midtier/nancyfx/
+sudo unzip COMETWebservices-7.1.1.zip -d /opt/comet/midtier/nancyfx/
 ```
 
 Create a daemon user that will run the COMET Web services, and make this user the owner of the COMET Web Services installation directory.
@@ -316,7 +316,7 @@ The last step is to clean up the files that were downloaded and are no longer ne
 
 ```
 rm cometserver.sql
-rm COMETWebServices-7.1.0.zip
+rm COMETWebServices-7.1.1.zip
 ```
 
 ## SSL and Certbot
