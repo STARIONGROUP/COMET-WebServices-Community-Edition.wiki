@@ -1,8 +1,8 @@
 # E-TM-10-25 Possible Cyclic Cycles
 
-The COMET data model, derived from [ECSS-E-TM-10-25A-Annex-A](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki/ECSS-E-TM-10-25A-Annex-A), is an object graph in which potential cyclic references can be created when the datatypes are instantiated. The creation of such cyclic data shall not be permiited by software implementations. The COMET Webservices makes sure that cyclic data is avoided, the validations are implemented in the `SideEffects`. In case a cycle would be introduced in the dataset a `AcyclicValidationException` is thrown.
+The CDP4-COMET data model, derived from [ECSS-E-TM-10-25A-Annex-A](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki/ECSS-E-TM-10-25A-Annex-A), is an object graph in which potential cyclic references can be created when the datatypes are instantiated. The creation of such cyclic data shall not be permiited by software implementations. The CDP4-COMET Webservices makes sure that cyclic data is avoided, the validations are implemented in the `SideEffects`. In case a cycle would be introduced in the dataset a `AcyclicValidationException` is thrown.
 
-The following tables provide an overview of the datatypes where cylces may occur and a link to the COMET Web Services source code where the potential for cyclic references are checked and prohibited. 
+The following tables provide an overview of the datatypes where cylces may occur and a link to the CDP4-COMET Web Services source code where the potential for cyclic references are checked and prohibited. 
 
 ## EngineeringModel namespace
 

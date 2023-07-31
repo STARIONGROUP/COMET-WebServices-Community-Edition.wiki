@@ -1,6 +1,6 @@
 ## Configuration
 
-The COMET Web Services are configured using multiple json files. The main application is configured using the `config.json` in the root of the application. The authentication providers are configured using their respective configuration files. The Community Edition provides support for COMET Database authentication, the Enterprise Edition provides support for other authentication providers such as LDAP.
+The CDP4-COMET Web Services are configured using multiple json files. The main application is configured using the `config.json` in the root of the application. The authentication providers are configured using their respective configuration files. The Community Edition provides support for CDP4-COMET Database authentication, the Enterprise Edition provides support for other authentication providers such as LDAP.
 
 ### Main Configuration
 
@@ -56,17 +56,17 @@ The `Midtier` section is used to configure the connection to the database
   - Port: The port on which the PostgreSQL cluster is listening.
   - UserName: The username that is used to connect to the PostgreSQL database. The default installation uses "cdp4".
   - Password: The password that is used to connect to the PostgreSQL database. The default installation uses "cdp4".
-  - Database: The name of the COMET database on the PostgreSQL cluster. The default installation uses "cdp4server".
-  - DatabaseRestore: The name of the COMET Restore database on the PostgreSQL cluster. The default installation uses "cdp4serverrestore".
-  - DatabaseManage: The name of the COMET management database on the PostgreSQL cluster. The default installation uses "cdp4manage".
+  - Database: The name of the CDP4-COMET database on the PostgreSQL cluster. The default installation uses "cdp4server".
+  - DatabaseRestore: The name of the CDP4-COMET Restore database on the PostgreSQL cluster. The default installation uses "cdp4serverrestore".
+  - DatabaseManage: The name of the CDP4-COMET management database on the PostgreSQL cluster. The default installation uses "cdp4manage".
   - StatementTimeout: The time to wait (in seconds) while trying to execute a command before terminating the attempt and generating an error. The default installation uses 180. Setting this value to zero means infinity.
-  - LogSqlCommands: a value indicating whether SQL commands should by logged in the COMET Services log file, this is an experimental feature and should be set to false,
-  - IsDbSeedEnabled: a value indicating whether the COMET Services can be seed with an ECSS-E-TM-10-25A Annex C.3 file. This should only be used when setting up a new server and loading the data from an Annex C.3 file, during production this value should be set to false,
-  - IsDbRestoreEnabled: a value indicating whether the COMET Services can be restored. This is used during testing and development to quickly reset the content of the database. During production this value should be set to false.
+  - LogSqlCommands: a value indicating whether SQL commands should by logged in the CDP4-COMET Services log file, this is an experimental feature and should be set to false,
+  - IsDbSeedEnabled: a value indicating whether the CDP4-COMET Services can be seed with an ECSS-E-TM-10-25A Annex C.3 file. This should only be used when setting up a new server and loading the data from an Annex C.3 file, during production this value should be set to false,
+  - IsDbRestoreEnabled: a value indicating whether the CDP4-COMET Services can be restored. This is used during testing and development to quickly reset the content of the database. During production this value should be set to false.
 
 ### Authentication Configuration
 
-The authentication configuration is placed in the same folder as the Authentication plugin. The Community Edition only supports COMET Database Authentication. Multiple authentication plugins can be installed at the same time. The configuration files can be used to determine the rank (priority) in which authentication should occur. A typical scenario would be to use 1 LDAP server and as fallback the COMET Database Authentication plugin.
+The authentication configuration is placed in the same folder as the Authentication plugin. The Community Edition only supports CDP4-COMET Database Authentication. Multiple authentication plugins can be installed at the same time. The configuration files can be used to determine the rank (priority) in which authentication should occur. A typical scenario would be to use 1 LDAP server and as fallback the CDP4-COMET Database Authentication plugin.
 
 The default configuration is the following:
 

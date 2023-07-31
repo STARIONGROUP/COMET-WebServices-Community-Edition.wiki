@@ -1,5 +1,5 @@
 # Introduction
-The COMET-Web Service has a migration engine that allows it to update the database with new sql scripts that are applied on top of the initial one. 
+The CDP4-COMET-Web Service has a migration engine that allows it to update the database with new sql scripts that are applied on top of the initial one. 
 The purpose of this page is to describe how it works and what the developer shall do to create other additional scripts to add features or fix bugs.
 
 # Runtime

@@ -5,8 +5,6 @@
 1. [[Docker]]
 1. [[Ubuntu]]
 1. [[Windows Server 2019|WindowsServer2019]]
-1. [[CentOS]]
-1. [[openSUSE]]
 1. [[Configuration]] https://pgtune.leopard.in.ua/#/
 1. [[PostgreSQL Tuning|PostgreSQL_Tuning]]
 1. [[Restore default admin password]]

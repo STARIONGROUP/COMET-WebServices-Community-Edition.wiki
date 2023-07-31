@@ -1,6 +1,6 @@
 # Introduction
 
-The COMET Webservices and database are available as Docker images. This page describes how to create the Docker images. To deploy these images refer to the [[Docker]] page. For complete documentation on Docker itself, please refer to the [official docs](https://docs.docker.com/)
+The CDP4-COMET Webservices and database are available as Docker images. This page describes how to create the Docker images. To deploy these images refer to the [[Docker]] page. For complete documentation on Docker itself, please refer to the [official docs](https://docs.docker.com/)
 
 > These docs are written for developers that have access to the RHEA Group account on Docker Hub. However, if you don't have such an account you can still use these steps to build, tag and push to your own private docker repository.
 
@@ -32,7 +32,7 @@ After creating the **dry** version, please test the newly created docker image o
 
 # Building Web Services Image Manually (instead of release.bat)
 
-Once the COMET Web Services have been [[Built|Build]] execute the docker command from the root directory to create a new image. This directory contains the *DockerFile*.
+Once the CDP4-COMET Web Services have been [[Built|Build]] execute the docker command from the root directory to create a new image. This directory contains the *DockerFile*.
 
 > Use the Docker CLI to execute the docker commands
 
@@ -53,7 +53,7 @@ docker run -p 5432:5432 -it -d --name cdp4-database-community-edition --net cdp4
 docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4 cdp4-services-community-edition:x.y.z
 ```
 
-Tag and Push the COMET Web Services to Docker Hub
+Tag and Push the CDP4-COMET Web Services to Docker Hub
 
 ```
 docker tag cdp4-services-community-edition:x.y.z rheagroup/cdp4-services-community-edition:x.y.z

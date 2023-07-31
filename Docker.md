@@ -1,7 +1,7 @@
 ## Docker Compose
 
 ### Introduction
-The easiest way to deploy the COMET Services Community Edition is to make use of Docker Compose. This repository includes a handy script to run the webservices in a dockerized fashion. This is intended for development use. For docker compose installations of the webservices, including in production environments, refer to [CDP4-Docker-Compose](https://github.com/RHEAGROUP/CDP4-Docker-Compose) which uses the officially released images.
+The easiest way to deploy the CDP4-COMET Services Community Edition is to make use of Docker Compose. This repository includes a handy script to run the webservices in a dockerized fashion. This is intended for development use. For docker compose installations of the webservices, including in production environments, refer to [CDP4-COMET-Docker-Compose](https://github.com/RHEAGROUP/CDP4-Docker-Compose) which uses the officially released images.
 
 The script makes a release build of the source code, creates an image, pulls the latest database image and fires up the containers in a linked fashion.
 
@@ -33,30 +33,12 @@ Available commands:
 - `nginx` - builds the latest from solution and launches it behind an nginx container with basic setup. The services are accessible through `http://localhost:8088` and no longer through port `5000`.
 - `nginxdown` - stops and removes all containers in the nginx configuration.
 
-### For Developers
-
-Runs only the database, webservices should be running alongside in e.g. Visual Studio
-
-- `dev` - Spins up database only.
-- `devbg` - Same as `dev` but the container is run in background mode.
-- `devdown` - stops and removes the container. Volume information is not lost.
-
-### For Testing
-
-Runs only the bare database, webservices should be running alongside in e.g. Visual Studio. To be used to execute [ecss-10-25-annexc-integration-tests](https://github.com/RHEAGROUP/ecss-10-25-annexc-integration-tests)
-
-- `devtest` - Spins up bare database only.
-- `devtestbg` - Same as `devtest` but the container is run in background mode.
-- `devtestdown` - stops and removes the container. Volume information is not lost.
-
-To verify that the services are running navigate to `localhost:5000/SiteDirectory` you should be prompted for standard credentials which are `admin/pass`.
-
 ## Pure Docker Deployment
 
 The [[RHEA Group|https://www.rheagroup.com]] maintains multiple docker images on [[Docker Hub|https://hub.docker.com/u/rheagroup/]]. Two docker images are required:
 
-  * [[COMET Database Community Edition|https://hub.docker.com/r/rheagroup/cdp4-database-community-edition/]]
-  * [[COMET Services Community Edition|https://hub.docker.com/r/rheagroup/cdp4-services-community-edition/]]
+  * [[CDP4-COMET Database Community Edition|https://hub.docker.com/r/rheagroup/cdp4-database-community-edition/]]
+  * [[CDP4-COMET Services Community Edition|https://hub.docker.com/r/rheagroup/cdp4-services-community-edition/]]
 
 Release candidate images are hosted in the packages of this repository (https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/packages/265915).
 
@@ -74,6 +56,24 @@ docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4
 ```
 
 Make use of Nginx or Apache to act as a reverse proxy using SSL. Forward port 443 to port 5000 and verify that the Web Services are running by navigating to https://your-host-name/SiteDirectory. The default username and password are `admin` and `pass`
+
+### For Developers
+
+Runs only the database, webservices should be running alongside in e.g. Visual Studio
+
+- `dev` - Spins up database only.
+- `devbg` - Same as `dev` but the container is run in background mode.
+- `devdown` - stops and removes the container. Volume information is not lost.
+
+### For Testing
+
+Runs only the bare database, webservices should be running alongside in e.g. Visual Studio. To be used to execute [ecss-10-25-annexc-integration-tests](https://github.com/RHEAGROUP/ecss-10-25-annexc-integration-tests)
+
+- `devtest` - Spins up bare database only.
+- `devtestbg` - Same as `devtest` but the container is run in background mode.
+- `devtestdown` - stops and removes the container. Volume information is not lost.
+
+To verify that the services are running navigate to `localhost:5000/SiteDirectory` you should be prompted for standard credentials which are `admin/pass`.
 
 ## Docker File
 

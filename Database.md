@@ -1,8 +1,8 @@
 # PostgreSQL
 
-The COMET Datastore is built using the [[PostgreSQL|https://www.postgresql.org] relational database. PostgreSQL is a powerful, open source object-relational database system. It has more than 15 years of active development and a proven architecture that has earned it a strong reputation for reliability, data integrity, and correctness. It runs on all major operating systems, including Linux, UNIX (AIX, BSD, HP-UX, macOS, Solaris), and Windows. It is fully ACID compliant, has full support for foreign keys, joins, views, triggers, and stored procedures (in multiple languages). It includes most SQL:2008 data types, including INTEGER, NUMERIC, BOOLEAN, CHAR, VARCHAR, DATE, INTERVAL, and TIMESTAMP.
+The CDP4-COMET Datastore is built using the [[PostgreSQL|https://www.postgresql.org] relational database. PostgreSQL is a powerful, open source object-relational database system. It has more than 15 years of active development and a proven architecture that has earned it a strong reputation for reliability, data integrity, and correctness. It runs on all major operating systems, including Linux, UNIX (AIX, BSD, HP-UX, macOS, Solaris), and Windows. It is fully ACID compliant, has full support for foreign keys, joins, views, triggers, and stored procedures (in multiple languages). It includes most SQL:2008 data types, including INTEGER, NUMERIC, BOOLEAN, CHAR, VARCHAR, DATE, INTERVAL, and TIMESTAMP.
 
-> COMET is supported on PostgreSQL version 9.6 and above
+> CDP4-COMET is supported on PostgreSQL version 9.6 and above
 
 An enterprise class database, PostgreSQL boasts sophisticated features such as Multi-Version Concurrency Control (MVCC), point in time recovery, tablespaces, asynchronous replication, nested transactions (savepoints), online/hot backups, a sophisticated query planner/optimizer, and write ahead logging for fault tolerance. It supports international character sets, multibyte character encodings, Unicode, and it is locale-aware for sorting, case-sensitivity, and formatting. It is highly scalable both in the sheer quantity of data it can manage and in the number of concurrent users it can accommodate. There are active PostgreSQL instances in production environments that manage many terabytes of data, as well as clusters managing petabytes. Some general PostgreSQL limits are included in the table below:
 
@@ -20,7 +20,7 @@ An enterprise class database, PostgreSQL boasts sophisticated features such as M
 
 # Database Structure
 
-The COMET makes use of 3 databases in the PostgreSQL cluster:
+The CDP4-COMET makes use of 3 databases in the PostgreSQL cluster:
   - cdp4server
   - cdp4serverrestore
   - cdp4manage
@@ -39,7 +39,7 @@ The COMET makes use of 3 databases in the PostgreSQL cluster:
 
 ## cdp4server
 
-All the active data of the COMET is stored in the **cdp4server** database.
+All the active data of the CDP4-COMET is stored in the **cdp4server** database.
 
 ## cdp4serverrestore
 

@@ -1,6 +1,6 @@
 ## PostgreSQL Tuning
 
-The COMET server relies on PostgreSQL to store and retrieve the data. The standard configuration of PostgreSQL may not suffice for a production environment and is of course also dependent on the specs of the server COMET is hosted on. In order to determine the configuration parameters for PostgreSQL we recommend [PGTune](https://pgtune.leopard.in.ua/#/). Make sure to use "Mixed type of application" for **DB Type**.
+The CDP4-COMET server relies on PostgreSQL to store and retrieve the data. The standard configuration of PostgreSQL may not suffice for a production environment and is of course also dependent on the specs of the server CDP4-COMET is hosted on. In order to determine the configuration parameters for PostgreSQL we recommend [PGTune](https://pgtune.leopard.in.ua/#/). Make sure to use "Mixed type of application" for **DB Type**.
 
 In case you are using a Docker deployment using docker-compose, make use to use these settings as well, see example below:
 

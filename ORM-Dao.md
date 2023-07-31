@@ -11,7 +11,7 @@ The `BaseDao` class is the abstract super class from which all Dao classes inher
 
 ## Generated Dao Classes
 
-For each class in the COMET Data Model a corresponding `Dao` class is generated. For each **concrete** class an `IDao` interface is generated as well that is then also implemented by the correspding `Dao` class.
+For each class in the CDP4-COMET Data Model a corresponding `Dao` class is generated. For each **concrete** class an `IDao` interface is generated as well that is then also implemented by the correspding `Dao` class.
 
 > The `IDao` interfaces are injected into the [[Service|CDP4WebServices.API-Service]] classes of the `CDP4WebServices.API` project using [Autofac](https://autofac.org/) property injection.
 
@@ -19,7 +19,7 @@ The code snippets below show the generated [ElementDefinitionDao](https://github
 
 ### class definition
 
-Each generated `Dao` inherits from its super class according to the COMET Data Model. Concrete COMET Data Model classess also implement the corresponding `IDao` interface.
+Each generated `Dao` inherits from its super class according to the CDP4-COMET Data Model. Concrete CDP4-COMET Data Model classess also implement the corresponding `IDao` interface.
 
 The example below shows that the `ElementDefinitionDao` derives from `ElementBaseDao` and implements the `IElementDefinitionDao` interface.
 
@@ -105,7 +105,7 @@ public virtual IEnumerable<CDP4Common.DTO.ElementDefinition> Read(NpgsqlTransact
 }
 ```
 
-The `MapToDto` method converts the data that is returned from the database as a recordset into a DTOs specific for the `Dao`, in this case instances of `ElementDefinition`. Due to the fact that the Dao classes are generated fromt the COMET Data Model (as are the PostgreSQL SQL schema) it makes sense to have these mappings hard-coded and not rely on reflection or existing ORM implementations such as [Dapper](https://github.com/StackExchange/Dapper), [NHibernate](https://nhibernate.info/) or [Entity Framework](https://docs.microsoft.com/en-us/ef/).
+The `MapToDto` method converts the data that is returned from the database as a recordset into a DTOs specific for the `Dao`, in this case instances of `ElementDefinition`. Due to the fact that the Dao classes are generated fromt the CDP4-COMET Data Model (as are the PostgreSQL SQL schema) it makes sense to have these mappings hard-coded and not rely on reflection or existing ORM implementations such as [Dapper](https://github.com/StackExchange/Dapper), [NHibernate](https://nhibernate.info/) or [Entity Framework](https://docs.microsoft.com/en-us/ef/).
 
 ```
 public virtual CDP4Common.DTO.ElementDefinition MapToDto(NpgsqlDataReader reader)

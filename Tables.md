@@ -59,7 +59,7 @@ The naming convention for audit tables is `[ThingName]_Audit`, so ElementDefinit
 For all Normal, Generalization and cross tables a `[ThingName]_Audit` counterpart exists in the database.
 
 Rows in audit tables are created using several database triggers / functions that check for a specific setting that indicates that audit data must be stored.
-In the COMET WebService, this setting is set to the temporary `transaction_info` table, that is created in the WebService code (Cdp4TransactionManager) when a database transaction is created. The `transaction_info` table is removed immediately when the transaction is committed.
+In the CDP4-COMET WebService, this setting is set to the temporary `transaction_info` table, that is created in the WebService code (Cdp4TransactionManager) when a database transaction is created. The `transaction_info` table is removed immediately when the transaction is committed.
 
 Every table that supports the creation of audit records contains two database triggers for this purpose:
 - `[thingName]_audit_prepare`

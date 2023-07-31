@@ -1,9 +1,9 @@
 # Windows Server 2019 Installation Guide
-This page describes the procedure for a COMET Webservice for IIS initial installation how to install updates on Windows Server 2019.
+This page describes the procedure for a CDP4-COMET Webservice for IIS initial installation how to install updates on Windows Server 2019.
 
 ## Prerequisites
 - .NET Framework 4.7.2 needs to be installed on the server
-- A PostgreSql version 12.x COMET database server should be accessible from this server.
+- A PostgreSql version 12.x CDP4-COMET database server should be accessible from this server.
 
 # Postgres Installation
 
@@ -12,7 +12,7 @@ This page describes the procedure for a COMET Webservice for IIS initial install
    - Make sure that all components that can be installed in the installation are installed.
    - Don't forget the admin user password that you need to define during installation. We need it for later use.
    - Leave the option `Default Locale` when asked for a locale to use for the database cluster.
-- After PostgreSql installation, make sure that the PostgreSql database can be accessed from the server where the COMET Webservice for IIS will be running.
+- After PostgreSql installation, make sure that the PostgreSql database can be accessed from the server where the CDP4-COMET Webservice for IIS will be running.
 - Download the [PostgreSql initialization script](https://github.com/RHEAGROUP/COMET-Docker/blob/development/cdp4-database-community-edition/cdp4server.sql) and save it somewhere on disk (<FileLocation>\cdp4server.sql).
 - Run the PostgreSql initialization script as a PostgreSql admin user using psql, which is located in the `Program Files\PostgreSQL\12\bin` folder:
     -  `psql -h localhost -U postgres -p 5432 -q -f <FileLocation>\cdp4server.sql`
@@ -20,7 +20,7 @@ This page describes the procedure for a COMET Webservice for IIS initial install
 <br/><br/>
 
 # IIS Installation
-The COMET-Webservice for IIS requires IIS to be installed with ASP.NET 4.7.2 or higher.
+The CDP4-COMET-Webservice for IIS requires IIS to be installed with ASP.NET 4.7.2 or higher.
 
 > The server needs to be restarted during the installation process.
 
@@ -129,8 +129,8 @@ Depending on previous steps we might need to run the installation again (see ima
 <br/><br/>
 
 ---
-## Install COMET Webservice for IIS
-Although the COMET Webservice can be added to an existing IIS Website (root, and subfolder), for this installation manual we have chosen to create a new Website and install the COMET Webservice in its root folder. 
+## Install CDP4-COMET Webservice for IIS
+Although the CDP4-COMET Webservice can be added to an existing IIS Website (root, and subfolder), for this installation manual we have chosen to create a new Website and install the CDP4-COMET Webservice in its root folder. 
 
 ### Create Website
 
@@ -151,8 +151,8 @@ Although the COMET Webservice can be added to an existing IIS Website (root, and
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-13.png">
 
 >- Choose a Site name
->- Choose the Application pool (preferred way is to create a new Application pool for optimal execution isolation of the COMET Webservice)
->- Choose the physical path to the COMET Webservices' location on disk. 
+>- Choose the Application pool (preferred way is to create a new Application pool for optimal execution isolation of the CDP4-COMET Webservice)
+>- Choose the physical path to the CDP4-COMET Webservices' location on disk. 
 >- Set the binding data as preferred
 
 ---
@@ -175,9 +175,9 @@ For more information on IIS user access see [Microsoft Documentation on Applicat
 ---
 ### Add Files to Website
 
-Download the latest `COMET-Webservices-IIS-x.x.x.zip` file from [COMET Webservice releases](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases)
+Download the latest `COMET-Webservices-IIS-x.x.x.zip` file from [CDP4-COMET Webservice releases](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases)
 
->- Extract the files from the latest COMET Webservice for IIS zipfile to the root folder of the website we defined in a previous step.
+>- Extract the files from the latest CDP4-COMET Webservice for IIS zipfile to the root folder of the website we defined in a previous step.
 
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-14.png">
 
@@ -192,11 +192,11 @@ The end result should be that the root folder contains two `.config` files and a
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-15.png">
 
 In the Bin folder you can find a file `config.json.new`.
-This file contains the COMET Webservices' application settings.
+This file contains the CDP4-COMET Webservices' application settings.
 It is however not the file that will be used at runtime. 
 For that to be the case we need to **rename the file** to `config.json`.
 
-The reason for this manual step is that we do not want to overwrite the config.json settings during **updates**. In every COMET-Webservices for IIS zip file, a new version of the `config.json.new` file can be found that can be used as a reference to update the `config.json` file.
+The reason for this manual step is that we do not want to overwrite the config.json settings during **updates**. In every CDP4-COMET-Webservices for IIS zip file, a new version of the `config.json.new` file can be found that can be used as a reference to update the `config.json` file.
 
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-16.png">
 
@@ -206,7 +206,7 @@ The reason for this manual step is that we do not want to overwrite the config.j
 ---
 After renaming `config.json.new` to `config.json` we open the file, for example using notepad.
 
-The only thing that needs to be changed is here is the Backtier section according to the COMET (Postgres) database installation.
+The only thing that needs to be changed is here is the Backtier section according to the CDP4-COMET (Postgres) database installation.
 
 Don't forget to save the file.
 
@@ -215,7 +215,7 @@ Don't forget to save the file.
 
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-17.png">
 
-Changes to parent (web server) config files are necessary for the COMET Webservice for IIS to execute correctly.
+Changes to parent (web server) config files are necessary for the CDP4-COMET Webservice for IIS to execute correctly.
 
 To make these changes, please open the Configuration Editor (right panel) at the `WebServer level` as indicated in the left panel in the above image.
 
@@ -238,22 +238,22 @@ If the section is unlocked successfully, you will see the option `Lock Section` 
 
 Don't forget to Apply the changes.
 
-If you browse to the website, the COMET Webservices' Welcome page should show. 
+If you browse to the website, the CDP4-COMET Webservices' Welcome page should show. 
 
 ---
 <br/><br/>
 
 ---
 # Updates
-Updating the COMET Webservice for IIS works pretty much the same as installing it for the first time.
+Updating the CDP4-COMET Webservice for IIS works pretty much the same as installing it for the first time.
 
 ### Update Website files
 
-Download the latest `COMET-Webservices-IIS-x.x.x.zip` file from [COMET Webservice releases](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases)
+Download the latest `COMET-Webservices-IIS-x.x.x.zip` file from [CDP4-COMET Webservice releases](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases)
 
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-14.png">
 
->- Extract the files from the latest COMET Webservice for IIS zipfile to the root folder of the IIS Website.
+>- Extract the files from the latest CDP4-COMET Webservice for IIS zipfile to the root folder of the IIS Website.
 
 <br/>
 
@@ -268,6 +268,6 @@ The end result should be that the root folder contains two `.config` files and a
 <img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-15.png">
 
 After the update, in the Bin folder you can find a file `config.json.new`.
-This file contains the latest version of the COMET Webservices' application settings.
+This file contains the latest version of the CDP4-COMET Webservices' application settings.
 It is however not the file that will be used at runtime. 
 The `config.json.new` can be used as a reference to update the existing `config.json` file.

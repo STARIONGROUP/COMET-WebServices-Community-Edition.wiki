@@ -1,30 +1,30 @@
 # Ubuntu Installation Guide 
 
-The COMET Server, a combination of the COMET Web Services and the COMET Database, can be deployed on Ubuntu. The following Ubuntu versions have been tested and are therefore supported:
+The CDP4-COMET Server, a combination of the CDP4-COMET Web Services and the CDP4-COMET Database, can be deployed on Ubuntu. The following Ubuntu versions have been tested and are therefore supported:
 
   - 18.04.5 LTS (Bionic Beaver)
   - 20.04.1 LTS (Focal Fossa)
   - 22.04.1 LTS (Jammy Jellyfish)
 
-Other versions may work as well. If you have successfully deployed the COMET Web Services on another version of Ubuntu, or other OS, feel free to update this page.
+Other versions may work as well. If you have successfully deployed the CDP4-COMET Web Services on another version of Ubuntu, or other OS, feel free to update this page.
 
 > These installation instructions are the same for all supported versions of Ubuntu, unless specified otherwise.
 
-The following high-level steps need to be executed to install a COMET Server
+The following high-level steps need to be executed to install a CDP4-COMET Server
 
 * install ssh, wget and unzip
 * install PostgreSQL 12
 * install mono
 * install nginx
 * initialize the PostgreSQL 12 cluster
-* deploy the COMET WebServices
+* deploy the CDP4-COMET WebServices
 * Configure nginx
 
-One Ubuntu box can host multiple COMET Servers. Make use of nginx to act as reverse proxy to route http(s) trafic to the correct instance of the COMET Web Services.
+One Ubuntu box can host multiple CDP4-COMET Servers. Make use of nginx to act as reverse proxy to route http(s) trafic to the correct instance of the CDP4-COMET Web Services.
 
 ## SSH, wget and unzip
 
-Make sure that `SSH` is installed so the configiration of the box does not need to be done on the console of the box itself, but via [[putty|https://www.putty.org/]]. Install `wget` to import the PostgreSQL repository signing key and dowload the COMET Web Services package. Install `unzip` the unzip the COMET Web Services pacakge.
+Make sure that `SSH` is installed so the configiration of the box does not need to be done on the console of the box itself, but via [[putty|https://www.putty.org/]]. Install `wget` to import the PostgreSQL repository signing key and dowload the CDP4-COMET Web Services package. Install `unzip` the unzip the CDP4-COMET Web Services pacakge.
 
 ```
 sudo apt-get update
@@ -33,7 +33,7 @@ sudo apt-get install ssh wget unzip
 
 ## PostgreSQL 12
 
-The COMET Database requires **PostgreSQL 12**. To make sure this version is installed it is necessary to use the PostgreSQL Apt repository.
+The CDP4-COMET Database requires **PostgreSQL 12**. To make sure this version is installed it is necessary to use the PostgreSQL Apt repository.
 
 ```
 sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt/ `lsb_release -cs`-pgdg main" >> /etc/apt/sources.list.d/pgdg.list'
@@ -52,7 +52,7 @@ Install PostgreSQL package as well as the contributions package
 sudo apt-get install postgresql-12
 ```
 
-By default, a new PostgreSQL cluster, named `main` is installed. We will delete this cluster. In case you want to host multiple COMET Servers on one Linux box we will deploy a cluster per COMET Server and provide it with a sensible `comet` name.
+By default, a new PostgreSQL cluster, named `main` is installed. We will delete this cluster. In case you want to host multiple CDP4-COMET Servers on one Linux box we will deploy a cluster per CDP4-COMET Server and provide it with a sensible `comet` name.
 
 ```
 sudo pg_dropcluster --stop 12 main
@@ -78,7 +78,7 @@ sudo apt-get install mono-complete
 
 ## Nginx
 
-Nginx is an HTTP and reverse proxy server. Multiple instances of the COMET Web Services can be deployed on one Ubuntu box. The `proxy_pass` directive is used to route traffic intended for a specific hostname to be routed to the proper instance of the COMET Web Services. Nginx should also be used to wrap the COMET Services with SSL, use [[Let's Encrypt|https://letsencrypt.org]] to get free trusted certificates.
+Nginx is an HTTP and reverse proxy server. Multiple instances of the CDP4-COMET Web Services can be deployed on one Ubuntu box. The `proxy_pass` directive is used to route traffic intended for a specific hostname to be routed to the proper instance of the CDP4-COMET Web Services. Nginx should also be used to wrap the CDP4-COMET Services with SSL, use [[Let's Encrypt|https://letsencrypt.org]] to get free trusted certificates.
 
 Install Nginx
 
@@ -87,11 +87,11 @@ sudo apt-get install nginx
 
 ```
 
-## Initialize the COMET Database cluster
+## Initialize the CDP4-COMET Database cluster
 
 Multiple versions of PostgreSQL can be installed on the same box. Multiple PostgreSQL clusters can be instantiated on the same box as well. In order to distinguish the different PostgreSQL clusters that are deployed on a server they are given a `name` and are exposed a specific `port`. The default port for PostgreSQL is port 5432.
 
-Initialize the COMET Database cluster with the following settings:
+Initialize the CDP4-COMET Database cluster with the following settings:
 
 | Setting  | Value    |
 | -------  | -------- |
@@ -111,7 +111,7 @@ sudo pg_createcluster -u postgres -d /opt/comet/backtier/postgres/data -p 5432 -
 sudo service postgresql start
 ```
 
-Download the `cdp4server.sql` file and initialize the COMET Database.
+Download the `cdp4server.sql` file and initialize the CDP4-COMET Database.
 
 ```
 wget https://raw.githubusercontent.com/RHEAGROUP/COMET-Docker/master/cdp4-database-community-edition/cdp4server.sql --output-document=cometserver.sql
@@ -123,7 +123,7 @@ sudo -i -u postgres psql -p 5432  -d cdp4server --command="VACUUM FULL;"
 
 ### VACUUM
 
-In order to keep the database fast and responsive, a frequent `VACUUM` is required. The COMET database keeps track of all changes made to the data in temporal history tables. These tables tend to become large and may slow the database down over time. A cronjob with the following `vacummdb` statements will keep the database clean:
+In order to keep the database fast and responsive, a frequent `VACUUM` is required. The CDP4-COMET database keeps track of all changes made to the data in temporal history tables. These tables tend to become large and may slow the database down over time. A cronjob with the following `vacummdb` statements will keep the database clean:
 
 > use `sudo crontab -e` to edit the crontab
 
@@ -134,7 +134,7 @@ In order to keep the database fast and responsive, a frequent `VACUUM` is requir
 
 ### Backups
 
-It is advisable to create backups of the COMET Database. Backups can be stored anywhere on the file system, but we like to keep the files close to the installation. Create a `backup` in the installation directory of the COMET and place the backup script in this directory.
+It is advisable to create backups of the CDP4-COMET Database. Backups can be stored anywhere on the file system, but we like to keep the files close to the installation. Create a `backup` in the installation directory of the CDP4-COMET and place the backup script in this directory.
 
 ```
 sudo mkdir -p /opt/comet/backtier/backup
@@ -150,9 +150,9 @@ Add a cronjob that runs the backup script using the crontab command: `sudo cront
 0 19 * * 1-5 /opt/comet/backtier/backup/comet-backup
 ```
 
-## deploy the COMET WebServices
+## deploy the CDP4-COMET WebServices
 
-The COMET Web Services can be deployed to the same Linux box. The following table presents the settings that need to be taken into account.
+The CDP4-COMET Web Services can be deployed to the same Linux box. The following table presents the settings that need to be taken into account.
 
 | Setting    | Value     |
 | ---------- | --------- |
@@ -162,7 +162,7 @@ The COMET Web Services can be deployed to the same Linux box. The following tabl
 | hostname   | 127.0.0.1 |
 | port       | 5000      |
 
-Download the latest version of the COMET Web Services from Github. Visit the [[releases page|https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases]] to get the copy the Url of the latest version.
+Download the latest version of the CDP4-COMET Web Services from Github. Visit the [[releases page|https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases]] to get the copy the Url of the latest version.
 
 ```
 wget https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases/download/7.1.1/COMETWebservices-7.1.1.zip
