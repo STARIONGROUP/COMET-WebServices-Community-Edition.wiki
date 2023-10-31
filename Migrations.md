@@ -25,9 +25,11 @@ A specific naming schema is used for migration scripts. Hereafter is the regex d
 example: 
 1. All_20180919_1_1_0_1_Add-Delete-Triggers.sql
 2. All_NonThingTableMigrationTemplate_20180919_1_1_0_2_Add-Delete-Triggers.sql
+3. All_ThingAuditTableMigrationTemplate_20231030_8_0_0_0_Add_Audit_Iid_Index.sql
 
 1) is a script applied on all partitions and was included on version 1.1.0 of the web-service and is the first script of that version. The GenericMigration handler takes care of the execution.
-2) is a script applied on all partitions and was included on version 1.1.0 of the web-service and is the second script of that version. The NonTingTableMigration handler takes care of executing that script.
+2) is a script applied on all partitions and was included on version 1.1.0 of the web-service and is the second script of that version. The NonThingTableMigration handler takes care of executing that script.
+3)  is a script applied on all partitions and was included on version 8.0.0 of the web-service and is the first script of that version. The ThingAuditTableMigration handler takes care of executing that script.
 
 ## Migration-scripts Handlers
 ### GenericMigration
@@ -36,7 +38,11 @@ The GenericMigration handler just takes the script and executes it after it has 
 ### NonThingTableMigration
 This handler takes the script as input and applies it on all classes representing a 10-25 class (except for the top Thing table) within a partition. Besides the "**SchemaName_Replace**" that is replaced by the actual partition, "**TABLE_REPLACE**" is used by the handler so that it replaces that string pattern by the name of a table
 
+### ThingAuditTableMigration
+This handler takes the script as input and applies it on all *_Audit tables for classes representing a 10-25 class within a partition. Besides the "**SchemaName_Replace**" that is replaced by the actual partition, "**TABLE_REPLACE**" is used by the handler so that it replaces that string pattern by the name of a table
+
+
 ### Extra handler
 Any new handler may be created and shall derive from the MigrationBase class.
-
+If you require a new Handler that will handle updates on all classes representing a 10-25 class, you can derive the new class from ThingTableMigrationBase and override the abstract methods according to your needs.
 
