@@ -1,7 +1,7 @@
 ## Docker Compose
 
 ### Introduction
-The easiest way to deploy the CDP4-COMET Services Community Edition is to make use of Docker Compose. This repository includes a handy script to run the webservices in a dockerized fashion. This is intended for development use. For docker compose installations of the webservices, including in production environments, refer to [CDP4-COMET-Docker-Compose](https://github.com/RHEAGROUP/CDP4-Docker-Compose) which uses the officially released images.
+The easiest way to deploy the CDP4-COMET Web Services Community Edition is to make use of Docker Compose. This repository includes a handy script to run the webservices in a dockerized fashion. This is intended for development use. For docker compose installations of the webservices, including in production environments, refer to [CDP4-COMET-Docker-Compose](https://github.com/RHEAGROUP/CDP4-Docker-Compose) which uses the officially released images.
 
 The script makes a release build of the source code, creates an image, pulls the latest database image and fires up the containers in a linked fashion.
 
