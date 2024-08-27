@@ -1,1 +1,1 @@
-copyright @ RHEA System S.A.
+copyright @ Starion Group S.A.
