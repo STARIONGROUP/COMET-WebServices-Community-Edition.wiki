@@ -41,14 +41,24 @@ The `Read` method is used to query the DTO's of a specific type from the COMET d
 
 ### Write
 
+> MORE INFORMATION COMING SOON
+
 ### ReorderCollectionProperty
+
+> MORE INFORMATION COMING SOON
 
 ### AddToCollectionProperty
 
+> MORE INFORMATION COMING SOON
+
 ### Delete
+
+> MORE INFORMATION COMING SOON
 
 ### DeleteFromCollectionProperty
 
+> MORE INFORMATION COMING SOON
+
 ## DAO Classes
 
-
+> MORE INFORMATION COMING SOON

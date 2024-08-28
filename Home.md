@@ -18,12 +18,11 @@ The CDP4-COMET Web services CE is developed using the [[CDP4-COMET-SDK Community
 
 ### Deployment
 
-The CDP4-COMET WebServices can be deployed bare metal on [[Linux|Ubuntu]], [[Windows|WindowsServer2019.md]] and MacOS or using [[Docker containers|Docker]]. Our preferred deployment mode is based on Docker Containers and Docker Compose. Please find the Docker images on [[Docker Hub|https://hub.docker.com/r/stariongroup/comet-webservices-community-edition]]
-
+The CDP4-COMET WebServices can be deployed bare metal on [[Linux|Ubuntu]], [[Windows|WindowsServer2019]] and MacOS or using [[Docker containers|Docker]]. Our preferred deployment mode is based on Docker Containers and Docker Compose. Please find the Docker images on [[Docker Hub|https://hub.docker.com/r/stariongroup/comet-webservices-community-edition]]
 
 ###  CDP4-COMET Web Services Enterprise Edition
 
-[[Starion|https://www.stariongroup.eu]] also provides the [[CDP4 Web Services Enterprise Edition|CDP4 Web Services Enterprise Edition]] which comes with commercial support and more features.
+[[Starion|https://www.stariongroup.eu]] also provides the [[CDP4 Web Services Enterprise Edition|COMET-Web-Services-Enterprise-Edition]] which comes with commercial support and more features.
 
 ## Community
 

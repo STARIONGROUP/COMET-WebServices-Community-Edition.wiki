@@ -1,6 +1,7 @@
 ## Functions
 
 ### SiteDirectory:
+
 **[ThingName]_Data()**
 
 For every normal and cross Thing table, a Function exists that gets data from the (normal/cross) [ThingName] table and combines that with data from the [ThingName_Audit] table, based on the current Session instant.
@@ -36,8 +37,8 @@ Tries to get the transaction_time from the `transaction_info` table that is (tem
 
 Loops through all the `*/_Audit` tables and inserts data that was valid in a specific period from the audit table to its counterpart normal / cross table.
 
-
 ### EngineeringModel
+
 **[ThingName]_Data()**
 
 For every normal and cross Thing table, a Function exists that gets data from the (normal/cross) [ThingName] table and combines that with data from the [ThingName_Audit] table, based on the current Session instant.
@@ -46,11 +47,8 @@ For every normal and cross Thing table, a Function exists that gets data from th
 
 Tries to get the current Revision number from the RevisionRegistry table for this transaction. Creates a new entry in the RevisionRegistry table if it is not yet there.
 
-
-
-
 ### Iteration
+
 **[ThingName]_Data()**
 
 For every normal and cross Thing table, a Function exists that gets data from the (normal/cross) [ThingName] table and combines that with data from the [ThingName_Audit] table, based on the current Session instant.
-

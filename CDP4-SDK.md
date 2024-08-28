@@ -1,6 +1,6 @@
 ## Introduction
 
-The [CDP4-COMET-SDK](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition) is made up of a collection of C# libraries that can be used to create Concurrent Design applications. The CDP4 Web Services and the [CDP4-COMET Desktop Application](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) rely on these libraries for their implementation. The libraries are made available on [Nuget](https://www.nuget.org/packages?q=cdp). The CDP4-SDK is also available as [Enterprise Edition](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/CDP4-SDK-Enterprise-Edition). Found out more about the CDP4-SDK on the [wiki](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki).
+The [CDP4-COMET-SDK](https://github.com/STARIONGROUP/CDP4-SDK-Community-Edition) is made up of a collection of C# libraries that can be used to create Concurrent Design applications. The CDP4 Web Services and the [CDP4-COMET Desktop Application](https://github.com/STARIONGROUP/CDP4-IME-Community-Edition) rely on these libraries for their implementation. The libraries are made available on [Nuget](https://www.nuget.org/packages?q=cdp). The CDP4-SDK is also available as [Enterprise Edition](https://github.com/STARIONGROUP/CDP4-SDK-Community-Edition/wiki/CDP4-SDK-Enterprise-Edition). Found out more about the CDP4-SDK on the [wiki](https://github.com/STARIONGROUP/CDP4-SDK-Community-Edition/wiki).
 
 The CDP4-SDK contains the following libraries:
 

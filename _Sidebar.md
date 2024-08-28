@@ -12,17 +12,16 @@
 
 ## Architecture
 1. [[Overview|architecture-overview]]
-    - [[ORM Dao|ORM-Dao]]
 1. [[CDP4-SDK]]
 1. [[CDP4-ORM]]
-1. [[CDP4Webservices.API]]
+    - [[ORM Dao|ORM-Dao]]
 1. [[Authentication and Authorization|Authentication-Authorization]]
     - [[Database Authentication]]
     - [[LDAP Authentication]]
 1. [[Cyclic Cycles|Cyclic-Cycles]]
 1. [[Migrations]]
 
-## Database 
+## Database Structure
 1. [[Databases]]
 1. [[Schemas]]
 1. [[Tables]]

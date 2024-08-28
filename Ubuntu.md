@@ -1,4 +1,6 @@
-# Ubuntu Installation Guide 
+> THIS PAGE IS OUTDATED AND WILL BE UPDATED SOON TO REFLECT THE INSTRUCTIONS FOR VERSION 8.x.y INSTRUCTIONS. PLEASE USE DOCKER INSTEAD.
+
+# Ubuntu Installation Guide
 
 The CDP4-COMET Server, a combination of the CDP4-COMET Web Services and the CDP4-COMET Database, can be deployed on Ubuntu. The following Ubuntu versions have been tested and are therefore supported:
 
