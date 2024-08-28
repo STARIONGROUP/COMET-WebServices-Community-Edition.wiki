@@ -14,7 +14,6 @@
 1. [[Overview|architecture-overview]]
     - [[ORM Dao|ORM-Dao]]
 1. [[CDP4-SDK]]
-1. [[Bootstrapper]]
 1. [[CDP4-ORM]]
 1. [[CDP4Webservices.API]]
 1. [[Authentication and Authorization|Authentication-Authorization]]
@@ -23,7 +22,7 @@
 1. [[Cyclic Cycles|Cyclic-Cycles]]
 1. [[Migrations]]
 
-## Database docs
+## Database 
 1. [[Databases]]
 1. [[Schemas]]
 1. [[Tables]]

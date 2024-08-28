@@ -1,6 +1,7 @@
 ## Tables
 
 ### Normal
+
 A "normal" Table is a table that holds a non-abstract Thing's specific data.
 For example, an ElementDefinition's specific data is stored in the ElementDefinition table that resides in the `Iteration_xyz` schema.
 

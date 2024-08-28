@@ -10,7 +10,7 @@ The CDP4-COMET Web services CE is an implementation of [[ECSS-E-TM-10-25A|http:/
 
 More information about ECSS-E-TM-10-25A and how it is implemented in the CDP4-COMET can be found [[here|https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/wiki/ECSS-E-TM-10-25A]]
 
-> NOTE: CDP4-COMET supports the ECSS-E-TM-10-25A JSON REST API as well as a highly performant [[MessagePack|https://msgpack.org/]]based protocol
+> NOTE: CDP4-COMET supports the ECSS-E-TM-10-25A JSON REST API, documented [[here|ICD]], as well as a highly performant [[MessagePack|https://msgpack.org/]] based protocol which is logically the same but serialed to performant binary format.
 
 ###  CDP4-COMET-SDK
 
@@ -18,18 +18,12 @@ The CDP4-COMET Web services CE is developed using the [[CDP4-COMET-SDK Community
 
 ### Deployment
 
-The CDP4-COMET Web services run both Linux and Windows platforms.
-Starion hosts its own instances on [[Ubuntu|https://www.ubuntu.com/]], or using Docker. The required Docker images are available on [[Docker Hub|https://hub.docker.com/u/stariongroup/]]
+The CDP4-COMET WebServices can be deployed bare metal on [[Linux|Ubuntu]], [[Windows|WindowsServer2019.md]] and MacOS or using [[Docker containers|Docker]]. Our preferred deployment mode is based on Docker Containers and Docker Compose. Please find the Docker images on [[Docker Hub|https://hub.docker.com/r/stariongroup/comet-webservices-community-edition]]
 
-> The preferred and most straightforward way to deploy CDP4-COMET-Webservices is using Docker and Docker Compose
 
 ###  CDP4-COMET Web Services Enterprise Edition
 
-The [[Starion Group|https://www.stariongroup.eu]] also provides the [[CDP4 Web Services Enterprise Edition|CDP4 Web Services Enterprise Edition]] which comes with commercial support and more features.
-
-## Documentation
-
-[[Documentation]]
+[[Starion|https://www.stariongroup.eu]] also provides the [[CDP4 Web Services Enterprise Edition|CDP4 Web Services Enterprise Edition]] which comes with commercial support and more features.
 
 ## Community
 
