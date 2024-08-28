@@ -16,7 +16,7 @@ An enterprise class database, PostgreSQL boasts sophisticated features such as M
 | Maximum Columns per Table | 250 - 1600 depending on column types |
 | Maximum Indexes per Table | Unlimited |
 
-> These details have been taken from the [[PostgreSQL Aout page|https://www.postgresql.org/about/]]. The many enterprise level features and virtually unlimited storage capability have led RHEA to select this RDBMS as datastore for the CDP4. RHEA has relied on PostgreSQL for many years, the CDP3 relies on PostgreSQL as well.
+> These details have been taken from the [[PostgreSQL Aout page|https://www.postgresql.org/about/]]. The many enterprise level features and virtually unlimited storage capability have led Starion to select this RDBMS as datastore for CDP4-COMET. Starion has relied on PostgreSQL for many years, the CDP3 relied on PostgreSQL as well.
 
 # Database Structure
 

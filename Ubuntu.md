@@ -116,7 +116,7 @@ sudo service postgresql start
 Download the `cdp4server.sql` file and initialize the CDP4-COMET Database.
 
 ```
-wget https://raw.githubusercontent.com/RHEAGROUP/COMET-Docker/master/cdp4-database-community-edition/cdp4server.sql --output-document=cometserver.sql
+wget https://raw.githubusercontent.com/STARIONGROUP/COMET-Docker/master/cdp4-database-community-edition/cdp4server.sql --output-document=cometserver.sql
 sudo -i -u postgres psql -p 5432 < cometserver.sql
 sudo -i -u postgres psql -p 5432  -d cdp4server --command="VACUUM FULL;"
 ```
@@ -140,7 +140,7 @@ It is advisable to create backups of the CDP4-COMET Database. Backups can be sto
 
 ```
 sudo mkdir -p /opt/comet/backtier/backup
-wget https://raw.githubusercontent.com/RHEAGROUP/COMET-WebServices-Community-Edition/master/scripts/cdp4-backup --output-document=comet-backup
+wget https://raw.githubusercontent.com/STARIONGROUP/COMET-WebServices-Community-Edition/master/scripts/cdp4-backup --output-document=comet-backup
 sudo mv comet-backup /opt/comet/backtier/backup/
 sudo chmod 700 /opt/comet/backtier/backup/comet-backup
 sudo chown -R postgres:postgres /opt/comet/backtier/backup
@@ -164,10 +164,10 @@ The CDP4-COMET Web Services can be deployed to the same Linux box. The following
 | hostname   | 127.0.0.1 |
 | port       | 5000      |
 
-Download the latest version of the CDP4-COMET Web Services from Github. Visit the [[releases page|https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases]] to get the copy the Url of the latest version.
+Download the latest version of the CDP4-COMET Web Services from Github. Visit the [[releases page|https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/releases]] to get the copy the Url of the latest version.
 
 ```
-wget https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases/download/7.1.1/COMETWebservices-7.1.1.zip
+wget https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/releases/download/7.1.1/COMETWebservices-7.1.1.zip
 ```
 
 Create the directory where the COMET Web Services will be deployed.
@@ -196,12 +196,12 @@ sudo sed -i 's/HOSTNAMEOFTHEDATABASE/127.0.0.1/g' /opt/comet/midtier/nancyfx/con
 sudo sed -i 's/POSTGRESPORT/5432/g' /opt/comet/midtier/nancyfx/config.json
 ```
 
-After the `config.json` has been updated, please verify the contents using your favourite editor such as `vi`. The settings of the `config.json` are explained [[here|https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/wiki/Configuration]].
+After the `config.json` has been updated, please verify the contents using your favourite editor such as `vi`. The settings of the `config.json` are explained [[here|https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/wiki/Configuration]].
 
 Download the initscript and move it to the `/etc/init.d` folder:
 
 ```
-wget https://raw.githubusercontent.com/RHEAGROUP/COMET-WebServices-Community-Edition/development/scripts/cdp4-web-services --output-document=comet-web-services
+wget https://raw.githubusercontent.com/STARIONGROUP/COMET-WebServices-Community-Edition/development/scripts/cdp4-web-services --output-document=comet-web-services
 ```
 
 The file contains 2 variables that should be updated to reflect the configuration of the current server setup.
@@ -259,17 +259,17 @@ cat SiteDirectory
 The output should look like the following:
 
 ```
-[{"classKind":"SiteDirectory","createdOn":"2017-11-11T09:00:00.000Z","defaultParticipantRole":"34585c65-d20c-41de-b17c-40d611618eb8","defaultPersonRole":"e3b2f0f5-3e29-4ba3-94ba-05738e5b3307","domain":["8790fe92-d1fa-42ea-9520-e0ddac52f1ad","6a0f665a-d794-4d3e-9af9-24b336fbad35","26749965-69c5-4ef3-826d-ef45e63c4e15","2696d9eb-7715-4bb1-bf3f-5c44c1cbc5ab","36ca0c70-4e05-4736-8cfa-69b066e2433e","3169ffbe-19ad-4e3c-b655-cdb0159d32db","9f48ef62-7890-4283-aa63-80206d042330","5a938039-cfc2-460a-a306-621c70136b49","e045a98b-6cfe-44dd-86cf-4f9be382487f","7d75fa20-77e3-4b5f-a27c-19653cb08f33","c3bbc2d0-e650-4fc4-af3a-6d4ceddeed3a","18cfb947-980a-451e-8e6f-b740d2327905","d0c432e6-5a1a-45a3-a6d9-bf04d8079c0d","e674c1a2-8fcf-4b88-9c76-9edfdf6073c8","1d354256-7ec6-49cc-97fb-e6c70634c156","309be074-0a9e-46b9-98cd-1ad4ab05c7e4","e5b68ae3-544a-4d81-bf5f-45b3dfe202a1","1f254a92-f165-4020-9dfc-ea015ac492db","53bf20d0-b085-443d-9665-cb01686a2768","42557b89-bfe0-4c72-be94-f0f9002815f3","c52d8b32-6a9c-4ef4-87b6-1e4f97e28e96","9ae8f3d1-7d9d-4223-98c7-cf920ecaaaed","6c374b6b-971a-48ca-a8fe-3a69e4bed7b8","9f61bda9-a808-4baf-b20e-1a1725c31ec1","cf380be6-e400-44fd-abe1-b609229d9a7d","6ec9de88-0dcc-419e-bf02-4ed7c5f11d98","34f26b79-277a-492f-953f-bfd271e5a9b7","4f033a5d-a1c8-45ea-b3db-b43cbbc77447","8eb10ff7-4512-46d5-85a1-f2a91fd57abb","fb2fcc3b-091f-40dc-a5ac-fd7d9b1bf18b"],"domainGroup":[],"iid":"f8a8a10f-6eb2-4ab6-a544-26221066f869","lastModifiedOn":"2017-11-11T09:00:00.000Z","logEntry":[],"model":["c6766dd0-d0c2-4990-95a1-8ce958eba129"],"name":"RHEA CDP4 Site Directory","naturalLanguage":[],"organization":["44d1ff16-8195-47d0-abfa-163bbba9bf39","1f57e78a-1ecf-4fdc-ad92-0da32ad3f2e8","f0cd3d14-cd6c-4e0a-98cb-93024cd8a794","c4e6b931-a564-4cb6-a35b-44f114d3dd50","57f04906-8bb8-440e-afb3-0cfc64d65421","4e6b5f26-148a-4c30-9e7c-4320f8af7dac"],"participantRole":["34585c65-d20c-41de-b17c-40d611618eb8","603846ff-8180-404b-a254-1facb7ea80e6","2670c6a0-9d73-432e-a91e-ea8ca5e909a2","4ae99817-87c8-4b1e-8fff-a04cad2abfdd","48a088ba-8aa2-4801-9e5c-183253b146e8","9a7fb66d-4f20-4ec6-b5be-44ec0248a8fb","31691b85-7869-4040-a447-38bf11c2f4ca"],"person":["1c2466ed-ddb9-4546-b458-5b3dbcb58924"],"personRole":["e3b2f0f5-3e29-4ba3-94ba-05738e5b3307","9282040e-a137-4232-ac36-b6643cc2956e","7a528a44-d1e3-4c5a-b43e-2ed7c13875b4"],"revisionNumber":1,"shortName":"RHEA-CDP-SiteDir","siteReferenceDataLibrary":["bff9f871-3b7f-4e57-ac82-5ab499f9baf5"]}]
+[{"classKind":"SiteDirectory","createdOn":"2017-11-11T09:00:00.000Z","defaultParticipantRole":"34585c65-d20c-41de-b17c-40d611618eb8","defaultPersonRole":"e3b2f0f5-3e29-4ba3-94ba-05738e5b3307","domain":["8790fe92-d1fa-42ea-9520-e0ddac52f1ad","6a0f665a-d794-4d3e-9af9-24b336fbad35","26749965-69c5-4ef3-826d-ef45e63c4e15","2696d9eb-7715-4bb1-bf3f-5c44c1cbc5ab","36ca0c70-4e05-4736-8cfa-69b066e2433e","3169ffbe-19ad-4e3c-b655-cdb0159d32db","9f48ef62-7890-4283-aa63-80206d042330","5a938039-cfc2-460a-a306-621c70136b49","e045a98b-6cfe-44dd-86cf-4f9be382487f","7d75fa20-77e3-4b5f-a27c-19653cb08f33","c3bbc2d0-e650-4fc4-af3a-6d4ceddeed3a","18cfb947-980a-451e-8e6f-b740d2327905","d0c432e6-5a1a-45a3-a6d9-bf04d8079c0d","e674c1a2-8fcf-4b88-9c76-9edfdf6073c8","1d354256-7ec6-49cc-97fb-e6c70634c156","309be074-0a9e-46b9-98cd-1ad4ab05c7e4","e5b68ae3-544a-4d81-bf5f-45b3dfe202a1","1f254a92-f165-4020-9dfc-ea015ac492db","53bf20d0-b085-443d-9665-cb01686a2768","42557b89-bfe0-4c72-be94-f0f9002815f3","c52d8b32-6a9c-4ef4-87b6-1e4f97e28e96","9ae8f3d1-7d9d-4223-98c7-cf920ecaaaed","6c374b6b-971a-48ca-a8fe-3a69e4bed7b8","9f61bda9-a808-4baf-b20e-1a1725c31ec1","cf380be6-e400-44fd-abe1-b609229d9a7d","6ec9de88-0dcc-419e-bf02-4ed7c5f11d98","34f26b79-277a-492f-953f-bfd271e5a9b7","4f033a5d-a1c8-45ea-b3db-b43cbbc77447","8eb10ff7-4512-46d5-85a1-f2a91fd57abb","fb2fcc3b-091f-40dc-a5ac-fd7d9b1bf18b"],"domainGroup":[],"iid":"f8a8a10f-6eb2-4ab6-a544-26221066f869","lastModifiedOn":"2017-11-11T09:00:00.000Z","logEntry":[],"model":["c6766dd0-d0c2-4990-95a1-8ce958eba129"],"name":"Starion CDP4 Site Directory","naturalLanguage":[],"organization":["44d1ff16-8195-47d0-abfa-163bbba9bf39","1f57e78a-1ecf-4fdc-ad92-0da32ad3f2e8","f0cd3d14-cd6c-4e0a-98cb-93024cd8a794","c4e6b931-a564-4cb6-a35b-44f114d3dd50","57f04906-8bb8-440e-afb3-0cfc64d65421","4e6b5f26-148a-4c30-9e7c-4320f8af7dac"],"participantRole":["34585c65-d20c-41de-b17c-40d611618eb8","603846ff-8180-404b-a254-1facb7ea80e6","2670c6a0-9d73-432e-a91e-ea8ca5e909a2","4ae99817-87c8-4b1e-8fff-a04cad2abfdd","48a088ba-8aa2-4801-9e5c-183253b146e8","9a7fb66d-4f20-4ec6-b5be-44ec0248a8fb","31691b85-7869-4040-a447-38bf11c2f4ca"],"person":["1c2466ed-ddb9-4546-b458-5b3dbcb58924"],"personRole":["e3b2f0f5-3e29-4ba3-94ba-05738e5b3307","9282040e-a137-4232-ac36-b6643cc2956e","7a528a44-d1e3-4c5a-b43e-2ed7c13875b4"],"revisionNumber":1,"shortName":"Starion-CDP-SiteDir","siteReferenceDataLibrary":["bff9f871-3b7f-4e57-ac82-5ab499f9baf5"]}]
 ```
 
-> Note: the default username and password for the COMET Web Services is `admin` and `pass`. Use the [[CDP4 IME|http://products.rheagroup.com/cdp4]] to connect to the COMET Web Services you just installed, change the password and add more users.
+> Note: the default username and password for the COMET Web Services is `admin` and `pass`. Use the [[CDP4 IME|https://www.stariongroup.eu/services-solutions/system-engineering/concurrent-design/cdp4-comet/]] to connect to the COMET Web Services you just installed, change the password and add more users.
 
 ## Configure nginx
 
 To configure nginx, download the configuration file and update the settings based on the current configuration
 
 ```
-wget https://raw.githubusercontent.com/RHEAGROUP/COMET-WebServices-Community-Edition/development/scripts/nginx --output-document=comet-web-services-host
+wget https://raw.githubusercontent.com/STARIONGROUP/COMET-WebServices-Community-Edition/development/scripts/nginx --output-document=comet-web-services-host
 ```
 
 If your server has a hostname replace the SERVERNAME token in the nginx config file with that hostname. Otherwise use the below script to put the IP Address of your server in its place. This script assumes the name of the targeted network card is alled `eth0`.
@@ -337,12 +337,12 @@ sudo apt-get install python-certbot-nginx
 
 ### COMET Services
 
-After the COMET Server has been installed, it may be that new versions are [released](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases) and that an upgrade is required. The update process is very simple:
+After the COMET Server has been installed, it may be that new versions are [released](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/releases) and that an upgrade is required. The update process is very simple:
 
   - check whether your PostgreSQL setup is the latest supported version, currently this is version PostgreSQL version 12
   - stop the COMET Web Service: `service cdp4-web-services stop`
   - Create a backup of your database using `pg_dumpall`; we hope you are doing this [frequently](#Backups)
-  - Download the latest [release](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases) of the COMET Web Services
+  - Download the latest [release](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/releases) of the COMET Web Services
   - Replace the files located in the `/opt/comet/midtier/nancyfx` folder (and subfolders) using the updated files from the distribution. You will need to replace the `.dll` and `.exe` files. Make sure you keep your configuration files, you will still need them.
   - start the CDP4 Web Service: `service comet-web-services start`
 
@@ -363,4 +363,4 @@ In case the the installation is not succesful please check the log files of both
   - COMET Web Services: located at /opt/comet/midtier/nancyfx/logs
   - nginx: lolcated at /var/logs/nginx
 
-If these do not provide you with a hint on how to resolve installation issues, feel free to raise an issue on [[GitHub|https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/issues]] or contact us via RHEA Group website [[contact form|https://www.rheagroup.com/contact/]]
+If these do not provide you with a hint on how to resolve installation issues, feel free to raise an issue on [[GitHub|https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/issues]] or contact us via Starion Group website [[contact form|https://www.stariongroup.eu/contact/]]

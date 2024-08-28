@@ -1,30 +1,23 @@
 ## Development Environment
 
-The COMET Services are developed using Visual Studio 2022. The COMET Webservices contain multiple projects that target `netstandard2.0` or `net472`.
+The CDP4-COMET WebServices are developed using Visual Studio 2022. The COMET Webservices contain multiple projects that target `netstandard2.0` or `net8.0`.
 
-The following tools are used by the RHEA development team:
+The following tools are used by the Starion development team:
 
   - Visual Studio 2022 Professional (Community Edtion will work as well)
-  - Resharper Ultimate 2022.1.2 or later
+  - Resharper Ultimate
   - Git Extensions
   - Docker
-
-## Build
-
-The COMET Web Services solution contains three *build* configurations:
-
-  - test: used to test against the [[Integration Test Suite]] on the [test database docker container](https://hub.docker.com/r/rheagroup/cdp4-test-database-community-edition/)
-  - debug: used while developing new features
-  - release: used to create a build for release
 
 ## Release
 
 **LAST STEP IS CREATING AND PUSHING THE DOCKER CONTAINER. DON'T FORGET THAT!!!**
+
 [Link to dockerize Wiki](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/wiki/Dockerize)
 
 In order to create a new release of the COMET Web Services the following steps need to be taken.
 
-  1. Make sure the version numbers are incremented when components have changed; the project makes use of [SEMVER](https://semver.org/). The version of the CDP4WebServer project shall be equal or higher than the highest version of any of it's project dependencies.
+  1. Make sure the version numbers are incremented when components have changed; the project makes use of [SEMVER](https://semver.org/). The version of the **CometServer** project shall be equal or higher than the highest version of any of it's project dependencies.
   1. Verify correctness of fixes using the test build configuration and the [[Integration Test Suite]]
   1. Build the solution in release mode
   1. Remove any unnecessary localization dlls

@@ -6,7 +6,7 @@ The CDP4-COMET Webservices and database are available as Docker images. This pag
 
 # Release Script
 
-The repository contains a `release.bat` file intended for pushing new containers to DockerHub and the release candidate registry on Github (https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/packages/265915).
+The repository contains a `release.bat` file intended for pushing new containers to DockerHub and the release candidate registry on Github (https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/packages/265915).
 
 **NOTE**: In order to push the images to the registry you have to login by running `docker login` command and providing your DockerHub credentials for full releases and Github for Release Candidate releases ([How-To Authenticate](https://help.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages#authenticating-to-github-packages)). Owner privileges on the registry are required.
 

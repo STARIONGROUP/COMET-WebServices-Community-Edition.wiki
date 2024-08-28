@@ -16,7 +16,7 @@ This page describes the procedure for a CDP4-COMET Webservice for IIS initial in
    - Don't forget the admin user password that you need to define during installation. We need it for later use.
    - Leave the option `Default Locale` when asked for a locale to use for the database cluster.
 - After PostgreSql installation, make sure that the PostgreSql database can be accessed from the server where the CDP4-COMET Webservice for IIS will be running.
-- Download the [PostgreSql initialization script](https://github.com/RHEAGROUP/COMET-Docker/blob/development/cdp4-database-community-edition/cdp4server.sql) and save it somewhere on disk (<FileLocation>\cdp4server.sql).
+- Download the [PostgreSql initialization script](https://github.com/STARIONGROUP/COMET-Docker/blob/development/cdp4-database-community-edition/cdp4server.sql) and save it somewhere on disk (<FileLocation>\cdp4server.sql).
 - Run the PostgreSql initialization script as a PostgreSql admin user using psql, which is located in the `Program Files\PostgreSQL\12\bin` folder:
     -  `psql -h localhost -U postgres -p 5432 -q -f <FileLocation>\cdp4server.sql`
 
@@ -30,7 +30,7 @@ The CDP4-COMET-Webservice for IIS requires IIS to be installed with ASP.NET 4.7.
 ### Server Manager
 If Internet Information Services isn't already installed on the server, then we need to add it using the "Add roles and features" option in the Server Manager.
 
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-01.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-01.png">
 
 >- Confirm using `Next` button
 
@@ -38,7 +38,7 @@ If Internet Information Services isn't already installed on the server, then we 
 <br/><br/>
 
 ---
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-02.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-02.png">
 
 >- Select `Role-based or feature-based installation`
 >- Confirm using `Next` button
@@ -47,7 +47,7 @@ If Internet Information Services isn't already installed on the server, then we 
 <br/><br/>
 
 ---
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-03.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-03.png">
 
 >- Select the correct Server, or virtual hard disk. 
 >- Confirm using `Next` button
@@ -56,7 +56,7 @@ If Internet Information Services isn't already installed on the server, then we 
 <br/><br/>
 
 ---
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-04.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-04.png">
 
 >- Select the option `Web Server (IIS)`
 >- After you select this option a dialog pops up (see image below)
@@ -65,7 +65,7 @@ If Internet Information Services isn't already installed on the server, then we 
 <br/><br/>
 
 ---
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-05.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-05.png">
 
 >- Confirm installation of IIS Management Console by clicking `Add Features`
 
@@ -78,14 +78,14 @@ Depending on previous installations, the option can be expandable (Image 1 below
 
 **Image 1**
 
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-06.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-06.png">
 
 In case the option is expandable immediately, please select ASP.NET 4.7 (or higher) under `Web Server => Application Development` together with `ISAPI Extensions` and `ISAPI FIlters`.
 >- Confirm using `Next` button
 
 **Image 2**
 
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-11.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-11.png">
 
 In case the option is NOT expandable immediately then after the IIS installation is done, we need to execute `Add roles and features` in the Server Manager a second time and select the option as shown in Image 1 (see above) to finish the installation.
 
@@ -95,7 +95,7 @@ In case the option is NOT expandable immediately then after the IIS installation
 <br/><br/>
 
 ---
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-07.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-07.png">
 
 >- Select the option `ASP.NET 4.7` (or higher)
 >- Confirm using `Next` button
@@ -104,7 +104,7 @@ In case the option is NOT expandable immediately then after the IIS installation
 <br/><br/>
 
 ---
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-08.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-08.png">
 
 >- Confirm using `Next` button
 
@@ -112,7 +112,7 @@ In case the option is NOT expandable immediately then after the IIS installation
 <br/><br/>
 
 ---
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-09.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-09.png">
 
 >- Select the option `Basic Authentication` under `Web Server => Security`
 >- Confirm using `Next` button
@@ -121,7 +121,7 @@ In case the option is NOT expandable immediately then after the IIS installation
 <br/><br/>
 
 ---
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-10.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-10.png">
 
 >- Confirm using the `Install` button
 
@@ -143,7 +143,7 @@ Although the CDP4-COMET Webservice can be added to an existing IIS Website (root
 <br/><br/>
 
 ---
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-12.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-12.png">
 
 >- Right click on the `Sites` node and choose `Add Website` from the menu  
 
@@ -151,7 +151,7 @@ Although the CDP4-COMET Webservice can be added to an existing IIS Website (root
 <br/><br/>
 
 ---
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-13.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-13.png">
 
 >- Choose a Site name
 >- Choose the Application pool (preferred way is to create a new Application pool for optimal execution isolation of the CDP4-COMET Webservice)
@@ -178,11 +178,11 @@ For more information on IIS user access see [Microsoft Documentation on Applicat
 ---
 ### Add Files to Website
 
-Download the latest `COMET-Webservices-IIS-x.x.x.zip` file from [CDP4-COMET Webservice releases](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases)
+Download the latest `COMET-Webservices-IIS-x.x.x.zip` file from [CDP4-COMET Webservice releases](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/releases)
 
 >- Extract the files from the latest CDP4-COMET Webservice for IIS zipfile to the root folder of the website we defined in a previous step.
 
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-14.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-14.png">
 
 The end result should be that the root folder contains two `.config` files and a `Bin` folder
 
@@ -192,7 +192,7 @@ The end result should be that the root folder contains two `.config` files and a
 ---
 ### bin/config.json
 
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-15.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-15.png">
 
 In the Bin folder you can find a file `config.json.new`.
 This file contains the CDP4-COMET Webservices' application settings.
@@ -201,7 +201,7 @@ For that to be the case we need to **rename the file** to `config.json`.
 
 The reason for this manual step is that we do not want to overwrite the config.json settings during **updates**. In every CDP4-COMET-Webservices for IIS zip file, a new version of the `config.json.new` file can be found that can be used as a reference to update the `config.json` file.
 
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-16.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-16.png">
 
 ---
 <br/><br/>
@@ -216,7 +216,7 @@ Don't forget to save the file.
 ### web.config (and parent config files)
 > Please do not change the web.config file. The file gets overwritten on every update.
 
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-17.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-17.png">
 
 Changes to parent (web server) config files are necessary for the CDP4-COMET Webservice for IIS to execute correctly.
 
@@ -226,7 +226,7 @@ To make these changes, please open the Configuration Editor (right panel) at the
 <br/><br/>
 
 ---
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-18.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-18.png">
 
 On the WebServer level in IIS, certain config values are locked for changes in deeper hierarchycal configuration levels ([Microsoft Documentation on IIS config file hierarchy](https://docs.microsoft.com/en-us/iis/get-started/planning-your-iis-architecture/iis-7-and-iis-8-configuration-reference)).
 
@@ -252,9 +252,9 @@ Updating the CDP4-COMET Webservice for IIS works pretty much the same as install
 
 ### Update Website files
 
-Download the latest `COMET-Webservices-IIS-x.x.x.zip` file from [CDP4-COMET Webservice releases](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/releases)
+Download the latest `COMET-Webservices-IIS-x.x.x.zip` file from [CDP4-COMET Webservice releases](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/releases)
 
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-14.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-14.png">
 
 >- Extract the files from the latest CDP4-COMET Webservice for IIS zipfile to the root folder of the IIS Website.
 
@@ -268,7 +268,7 @@ The end result should be that the root folder contains two `.config` files and a
 ---
 ### bin/config.json
 
-<img src="https://raw.githubusercontent.com/wiki/RHEAGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-15.png">
+<img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/windows-2019/windows-2019-15.png">
 
 After the update, in the Bin folder you can find a file `config.json.new`.
 This file contains the latest version of the CDP4-COMET Webservices' application settings.

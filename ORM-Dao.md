@@ -15,7 +15,7 @@ For each class in the CDP4-COMET Data Model a corresponding `Dao` class is gener
 
 > The `IDao` interfaces are injected into the [[Service|CDP4WebServices.API-Service]] classes of the `CDP4WebServices.API` project using [Autofac](https://autofac.org/) property injection.
 
-The code snippets below show the generated [ElementDefinitionDao](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition/blob/master/CDP4Orm/AutoGenDao/ElementDefinitionDao.cs) class with an explanation of the structure of the class
+The code snippets below show the generated [ElementDefinitionDao](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/blob/master/CDP4Orm/AutoGenDao/ElementDefinitionDao.cs) class with an explanation of the structure of the class
 
 ### class definition
 
