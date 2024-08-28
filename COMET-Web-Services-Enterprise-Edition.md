@@ -6,6 +6,7 @@ The CDP4-COMET Web Serviceces are available in 2 flavors: The **Community Editio
 | ------------- |:-----------------:| :-----------------:|-------------|
 | ECSS-E-TM-10-25 Annex C.2 | x | x | Full implementation of the REST API defined by ECSS-E-TM-10-25 Annex C.2
 | ECSS-E-TM-10-25 Annex C.3 | x | x | Export selected Engineering Models to a ZIP archive
+| ECSS-E-TM-10-25 Annex C.3 | x | x | Seed a new server from a ZIP archive
 | Revision History | x | x | The COMET Services store for each transaction **who did what when**
 | Time Travel | x | x | Access a complete data set at specified moment in time
 | Database authentication | x | x | Basic Authentication using the COMET database for password matching
