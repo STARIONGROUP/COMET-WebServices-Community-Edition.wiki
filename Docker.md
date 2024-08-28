@@ -1,8 +1,57 @@
-## Docker Compose
+## Introduction
 
-### Introduction
+The easiest way to deploy the CDP4-COMET Web Services Community Edition is to make use of Docker and  Docker Compose. This is the case for both the deployment in a production environment and for development purposes.
 
-The easiest way to deploy the CDP4-COMET Web Services Community Edition is to make use of Docker Compose. This repository includes a handy script to run the webservices in a dockerized fashion. This is intended for development use. For docker compose installations of the webservices, including in production environments, refer to [CDP4-COMET-Docker-Compose](https://github.com/RHEAGROUP/CDP4-Docker-Compose) which uses the officially released images.
+## Docker Compose Deployment
+
+The easiest way to deploy the CDP4-COMET backend (WebServices, Database, MessageBroker) is to make use of Docker-Compose. We provide multiple Docker Compose files for deployment, development and testing:
+
+  - [Deployment](../blob/master/docker-compose.yml): deployment including PostgreSQL database, CDP4-COMET Application Server, RabbitMQ using volumes for storing data and logs. This compose file does not incldue a reverse proxy such as Nginx. Nginx (or other reverse proxy) should be installed to enable featuers such as SSL. The host machine can have Nginx installed and proxy  multiple docker-compose deployed CDP4-COMET servers.
+  - [Deployment with Nginx](../blob/master/docker-compose-nginx.yml): deployment including PostgreSQL database, CDP4-COMET Application Server, RabbitMQ using volumes for storing data and logs. This compose file also includes an Nginx reverse proxy.
+  - [Development](../blob/master/docker-compose-dev.yml): deployment used while developing the CDP4-COMET Application Server. This includes a PostgreSQL database and a RabbitMQ message broker. It uses volumes for storing data and logs.
+
+To deploy using docker compose make sure the docker engine and docker compose are installed on the host. Copy the [Deployment](../blob/master/docker-compose.yml) compose file and execute `docker compose`:
+
+```
+docker compose -f docker-compose.yml up -d
+```
+
+The [[configuration settings|Configuration]] stored in the `appsettings.json` file can be overwritten using Environment Variables in the compose file. Add an `environment` section to override a setting:
+
+```
+    environment:
+      - Kestrel__Endpoints__Http__Url=http://localhost:5001
+      - Midtier__UploadDirectory=uploads
+```
+
+Please note the double underscore notation to navigate to the nested configuration settings. In the example the port has been updated from `5000`to `5001` and the upload directory from `upload` to `uploads`.
+
+## Docker Deployment
+
+The [[Starion Group|https://www.stariongroup.eu]] maintains multiple docker images on [[Docker Hub|https://hub.docker.com/?namespace=stariongroup/]]. Two docker images are required:
+
+  * [[CDP4-COMET Database Community Edition|https://hub.docker.com/r/stariongroup/cdp4-database-community-edition]]
+  * [[CDP4-COMET Services Community Edition|https://hub.docker.com/r/stariongroup/comet-webservices-community-edition]]
+
+Perform the following steps to deploy using Docker
+
+```
+docker network create cdp4-comet
+
+docker pull stariongroup/cdp4-database-community-edition:3.4.0
+// Please be sure to update the default postgres admin users password {mysecretpassword} in the statement below with your own preferred password. You need this password for example to connect to the database using PgAdmin.
+docker run -p 5432:5432 -it -d --name cdp4-database-community-edition -e POSTGRES_PASSWORD={mysecretpassword} --net cdp4-comet stariongroup/cdp4-database-community-edition:3.4.0
+
+docker pull stariongroup/comet-webservices-community-edition:8.0.0
+docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4-comet stariongroup/comet-webservices-community-edition:8.0.0
+```
+
+Make use of Nginx or Apache to act as a reverse proxy using SSL. Forward port 443 to port 5000 and verify that the Web Services are running by navigating to https://your-host-name/SiteDirectory. The default username and password are `admin` and `pass`
+
+
+## Docker based development
+
+This repository includes a handy script to run the webservices in a dockerized fashion. This is intended for development use. For docker compose installations of the webservices, including in production environments, refer to [CDP4-COMET-Docker-Compose](https://github.com/STARIONGROUP/CDP4-Docker-Compose) which uses the officially released images.
 
 The script makes a release build of the source code, creates an image, pulls the latest database image and fires up the containers in a linked fashion.
 
@@ -12,7 +61,7 @@ MSBuild should be available through command line on your system. If you have Vis
 
 You can also have standalone msbuild installed if you dont have Visual Studio for ease of use from here: https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=BuildTools&rel=16 Make sure to install `.NET Desktop Build Tools` when presented with the choice.
 
-Add the tool installation path (e.g. `C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\MSBuild\Current\Bin`) to your PATH environmental variable, and restart your command line.
+Add the tool installation path (e.g. `C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\MSBuild\Current\Bin`) to your PATH environment variable, and restart your command line.
 
 ### Usage
 
@@ -34,30 +83,6 @@ Available commands:
 - `nginx` - builds the latest from solution and launches it behind an nginx container with basic setup. The services are accessible through `http://localhost:8088` and no longer through port `5000`.
 - `nginxdown` - stops and removes all containers in the nginx configuration.
 
-## Pure Docker Deployment
-
-The [[RHEA Group|https://www.rheagroup.com]] maintains multiple docker images on [[Docker Hub|https://hub.docker.com/u/rheagroup/]]. Two docker images are required:
-
-  * [[CDP4-COMET Database Community Edition|https://hub.docker.com/r/rheagroup/cdp4-database-community-edition/]]
-  * [[CDP4-COMET Services Community Edition|https://hub.docker.com/r/rheagroup/cdp4-services-community-edition/]]
-
-Release candidate images are hosted in the packages of this repository (https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/packages/265915).
-
-Perform the following steps to deploy:
-
-```
-docker network create cdp4
-
-docker pull rheagroup/cdp4-database-community-edition:2.0.0
-// Please be sure to update the default postgres admin users password {mysecretpassword} in the statement below with your own preferred password. You need this password for example to connect to the database using PgAdmin.
-docker run -p 5432:5432 -it -d --name cdp4-database-community-edition -e POSTGRES_PASSWORD={mysecretpassword} --net cdp4 rheagroup/cdp4-database-community-edition:2.0.0
-
-docker pull rheagroup/cdp4-services-community-edition:6.0.0
-docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4 rheagroup/cdp4-services-community-edition:6.0.0
-```
-
-Make use of Nginx or Apache to act as a reverse proxy using SSL. Forward port 443 to port 5000 and verify that the Web Services are running by navigating to https://your-host-name/SiteDirectory. The default username and password are `admin` and `pass`
-
 ### For Developers
 
 Runs only the database, webservices should be running alongside in e.g. Visual Studio
@@ -68,7 +93,7 @@ Runs only the database, webservices should be running alongside in e.g. Visual S
 
 ### For Testing
 
-Runs only the bare database, webservices should be running alongside in e.g. Visual Studio. To be used to execute [ecss-10-25-annexc-integration-tests](https://github.com/RHEAGROUP/ecss-10-25-annexc-integration-tests)
+Runs only the bare database, webservices should be running alongside in e.g. Visual Studio. To be used to execute [ecss-10-25-annexc-integration-tests](https://github.com/STARIONGROUP/ecss-10-25-annexc-integration-tests)
 
 - `devtest` - Spins up bare database only.
 - `devtestbg` - Same as `devtest` but the container is run in background mode.
@@ -78,4 +103,4 @@ To verify that the services are running navigate to `localhost:5000/SiteDirector
 
 ## Docker File
 
-The Dockerfile files for the CDP4 Services Community Edition are available in a dedicated [Github repository](https://github.com/RHEAGROUP/CDP4-Docker).
+The Dockerfile files for the CDP4 Services Community Edition are available in a dedicated [Github repository](https://github.com/STARIONGROUP/CDP4-Docker).
