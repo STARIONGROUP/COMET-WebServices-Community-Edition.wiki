@@ -4,6 +4,24 @@ The CDP4-COMET Webservices expose the following endpoints or routes:
 
 The ECSS-TM-10-25 JSON REST API is a particular flavor of REST. Two HTTP verbs are supported: **GET** and **POST**, _DELETE_, _PUT_ and _PATCH_ are not supported. GET requests are used to retrieve data. POST requests are used to create, update and delete data; multiple operations are supported in one POST request, allowing an API user to add, update and delete different objects with one request.
 
+## HTTP Headers
+
+A GET or POST request can include specific HTTP headers to communicate to the server what it expects the server to respond with. The following HEADERS can be used:
+
+  - `Accept`: The CDP4-COMET WebServices (as of Version 8.0.0) and the CDP4-COMET-SDK (as of version 24.0.0) support MessagePack serialization. The WebServices supports the following `Accept` headers:
+     - `application/json`: The response is a ECSS-E-TM-10-25 JSON response that is implemeted in the Json Serializer library
+     - `application/msgpack`: The response is a CDP4-COMET MessagePack response that is implemeted in the MessagePack Serializer library. Even though the content is encoded in MessagePack, it is 100% as the JSON content, albeit that the structure is a binary format which is more perfomant to serialize and deserialize.
+     - In case both are provided, the response will be returned as MessagePack.
+  - `Accept-CDP`: The CDP4-COMET Web Services are able to include or exclude the CDP4-COMET extenions in the response of a GET or POST request. HTTTP headers are used to communicate to the CDP4-COMET Web Services that the client supports CDP4-COMET concepts and which version is supported. If this header is missing, only ECSS-E-TM-10-25 is returned and no CDP4-COMET extensions are inlcuded.
+  - `User-Agent`: Communications to the CDP4-COMET Web Services what kind of client is making the request (browser, CDP4-COMET SDK, etc.). The CDP4-SDK has the following as value `CDP4 (ECSS-E-TM-10-25 Annex C.2) CDPServicesDal`
+  - `CDP4-Token`: A correlation token that CDP4-COMET uses internally to include in log statements to track how a GET or POST request is being processed.
+
+A response from the CDP4-COMET Web Services will always contain the following HTTP Headers:
+
+  - `CDP4-Server`: The header that is used to communicate the version of the server that is being used
+  - `CDP4-Common`: The header that specifies the version of the CDP4Common library that is being used
+  - `Content-Type`: The header that specifies the ECCS-E-TM-10-25 protocol and it's version. The CDP4-COMET Web Services return `application/json; ecss-e-tm-10-25; version=1.0.0` while a pure E-TM-10-25 implementation only returns `application/json`.
+
 ## GET requests
 
 In order to retrieve data from a server a GET request must be performed. A GET request is performed along the containment hierarchy specified by Annex A. Annex A provides two so-called `TopContainer` classes, the `SiteDirectory` and `EngineeringModel`. The GET requests can only be performed on either the `SiteDirectory` and `EngineeringModel` URI's. The subsequent parts of the URI follow the aggregate composition properties of Annex A. To GET a specific `Thing` the unique identifier, represented by the `{iid}` token, needs to be specified as well. The `{iid}` token must be a valid [UUID](http://www.ietf.org/rfc/rfc4122.txt) version 4.
