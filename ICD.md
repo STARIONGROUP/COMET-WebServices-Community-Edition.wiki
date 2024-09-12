@@ -10,7 +10,7 @@ A GET or POST request can include specific HTTP headers to communicate to the se
 
   - `Accept`: The CDP4-COMET WebServices (as of Version 8.0.0) and the CDP4-COMET-SDK (as of version 24.0.0) support MessagePack serialization. The WebServices supports the following `Accept` headers:
      - `application/json`: The response is a ECSS-E-TM-10-25 JSON response that is implemeted in the Json Serializer library
-     - `application/msgpack`: The response is a CDP4-COMET MessagePack response that is implemeted in the MessagePack Serializer library. Even though the content is encoded in MessagePack, it is 100% as the JSON content, albeit that the structure is a binary format which is more perfomant to serialize and deserialize.
+     - `application/msgpack`: The response is a CDP4-COMET MessagePack response that is implemeted in the MessagePack Serializer library. Even though the content is encoded in MessagePack, it is 100% as the JSON content, albeit that the structure is a binary format which is more performant to serialize and deserialize.
      - In case both are provided, the response will be returned as MessagePack.
   - `Accept-CDP`: The CDP4-COMET Web Services are able to include or exclude the CDP4-COMET extenions in the response of a GET or POST request. HTTTP headers are used to communicate to the CDP4-COMET Web Services that the client supports CDP4-COMET concepts and which version is supported. If this header is missing, only ECSS-E-TM-10-25 is returned and no CDP4-COMET extensions are inlcuded.
   - `User-Agent`: Communications to the CDP4-COMET Web Services what kind of client is making the request (browser, CDP4-COMET SDK, etc.). The CDP4-SDK has the following as value `CDP4 (ECSS-E-TM-10-25 Annex C.2) CDPServicesDal`
@@ -163,13 +163,11 @@ When an object with an ordered compound property is specified in the _delete par
 
 # CDP4-COMET Extensions
 
-## HTTP Headers
-
-> MORE INFORMATION COMING SOON
-
 ## MessagePack
 
-> MORE INFORMATION COMING SOON
+[MessagePack](https://msgpack.org/) is an efficient binary serialization format similar to JSON, but it's faster and smaller. The information contained in the MessagePack messages is exactly the same as the JSON format, only the encoding is different. The [CDP4-COMET-SDK](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition) contains a library that provides the MessagePack serializer and deserializer. The library is used by the CDP4-COMET-WebServices as well as by the end-user applications such as the Desktop app and Web application.
+
+The CDP4-COMET implementation depends on the open-source [MessagePack-CSharp](https://github.com/MessagePack-CSharp/MessagePack-CSharp) library.
 
 ## Root - Welcome Page
 
@@ -221,9 +219,21 @@ A Task object takes the following form:
 }
 ```
 
-## Seed and Import
+## Seed and Restore
 
-> More information coming soon
+A CDP4-COMET WebServices instance can be seeded from an [ECSS-E-TM-10-25 Annex C.3](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/wiki/Annex-C#json-exchange-file-format---c3). The data that may be in the server is replaced by the contents of the Annex C.3 file. The CDP4-COMET WebServices configuration needs to be updated to enable this feature. The Annex C.3 file is POSTed to the API using the following command:
+
+```
+curl --form file=@"Data.zip" http(s)://<hostname>/Data/Exchange
+```
+
+Once the server is seeded, the data can be restored to that state by executing the following HTTP request:
+
+```
+GET - http(s)://hostname:port/Data/Restore
+```
+
+> NOTE: This mechanism is used to seed or prime the server for executing the integration tests based on know data.
 
 ## Export
 
