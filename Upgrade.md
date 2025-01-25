@@ -8,7 +8,7 @@ After the COMET Server has been installed, it may be that new versions are [rele
 
   - Check whether your PostgreSQL setup is the latest supported version, currently this is version PostgreSQL version 16.x. Previous versions will still work, but we advise you to upgrade to the most recent version of PostgreSQL that CDP4-COMET supports.
   - Create a backup of your database using `pg_dumpall`; we hope you are doing this frequently
-  - Update the Docker-Compose file by updating the tag of the `comet_webservices` docker image `stariongroup/comet-webservices-community-edition:8.x.y`
+  - Update the Docker-Compose file by updating the tag of the `comet_webservices` docker image `stariongroup/comet-webservices-community-edition:9.x.y`
   - Restart the services using Docker-Compose
 
 > Note: The COMET Web Services will make any required updates to the database (schema changes) when it starts.
