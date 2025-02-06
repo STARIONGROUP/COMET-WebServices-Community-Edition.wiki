@@ -1,6 +1,6 @@
 ## Introduction
 
-The easiest way to deploy the CDP4-COMET Web Services Community Edition is to make use of Docker and  Docker Compose. This is the case for both the deployment in a production environment and for development purposes.
+The easiest way to deploy the CDP4-COMET Web Services Community Edition (inlcuding the CDP4-COMET database and CDP4-COMET web application) is to make use of Docker and  Docker Compose. This is the case for both the deployment in a production environment and for development purposes.
 
 > Please specify the tagged version of the docker image to use and refrain from using the `latest` tag. Especially for the database container. Major versions of PostgreSQL are **not** binary compatible. Upgrading to a newer major version requires upgrading the data as well. This can be achieved using a logical dump and restore or using the `pg_upgrade` command.
 
@@ -8,7 +8,7 @@ The easiest way to deploy the CDP4-COMET Web Services Community Edition is to ma
 
 The easiest way to deploy the CDP4-COMET backend (WebServices, Database, MessageBroker) is to make use of Docker-Compose. We provide multiple Docker Compose files for deployment, development and testing:
 
-  - [Deployment](../blob/master/docker-compose.yml): deployment including PostgreSQL database, CDP4-COMET Application Server, RabbitMQ using volumes for storing data and logs. This compose file does not incldue a reverse proxy such as Nginx. Nginx (or other reverse proxy) should be installed to enable featuers such as SSL. The host machine can have Nginx installed and proxy  multiple docker-compose deployed CDP4-COMET servers.
+  - [Deployment](../blob/master/docker-compose.yml): deployment to production, including PostgreSQL database, CDP4-COMET Application Server, RabbitMQ using volumes for storing data and logs. This compose file does not incldue a reverse proxy such as Nginx. Nginx (or other reverse proxy) should be installed to enable featuers such as SSL. The host machine can have Nginx installed and proxy  multiple docker-compose deployed CDP4-COMET servers.
   - [Deployment with Nginx](../blob/master/docker-compose-nginx.yml): deployment including PostgreSQL database, CDP4-COMET Application Server, RabbitMQ using volumes for storing data and logs. This compose file also includes an Nginx reverse proxy.
   - [Development](../blob/master/docker-compose-dev.yml): deployment used while developing the CDP4-COMET Application Server. This includes a PostgreSQL database and a RabbitMQ message broker. It uses volumes for storing data and logs.
 
@@ -32,6 +32,35 @@ Please note the double underscore notation to navigate to the nested configurati
 
 > MAKE SURE TO SETUP A BACKUP STRATEGY that suits your enviroment
 
+## Docker Compose Deployment - Air gapped system
+
+In case you intend to run CDP4-COMET on an air gapped system you will have to load the docker images onto the air gapped system. This can be achieved using the [docker save](https://docs.docker.com/reference/cli/docker/image/save/) and [docker load](https://docs.docker.com/reference/cli/docker/image/load/) commands.
+
+From a connected system execute the following commands to pull the images from docker hub and save them to a tar archive.
+
+```
+docker pull  stariongroup/cdp4-database-community-edition:4.0.0
+docker pull  stariongroup/comet-webservices-community-edition:9.0.0
+docker pull  stariongroup/comet-web-community-edition:web-5.5.1
+docker save -o cdp4-database-community-edition.4.0.0.tar stariongroup/cdp4-database-community-edition:4.0.0
+docker save -o comet-webservices-community-edition.9.0.0.tar stariongroup/comet-webservices-community-edition:9.0.0
+docker save -o comet-web-community-edition.web-5.5.1.tar stariongroup/comet-web-community-edition:web-5.5.1
+```
+
+Transfer the tar archives to the air gapped system and execute the following commands to load the images from the tar archives.
+
+```
+docker load -i cdp4-database-community-edition.4.0.0.tar
+docker load -i comet-webservices-community-edition.9.0.0.tar
+docker load -i comet-web-community-edition.web-5.5.1.tar
+```
+
+Once the images have been loaded you can use `docker` or `docker compose` to run them
+
+```
+docker compose -f docker-compose.yml up -d
+```
+
 ## Docker Deployment
 
 The [[Starion Group|https://www.stariongroup.eu]] maintains multiple docker images on [[Docker Hub|https://hub.docker.com/?namespace=stariongroup/]]. Two docker images are required:
@@ -44,12 +73,12 @@ Perform the following steps to deploy using Docker
 ```
 docker network create cdp4-comet
 
-docker pull stariongroup/cdp4-database-community-edition:3.4.0
+docker pull stariongroup/cdp4-database-community-edition:4.0.0
 // Please be sure to update the default postgres admin users password {mysecretpassword} in the statement below with your own preferred password. You need this password for example to connect to the database using PgAdmin.
-docker run -p 5432:5432 -it -d --name cdp4-database-community-edition -e POSTGRES_PASSWORD={mysecretpassword} --net cdp4-comet stariongroup/cdp4-database-community-edition:3.4.0
+docker run -p 5432:5432 -it -d --name cdp4-database-community-edition -e POSTGRES_PASSWORD={mysecretpassword} --net cdp4-comet stariongroup/cdp4-database-community-edition:4.0.0
 
-docker pull stariongroup/comet-webservices-community-edition:8.0.0
-docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4-comet stariongroup/comet-webservices-community-edition:8.0.0
+docker pull stariongroup/comet-webservices-community-edition:9.0.0
+docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4-comet stariongroup/comet-webservices-community-edition:9.0.0
 ```
 
 Make use of Nginx or Apache to act as a reverse proxy using SSL. Forward port 443 to port 5000 and verify that the Web Services are running by navigating to https://your-host-name/SiteDirectory. The default username and password are `admin` and `pass`
