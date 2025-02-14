@@ -12,6 +12,7 @@ The COMET-Webservices are configured using multiple configuration sections:
   - EmailService: This section is used to configure email services such that the CDP4-COMET WebServices can send out emails.
   - Defaults: Default settings for the CDP4-COMET WebServices
   - Changelog: Settings for recording changelogs and sending out email notifications
+  - Authentication: Settings for authentication scheme support
   - Health: Settings to configure the Health Endpoints
   - LongRunningTasks: Settings to configure long running tasks
   - Serilog: settings to configure logging (using [[Serilog|https://serilog.net/]])
@@ -69,6 +70,27 @@ A full example of the configuration file is presented below. Each secrion is exp
     "CollectChanges": false,
     "AllowEmailNotification": false
   },
+  "Authentication": {
+    "Basic": {
+      "IsEnabled": true
+    },
+    "LocalJwtBearer": {
+      "IsEnabled": true,
+      "ValidIssuer": "CDP4-COMET",
+      "ValidAudience": "localhost:5000",
+      "SymmetricSecurityKey": "replace_with_a_security_key",
+      "TokenExpirationMinutes": 150
+    },
+    "ExternalJwtBearer": {
+      "IsEnabled": false,
+      "ValidIssuer": "http://localhost:8080/realms/CDP4COMET",
+      "ValidAudience": "account",
+      "Authority": "http://localhost:8080/realms/CDP4COMET",
+      "IdentifierClaimName": "preferred_name",
+      "PersonIdentifierPropertyKind": "ShortName",
+      "ClientId": "cdp4-comet-server"
+    }
+  }
   "Health": {
     "RequireHost": []
   },
