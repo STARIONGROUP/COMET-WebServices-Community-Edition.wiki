@@ -354,3 +354,40 @@ The default configuration is the following:
   - IsEnabled: a value indicating whether the plugin is enabled. The default installation uses true
   - Name: A descriptive name of the plugin, this value should not be changed from "Basic Authentication"
   - Description: a description of the authentication plugin, this value should not be changed from "Provides basic password authentication against the Person retrieved from the database."
+
+### Authentication Scheme Configuration
+The WebServices supports multiple authentication scheme : `Basic`, `InternalJwtBearer` and `ExternalJwtBearer`.
+
+Each one can be enable via the `appsettings.json` file, or via environment variable in case of a docker deployment.
+
+Note that the `ExternalJwtBearer` is only available in the Enterprise Edition version of the WebServices.
+
+Here is example of the configuration file:
+
+```
+{
+  "Authentication": {
+    "Basic": {
+      "IsEnabled": true
+    },
+    "LocalJwtBearer": {
+      "IsEnabled": true,
+      "ValidIssuer": "CDP4-COMET",
+      "ValidAudience": "localhost:5000",
+      "SymmetricSecurityKey": "replace_with_a_security_key",
+      "TokenExpirationMinutes": 150
+    },
+    "ExternalJwtBearer": {
+      "IsEnabled": false,
+      "ValidIssuer": "http://localhost:8080/realms/CDP4COMET",
+      "ValidAudience": "account",
+      "Authority": "http://localhost:8080/realms/CDP4COMET",
+      "IdentifierClaimName": "preferred_name",
+      "PersonIdentifierPropertyKind": "ShortName",
+      "ClientId": "cdp4-comet-server"
+    }
+  }
+}
+```
+
+Warning: If the `ExternalJwtBearer` is enable, none of other Authentication Scheme can be enable.
