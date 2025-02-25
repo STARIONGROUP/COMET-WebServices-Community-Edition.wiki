@@ -9,6 +9,7 @@ The CDP4-COMET Web Serviceces are available in 2 flavors: The **Community Editio
 | ECSS-E-TM-10-25 Annex C.3 | x | x | Seed a new server from a ZIP archive
 | Revision History | x | x | The COMET Services store for each transaction **who did what when**
 | Time Travel | x | x | Access a complete data set at specified moment in time
-| Database authentication | x | x | Basic Authentication using the COMET database for password matching
+| Database authentication | x | x | Basic Authentication using the COMET database for password matching using both basic and JWT authentication
 | LDAP |  | x | Basic Authentication using LDAP for password matching
+| OIDC |  | x | OpenID Connect based authentication
 | Support |  | x | Support from the Concurrent Design & Engineering team, including training, certification, and first, second and third line support.
