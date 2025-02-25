@@ -1,6 +1,6 @@
 # Configuration
 
-The CDP4-COMET Web Services are configured using multiple json files. The main application is configured using the `appsettings.json` in the root of the application. The authentication providers are configured using their respective configuration files. The Community Edition provides support for CDP4-COMET Database authentication, the Enterprise Edition provides support for other authentication providers such as LDAP.
+The CDP4-COMET Web Services are configured using multiple json files. The main application is configured using the `appsettings.json` in the root of the application. The authentication providers are configured using their respective configuration files. The Community Edition provides support for CDP4-COMET Database authentication using both Basic and JWT authentication, the Enterprise Edition provides support for other authentication providers such as [[LDAP|LDAP-Authentication]] and [[OIDC|OpenID-Connect-Authentication]].
 
 ## Configuration Sections 
 
@@ -357,7 +357,7 @@ The [[Serilog|https://serilog.net/]] is used as logging library. The configurati
 
 ## Authentication Configuration
 
-The authentication configuration is placed in the same folder as the Authentication plugin. The Community Edition only supports CDP4-COMET Database Authentication. Multiple authentication plugins can be installed at the same time. The configuration files can be used to determine the rank (priority) in which authentication should occur. A typical scenario would be to use 1 LDAP server and as fallback the CDP4-COMET Database Authentication plugin.
+Next to the authentication settings in the `appsettings.json` file, each authentication plugin has its own configuration which is placed in a config file in the same folder as the authenticator. The Community Edition only supports CDP4-COMET Database Authentication using both the `Basic` and `InternalJwtBearer` schemes. Multiple authentication plugins can be installed at the same time. The configuration files can be used to determine the rank (priority) in which authentication should occur. A typical scenario would be to use 1 LDAP server and as fallback the CDP4-COMET Database Authentication plugin.
 
 The default configuration is the following:
 
@@ -378,11 +378,12 @@ The default configuration is the following:
   - Description: a description of the authentication plugin, this value should not be changed from "Provides basic password authentication against the Person retrieved from the database."
 
 ### Authentication Scheme Configuration
-The WebServices supports multiple authentication scheme : `Basic`, `InternalJwtBearer` and `ExternalJwtBearer`.
 
-Each one can be enable via the `appsettings.json` file, or via environment variable in case of a docker deployment.
+The CDP4-COMET WebServices support multiple authentication schemes : `Basic`, `InternalJwtBearer` and `ExternalJwtBearer`.
 
-Note that the `ExternalJwtBearer` is only available in the Enterprise Edition version of the WebServices.
+Each one can be enabled via the `appsettings.json` file, or via environment variable in case of a docker deployment.
+
+> The `ExternalJwtBearer` is only available in the Enterprise Edition version of the CDP4-COMET WebServices.
 
 Here is example of the configuration file:
 
@@ -412,4 +413,4 @@ Here is example of the configuration file:
 }
 ```
 
-Warning: If the `ExternalJwtBearer` is enable, none of other Authentication Scheme can be enable.
+> Warning: If the `ExternalJwtBearer` is enabled, the other Authentication Schemes cannot be enabled (Basic, LocalJwtBearer)
