@@ -1,4 +1,4 @@
-The Enterprise Edition of the WebServices provides _LDAP Authentication_ supports. This support delegates authentication to an LDAP server, but still requires to have _Person_ managed inside CDP4-COMET. It offloads password management to the LDAP server.
+As for the [[OpenID Connect Authentication]], the Enterprise Edition of the WebServices provides _LDAP Authentication_ supports. This support delegates authentication to an LDAP server, but still requires to have _Person_ managed inside CDP4-COMET. It offloads password management to the LDAP server.
 
 Here is an example of first steps to perform to start using the _LDAP Authentication_ plugin, inside a Docker environment.
 
