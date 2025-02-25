@@ -19,6 +19,7 @@
 1. [[Authentication and Authorization|Authentication-Authorization]]
     - [[Database Authentication]]
     - [[LDAP Authentication]]
+    - [[OpenID Connect Authentication]]
 1. [[Cyclic Cycles|Cyclic-Cycles]]
 1. [[Migrations]]
 
