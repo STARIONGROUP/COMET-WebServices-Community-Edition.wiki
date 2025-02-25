@@ -13,3 +13,5 @@ The CDP4-COMET Web Serviceces are available in 2 flavors: The **Community Editio
 | LDAP |  | x | Basic Authentication using LDAP for password matching
 | OIDC |  | x | OpenID Connect based authentication
 | Support |  | x | Support from the Concurrent Design & Engineering team, including training, certification, and first, second and third line support.
+
+Read more about the enterprise edition at https://www.stariongroup.eu/services-solutions/system-engineering/concurrent-design/cdp4-comet or contact us at info@stariongroup.eu for more information

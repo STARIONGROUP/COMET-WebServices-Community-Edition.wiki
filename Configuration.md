@@ -383,7 +383,7 @@ The CDP4-COMET WebServices support multiple authentication schemes : `Basic`, `I
 
 Each one can be enabled via the `appsettings.json` file, or via environment variable in case of a docker deployment.
 
-> The `ExternalJwtBearer` is only available in the Enterprise Edition version of the CDP4-COMET WebServices.
+> The `ExternalJwtBearer` is only available in the [[Enterprise Edition|COMET-Web-Services-Enterprise-Edition]] version of the CDP4-COMET WebServices.
 
 Here is example of the configuration file:
 
