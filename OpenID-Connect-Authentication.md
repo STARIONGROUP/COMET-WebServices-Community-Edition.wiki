@@ -114,3 +114,103 @@ Configure the "Authentication" configuration of the _appsettings.json_ file or v
     }
   }
 ```
+
+# Complete Docker Compose with Keycloak
+```
+version: '3.8'
+services:
+  
+  comet_db:
+    image: stariongroup/cdp4-database-community-edition:4.0.0
+    container_name: comet-db
+    shm_size: 2gb
+    restart: always
+    command: postgres -c max_locks_per_transaction=1024
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=pass
+    hostname: comet-db
+    networks:
+      comet:
+        aliases:
+          - comet-db
+    ports:
+      - '5432:5432'
+    expose:
+      - '5432'
+    volumes:
+      - comet-db-data:/var/lib/postgresql/data
+      - comet-db-logs:/logs
+  
+  comet_webservices:
+    image: stariongroup/comet-webservices-community-edition:latest
+    container_name: comet-webservices
+    shm_size: 512m
+    restart: always
+    hostname: comet-webservices
+    networks:
+      comet:
+        aliases:
+          - comet-webservices
+    depends_on:
+      - comet_db
+    ports:
+      - "5000:5000"
+    expose:
+      - '5000'
+    environment:
+      - Authentication_Basic_IsEnabled=false
+      - Authentication_LocalJwtBearer_IsEnabled=false
+      - Authentication_ExternalJwtBearer_IsEnabled=true
+      - Authentication_ExternalJwtBearer_ValidIssuer="http://keycloak:8080/realms/CDP4COMET"
+      - Authentication_ExternalJwtBearer_ValidAudience="account"
+      - Authentication_ExternalJwtBearer_Authority=""http://keycloak:8080/realms/CDP4COMET"
+      - Authentication_ExternalJwtBearer_IdentifierClaimName="preferred_username"
+      - Authentication_ExternalJwtBearer_PersonIdentifierPropertyKind="ShortName"
+      - Authentication_ExternalJwtBearer_ClientId="cdp4-comet-server"
+
+    volumes:
+      - comet-ws-logs:/app/logs
+      - comet-ws-storage:/app/storage
+      - comet-ws-uplaod:/app/upload
+      - ./CDP4ExternalAuthentication:/app/Authentication/CDP4ExternalAuthentication
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1.2
+    container_name: keycloak
+    hostname: keycloak
+    networks:
+      comet:
+        aliases:
+          - keycloak
+    ports:
+      - 8080:8080
+    environment:
+      - KC_BOOTSTRAP_ADMIN_USERNAME=admin
+      - KC_BOOTSTRAP_ADMIN_PASSWORD=admin
+    command: ["start-dev"]
+  
+  rabbitmq:
+    image: "rabbitmq:3-management"
+    container_name: rabbitmq
+    restart: always
+    ports:
+      - 15672:15672
+    networks:
+      - comet
+    volumes:
+      - 'rabbitmq_data:/data'
+
+networks:
+  comet:
+
+volumes:
+  comet-db-data:
+  comet-db-logs:
+  comet-ws-logs:
+  comet-ws-storage:
+  comet-ws-uplaod:
+  rabbitmq_data:
+```
+
+The mounted ./CDP4ExternalAuthenticationvolume contains Enterprise Edition DLLs and the config.json file provided with the Enterprise Edition
