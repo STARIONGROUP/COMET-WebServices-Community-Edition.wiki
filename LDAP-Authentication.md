@@ -4,7 +4,7 @@ The CDP4-COMET Enterprise Edition provides support for _LDAP Authentication_. Th
 
 In order to configure your own LDAP server as well as the CDP4-COMET Webservices, please follow the instructions below. We recommend hosting the CDP4-COMET Webservices using the provided Docker containers.
 
-> It is important to note that the users still need to be created in the CDP4-COMET server as well, since the CDP4-COMET Webservices take care of the authorization.
+> It is important to note that the users still need to be created in the CDP4-COMET server as well, since the CDP4-COMET Webservices take care of the authorization. In the exanple below, the CDP4-COMET username (also known as Person.Shortname) shall be equal to the LDAP uid. LDAP configurations may vary since multiple LDAP identifiers may be used to support authentication (i.e. `userId`, etc.)
 
 # Create Docker image
  ```
@@ -50,7 +50,7 @@ mail: user02@stariongroup.eu
 userPassword: {SSHA}sYjrNk2qc9UUyCwogJE7uA2S2yHriGCN
 ```
 
-Users password are equal to uid
+> Please not that the username in CDP4-COMET (also reffered to as Person.Shortname) must be equal to the LDAP uid. In this example the password (hashed using the SHA algorithm) is equal to the username (i.e. username = user01, password = user01)
 
 # Apply LDIF files
 
