@@ -259,6 +259,8 @@ In summary, the health services in the HealthModule are vital for maintaining th
 
 ## Login
 
+The login endpoint shall only be used in case any (internal or external) of the JWT authentication providers has been actived.
+
 | Method | endpoint                                        | Notes       |
 | ------ | ----------------------------------------------- | ----------- | 
 | POST   | http[s]://cdp4services-public.cdp4.org/login    | sends a POST request with user credentials to generate a JWT token, foreseen to be used for further queries. Only available if the _InternalJwtBearer_ authentication scheme is enabled |
@@ -272,6 +274,4 @@ Body of the request:
 }
 ```
 
-The response will contain the generated JWT Token
-
-
+The response will contain the generated JWT Token that can be used to gain access to the CDP4-COMET Webservices.
