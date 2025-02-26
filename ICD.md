@@ -259,7 +259,7 @@ In summary, the health services in the HealthModule are vital for maintaining th
 
 ## Login
 
-The login endpoint shall only be used in case any (internal or external) of the JWT authentication providers has been actived.
+> The login endpoint shall only be used in case the internal JWT authentication scheme is enabled.
 
 | Method | endpoint                                        | Notes       |
 | ------ | ----------------------------------------------- | ----------- | 
@@ -274,4 +274,6 @@ Body of the request:
 }
 ```
 
-The response will contain the generated JWT Token that can be used to gain access to the CDP4-COMET Webservices.
+The response will contain the generated JWT Token that can be used to gain access to the other CDP4-COMET Webservices.
+
+> In case the internal JWT authentication scheme is not enabled the response will be a `403 - Forbidden` and the user will not be authenticated. 
