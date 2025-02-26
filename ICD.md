@@ -255,4 +255,23 @@ In summary, the health services in the HealthModule are vital for maintaining th
 
 | Method | endpoint                                        | Notes       |
 | ------ | ----------------------------------------------- | ----------- | 
-| GET    | http[s]://cdp4services-public.cdp4.org/username | sends a GET request which requires (forces) authentication and resturns the username as a string
+| GET    | http[s]://cdp4services-public.cdp4.org/username | sends a GET request which requires (forces) authentication and returns the username as a string
+
+## Login
+
+| Method | endpoint                                        | Notes       |
+| ------ | ----------------------------------------------- | ----------- | 
+| POST   | http[s]://cdp4services-public.cdp4.org/login    | sends a POST request with user credentials to generate a JWT token, foreseen to be used for further queries. Only available if the _InternalJwtBearer_ authentication scheme is enabled |
+
+Body of the request: 
+
+```
+{
+    "UserName":"admin",
+    "Password": "pass"
+}
+```
+
+The response will contain the generated JWT Token
+
+
