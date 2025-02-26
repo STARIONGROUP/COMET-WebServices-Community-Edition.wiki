@@ -9,14 +9,14 @@ CDP4-COMET is a collaborative Model Based System Engineering suite of tools that
 You can find the desktop and web application in the following locations:
   - CDP4-COMET Integrated Modelling Environment: https://github.com/STARIONGROUP/COMET-IME-Community-Edition
   - CDP4-COMET Web Application: https://github.com/STARIONGROUP/COMET-WEB-Community-Edition
-  - User Manual: https://www.stariongroup.eu/document/cdp4-comet-manual/
+  - User Manual: https://www.stariongroup.eu/services-solutions/system-engineering/concurrent-design/cdp4-comet/
 
 # Architecture
 
 CDP4-COMET has a typical three tier architecture. The Web Services component is the application server that makes it possible to share data and perform concurrent and collaborative engineering. It exposes a [[REST API|ICD]] that supports reading and writing data – it is the “gate” to the central repository where concurrent design teams share information. The persistence layer stores all the data using a PostgreSQL relational database. The combination of the CDP4-COMET WebServices and CDP4-COMET database make up the back-end. The back-end provides access to the full history of all changes created to the data along the three axes: "who, what, when".
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/wiki/STARIONGROUP/CDP4-WebServices-Community-Edition/architecture.png" align="middle" width="500">
+    <img src="https://raw.githubusercontent.com/wiki/STARIONGROUP//COMET-WebServices-Community-Edition/architecture.png" align="middle" width="500">
 </p>
 
 # REST API
