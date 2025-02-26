@@ -280,6 +280,9 @@ The response will contain the generated JWT Token that can be used to gain acces
 
 ## Available Schemes
 
+The CDP4-COMET Webservices supports multiple authentication schemes. These can be enabled and disabled using the [[Configuration]]. The _auth/schemes_ route can be used to query which scheme is enabled to let a GUI, the [[CDP4-COMET IME|https://github.com/STARIONGROUP/COMET-IME-Community-Edition]] or [[CDP4-COMET Web App|https://github.com/STARIONGROUP/COMET-WEB-Community-Edition]]) adapt itself and use the correct login screen.
+
+
 | Method | endpoint                                        | Notes       |
 | ------ | ----------------------------------------------- | ----------- | 
 | GET    | http[s]://cdp4services-public.cdp4.org/auth/schemes| send a GET requests to get information about supported authentication scheme(s) by the CDP4-COMET Webservices.|
