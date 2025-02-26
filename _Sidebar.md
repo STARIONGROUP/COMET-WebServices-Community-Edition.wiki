@@ -18,7 +18,6 @@
 1. [[CDP4-ORM]]
     - [[ORM Dao|ORM-Dao]]
 1. [[Authentication and Authorization|Authentication-Authorization]]
-    - [[Database Authentication]]
     - [[LDAP Authentication]]
     - [[OpenID Connect Authentication]]
 1. [[Cyclic Cycles|Cyclic-Cycles]]
