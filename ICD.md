@@ -277,3 +277,20 @@ Body of the request:
 The response will contain the generated JWT Token that can be used to gain access to the other CDP4-COMET Webservices.
 
 > In case the internal JWT authentication scheme is not enabled the response will be a `403 - Forbidden` and the user will not be authenticated. 
+
+## Available Schemes
+
+| Method | endpoint                                        | Notes       |
+| ------ | ----------------------------------------------- | ----------- | 
+| GET    | http[s]://cdp4services-public.cdp4.org/auth/schemes| send a GET requests to get information about supported authentication scheme(s) by the CDP4-COMET Webservices.|
+
+Possible response:
+```
+{
+    "Schemes": ["ExternalJwtBearer"],
+    "Authority": "http://localhost:8080/realm/CDP4COMET",
+    "ClientId": "cdp4-client"
+}
+```
+
+> Note that possible values for _Schemes_ are Basic, InternalJwtBearer and ExternalJwtBearer
