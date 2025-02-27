@@ -291,6 +291,33 @@ Expected response:
 
 > In case the internal JWT authentication scheme is not enabled the response will be a `403 - Forbidden` and the user will not be authenticated. 
 
+## Refresh
+
+> The refresh endpoint shall only be used in case the internal JWT authentication scheme is enabled.
+
+| Method | endpoint                                        | Notes       |
+| ------ | ----------------------------------------------- | ----------- | 
+| POST   | http[s]://cdp4services-public.cdp4.org/refresh| sends a POST request with a refresh token, generated from a previous POST query to the login endpoint, to renew authentication token. Only available if the _InternalJwtBearer_ authentication scheme is enabled |
+
+Body of the request: 
+
+```
+"<refreshTokenValue>"
+```
+
+The response will contain the renewed JWT Token that can be used to gain access to the other CDP4-COMET Webservices.
+
+Expected response:
+
+```
+{
+   "accessToken": "<newAccessTokenValue>",
+   "refreshToken": "<newRefreshTokenValue>"
+}
+```
+
+> In case the internal JWT authentication scheme is not enabled the response will be a `403 - Forbidden`. 
+
 ## Available Schemes
 
 The CDP4-COMET Webservices supports multiple authentication schemes. These can be enabled and disabled using the [[Configuration]]. The _auth/schemes_ route can be used to query which scheme is enabled to let a GUI, the [[CDP4-COMET IME|https://github.com/STARIONGROUP/COMET-IME-Community-Edition]] or [[CDP4-COMET Web App|https://github.com/STARIONGROUP/COMET-WEB-Community-Edition]]) adapt itself and use the correct login screen.
