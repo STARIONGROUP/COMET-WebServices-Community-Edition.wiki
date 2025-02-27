@@ -79,7 +79,8 @@ A full example of the configuration file is presented below. Each secrion is exp
       "ValidIssuer": "CDP4-COMET",
       "ValidAudience": "localhost:5000",
       "SymmetricSecurityKey": "replace_with_a_security_key",
-      "TokenExpirationMinutes": 150
+      "TokenExpirationMinutes": 150,
+      "RefreshExpirationMinutes": 250
     },
     "ExternalJwtBearer": {
       "IsEnabled": false,
@@ -398,7 +399,8 @@ Here is example of the configuration file:
       "ValidIssuer": "CDP4-COMET",
       "ValidAudience": "localhost:5000",
       "SymmetricSecurityKey": "replace_with_a_security_key",
-      "TokenExpirationMinutes": 150
+      "TokenExpirationMinutes": 150,
+      "RefreshExpirationMinutes": 250
     },
     "ExternalJwtBearer": {
       "IsEnabled": false,
