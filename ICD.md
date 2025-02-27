@@ -280,6 +280,15 @@ Body of the request:
 
 The response will contain the generated JWT Token that can be used to gain access to the other CDP4-COMET Webservices.
 
+Expected response:
+
+```
+{
+   "accessToken": "<accessTokenValue>",
+   "refreshToken": "<refreshTokenValue>"
+}
+```
+
 > In case the internal JWT authentication scheme is not enabled the response will be a `403 - Forbidden` and the user will not be authenticated. 
 
 ## Available Schemes
