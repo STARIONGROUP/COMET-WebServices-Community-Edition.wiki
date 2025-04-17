@@ -14,7 +14,7 @@ This image can be pushed to a [private repository](https://www.sonatype.com/nexu
   1. Create a tag on GitHub
   1. `docker pull mcr.microsoft.com/dotnet/sdk:9.0`
   1. `docker pull mcr.microsoft.com/dotnet/aspnet:9.0`
-  1. `DOCKER_BUILDKIT=1 docker build -f Dockerfile -t stariongroup/comet-webservices-community-edition:9.0.0 .`
-  1. `docker push stariongroup/comet-webservices-community-edition:9.0.0`
+  1. `DOCKER_BUILDKIT=1 docker build -f Dockerfile -t stariongroup/comet-webservices-community-edition:9.1.1 .`
+  1. `docker push stariongroup/comet-webservices-community-edition:9.1.1`
   1. Create release notes on GitHub using the previously created tag
   1. Update the description on the Docker Hub page

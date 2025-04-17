@@ -40,11 +40,11 @@ From a connected system execute the following commands to pull the images from d
 
 ```
 docker pull  stariongroup/cdp4-database-community-edition:4.0.0
-docker pull  stariongroup/comet-webservices-community-edition:9.0.0
-docker pull  stariongroup/comet-web-community-edition:web-5.5.1
+docker pull  stariongroup/comet-webservices-community-edition:9.1.1
+docker pull  stariongroup/comet-web-community-edition:web-6.2.0
 docker save -o cdp4-database-community-edition.4.0.0.tar stariongroup/cdp4-database-community-edition:4.0.0
-docker save -o comet-webservices-community-edition.9.0.0.tar stariongroup/comet-webservices-community-edition:9.0.0
-docker save -o comet-web-community-edition.web-5.5.1.tar stariongroup/comet-web-community-edition:web-5.5.1
+docker save -o comet-webservices-community-edition.9.1.1.tar stariongroup/comet-webservices-community-edition:9.1.1
+docker save -o comet-web-community-edition.web-6.2.0.tar stariongroup/comet-web-community-edition:web-6.2.0
 ```
 
 Transfer the tar archives to the air gapped system and execute the following commands to load the images from the tar archives.
@@ -52,7 +52,7 @@ Transfer the tar archives to the air gapped system and execute the following com
 ```
 docker load -i cdp4-database-community-edition.4.0.0.tar
 docker load -i comet-webservices-community-edition.9.0.0.tar
-docker load -i comet-web-community-edition.web-5.5.1.tar
+docker load -i comet-web-community-edition.web-6.2.0.tar
 ```
 
 Once the images have been loaded you can use `docker` or `docker compose` to run them
@@ -78,7 +78,7 @@ docker pull stariongroup/cdp4-database-community-edition:4.0.0
 docker run -p 5432:5432 -it -d --name cdp4-database-community-edition -e POSTGRES_PASSWORD={mysecretpassword} --net cdp4-comet stariongroup/cdp4-database-community-edition:4.0.0
 
 docker pull stariongroup/comet-webservices-community-edition:9.0.0
-docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4-comet stariongroup/comet-webservices-community-edition:9.0.0
+docker run -p 5000:5000 -it -d --name cdp4-services-community-edition --net cdp4-comet stariongroup/comet-webservices-community-edition:9.1.1
 ```
 
 Make use of Nginx or Apache to act as a reverse proxy using SSL. Forward port 443 to port 5000 and verify that the Web Services are running by navigating to https://your-host-name/SiteDirectory. The default username and password are `admin` and `pass`
