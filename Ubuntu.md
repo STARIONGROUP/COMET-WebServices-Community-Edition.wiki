@@ -247,7 +247,8 @@ sudo service comet-web-services start
 To verify that the COMET Web Services are running and can connect to the COMET Web Server, perform a GET request using wget:
 
 ```
-wget --user=admin --password=pass http://127.0.0.1:5000/SiteDirectory
+wget --header="Authorization: Basic $(echo -n admin:pass | base64)" http://127.0.0.1:5000/SiteDirectory
+
 ```
 
 This will save the `SiteDirectory` object as a [[JSON|http://json.org]] file. You can inspect the contents of the file using `cat`.
