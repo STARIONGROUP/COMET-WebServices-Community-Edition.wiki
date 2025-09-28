@@ -1,6 +1,6 @@
 ## Development Environment
 
-The CDP4-COMET WebServices are developed using Visual Studio 2022. The COMET Webservices contain multiple projects that target `netstandard2.0` or `net9.0`.
+The CDP4-COMET WebServices are developed using Visual Studio 2022. The COMET Webservices contains multiple projects that all target `net9.0`.
 
 The following tools are used by the Starion development team:
 
