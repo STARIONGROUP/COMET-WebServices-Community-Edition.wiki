@@ -105,12 +105,12 @@ Configure the "Authentication" configuration of the _appsettings.json_ file or v
     },
     "ExternalJwtBearer": {
       "IsEnabled": true,
-      "ValidIssuer": "http://localhost:8080/realms/CDP4COMET",
-      "ValidAudience": "account",
-      "Authority": "http://localhost:8080/realms/CDP4COMET",
-      "IdentifierClaimName": "preferred_username",
-      "PersonIdentifierPropertyKind": "ShortName",
-      "ClientId": "cdp4-comet-server"
+      "ValidIssuer": http://localhost:8080/realms/CDP4COMET,
+      "ValidAudience": account,
+      "Authority": http://localhost:8080/realms/CDP4COMET,
+      "IdentifierClaimName": preferred_username,
+      "PersonIdentifierPropertyKind": ShortName,
+      "ClientId": cdp4-comet-server
     }
   }
 ```
@@ -162,12 +162,12 @@ services:
       - Authentication_Basic_IsEnabled=false
       - Authentication_LocalJwtBearer_IsEnabled=false
       - Authentication_ExternalJwtBearer_IsEnabled=true
-      - Authentication_ExternalJwtBearer_ValidIssuer="http://keycloak:8080/realms/CDP4COMET"
-      - Authentication_ExternalJwtBearer_ValidAudience="account"
-      - Authentication_ExternalJwtBearer_Authority=""http://keycloak:8080/realms/CDP4COMET"
-      - Authentication_ExternalJwtBearer_IdentifierClaimName="preferred_username"
-      - Authentication_ExternalJwtBearer_PersonIdentifierPropertyKind="ShortName"
-      - Authentication_ExternalJwtBearer_ClientId="cdp4-comet-server"
+      - Authentication_ExternalJwtBearer_ValidIssuer=http://keycloak:8080/realms/CDP4COMET
+      - Authentication_ExternalJwtBearer_ValidAudience=account
+      - Authentication_ExternalJwtBearer_Authority=http://keycloak:8080/realms/CDP4COMET
+      - Authentication_ExternalJwtBearer_IdentifierClaimName=preferred_username
+      - Authentication_ExternalJwtBearer_PersonIdentifierPropertyKind=ShortName
+      - Authentication_ExternalJwtBearer_ClientId=cdp4-comet-server
 
     volumes:
       - comet-ws-logs:/app/logs
