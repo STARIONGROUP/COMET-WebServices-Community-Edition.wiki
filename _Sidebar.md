@@ -20,6 +20,7 @@
     - [[LDAP Authentication]]
     - [[OpenID Connect Authentication]]
 1. [[Cyclic Cycles|Cyclic-Cycles]]
+1. [[CometServer]]
 1. [[Migrations]]
 
 ## Database Structure
