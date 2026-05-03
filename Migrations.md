@@ -1,17 +1,21 @@
 # Introduction
+
 The CDP4-COMET-Web Service has a migration engine that allows it to update the database with new sql scripts that are applied on top of the initial one. 
 The purpose of this page is to describe how it works and what the developer shall do to create other additional scripts to add features or fix bugs.
 
 # Runtime
+
 The system checks migrations at the startup of the Web server.
 It searches for migrations in the database ("SiteDirectory"."MigrationManagement") and runs migrations that are unknown.
 It updates the MigrationManagement table when migrating is finished, so we can be sure that a specific migration only runs once.
 
 # Scripts location and convention
+
 The scripts shall be added within the solution under **CDP4Orm.MigrationScript** as **Embedded resources**.
 The content of the file shall be compliant with postgresql version 9.6 and may or may not contain string that are replaced by the migration-script handler before execution (for instance the partition name).
 
 ## Script naming convention
+
 A specific naming schema is used for migration scripts. Hereafter is the regex describing what the system expects for the migration script name:
 
 `^(?<applicableDomain>[a-zA-Z]+)(_(?<migrationClass>[a-zA-Z]+))?_(?<date>\d{8})_(?<version>\d_\d_\d_\d)_(?<name>.*\.sql)$`
@@ -32,17 +36,19 @@ example:
 3)  is a script applied on all partitions and was included on version 8.0.0 of the web-service and is the first script of that version. The ThingAuditTableMigration handler takes care of executing that script.
 
 ## Migration-scripts Handlers
+
 ### GenericMigration
+
 The GenericMigration handler just takes the script and executes it after it has replaced potential "**SchemaName_Replace**" in the script by the actual partition name that the script is applied on.
 
 ### NonThingTableMigration
+
 This handler takes the script as input and applies it on all classes representing a 10-25 class (except for the top Thing table) within a partition. Besides the "**SchemaName_Replace**" that is replaced by the actual partition, "**TABLE_REPLACE**" is used by the handler so that it replaces that string pattern by the name of a table
 
 ### ThingAuditTableMigration
-This handler takes the script as input and applies it on all *_Audit tables for classes representing a 10-25 class within a partition. Besides the "**SchemaName_Replace**" that is replaced by the actual partition, "**TABLE_REPLACE**" is used by the handler so that it replaces that string pattern by the name of a table
 
+This handler takes the script as input and applies it on all *_Audit tables for classes representing a 10-25 class within a partition. Besides the "**SchemaName_Replace**" that is replaced by the actual partition, "**TABLE_REPLACE**" is used by the handler so that it replaces that string pattern by the name of a table
 
 ### Extra handler
 Any new handler may be created and shall derive from the MigrationBase class.
 If you require a new Handler that will handle updates on all classes representing a 10-25 class, you can derive the new class from ThingTableMigrationBase and override the abstract methods according to your needs.
-

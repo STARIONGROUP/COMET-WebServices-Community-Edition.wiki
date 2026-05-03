@@ -92,11 +92,10 @@ config.json
 # Complete Docker Compose with LDAP
 
 ```
-version: '3.8'
 services:
   
   comet_db:
-    image: stariongroup/cdp4-database-community-edition:4.0.0
+    image: stariongroup/cdp4-database-community-edition:4.2.0
     container_name: comet-db
     shm_size: 2gb
     restart: always
@@ -118,7 +117,7 @@ services:
       - comet-db-logs:/logs
   
   comet_webservices:
-    image: stariongroup/comet-webservices-community-edition:9.0.0
+    image: stariongroup/comet-webservices-community-edition:10.0.1
     container_name: comet-webservices
     shm_size: 512m
     restart: always
