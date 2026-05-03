@@ -6,7 +6,6 @@
 ## Deployment
 1. [[Configuration]]
 1. [[Docker]]
-1. [[Ubuntu]]
 1. [[Windows Server 2019|WindowsServer2019]]
 1. [[PostgreSQL Tuning|PostgreSQL_Tuning]]
 1. [[Restore default admin password]]
