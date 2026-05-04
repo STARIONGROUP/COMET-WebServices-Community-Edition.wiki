@@ -21,6 +21,9 @@
     - [[OpenID Connect Authentication]]
 1. [[Cyclic Cycles|Cyclic-Cycles]]
 1. [[CometServer]]
+    - [[Modules|CometServer-Modules]]
+    - [[Services|CometServer-Services]]
+    - [[SideEffects|CometServer-SideEffects]]
 1. [[Migrations]]
 
 ## Database Structure
