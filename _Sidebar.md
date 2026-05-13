@@ -11,6 +11,10 @@
 1. [[Restore default admin password]]
 1. [[Upgrade]]
 
+## Development Environment
+1. [[Development Experience|Development-Experience]]
+1. [[Docker Development Environment|Docker-Development]]
+
 ## Architecture
 1. [[Overview|architecture-overview]]
 1. [[CDP4-SDK]]
