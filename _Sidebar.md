@@ -8,6 +8,7 @@
 1. [[Docker]]
 1. [[Windows Server 2019|WindowsServer2019]]
 1. [[PostgreSQL Tuning|PostgreSQL_Tuning]]
+1. [[TLS to PostgreSQL|TLS-PostgreSQL]]
 1. [[Restore default admin password]]
 1. [[Upgrade]]
 

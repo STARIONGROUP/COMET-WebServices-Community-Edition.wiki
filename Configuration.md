@@ -7,7 +7,7 @@ The CDP4-COMET Web Services are configured using multiple json files. The main a
 The COMET-Webservices are configured using multiple configuration sections:
   - Kestrel: This section is used to configure the lightweight high-performance web server used to host the CDP4-COMET WebServices.
   - Midtier: The `Midtier` section is used to configure the application server.
-  - Backtier: The `Midtier` section is used to configure the connection to the PostgreSQL database.
+  - Backtier: The `Backtier` section is used to configure the connection to the PostgreSQL database, including TLS (see [[TLS to PostgreSQL|TLS-PostgreSQL]]).
   - MessageBroker: This section is used to configure the AMQP MessageBroker that is used to send messages to other systems for any kind of automation that needs to be realised outside of the CDP4-COMET WebServices.
   - EmailService: This section is used to configure email services such that the CDP4-COMET WebServices can send out emails.
   - Defaults: Default settings for the CDP4-COMET WebServices
@@ -49,7 +49,13 @@ A full example of the configuration file is presented below. Each secrion is exp
     "StatementTimeout": 180,
     "IsDbSeedEnabled": true,
     "IsDbRestoreEnabled": true,
-    "IsDbImportEnabled": false
+    "IsDbImportEnabled": false,
+    "SslMode": "Prefer",
+    "RootCertificate": "",
+    "ClientCertificate": "",
+    "ClientCertificateKey": "",
+    "ClientCertificatePassword": "",
+    "CheckCertificateRevocation": false
   },
   "MessageBroker": {
     "IsEnabled": false,
@@ -199,6 +205,14 @@ The `Backtier` section is used to configure the connection to the database
   - IsDbSeedEnabled: a value indicating whether the CDP4-COMET Services can be seed with an ECSS-E-TM-10-25A Annex C.3 file. This should only be used when setting up a new server and loading the data from an Annex C.3 file. **During production this value should be set to false.**
   - IsDbRestoreEnabled: a value indicating whether the CDP4-COMET Services can be restored. This is used during testing and development to quickly reset the content of the database. **During production this value should be set to false.**
   - IsDbImportEnabled: a value indicating whether the CDP4-COMET Services allow for importing data from an Annex C.3 file in combination with the [[SAT tool|https://github.com/STARIONGROUP/COMET-Server-Administration-Tool]].
+  - SslMode: whether and how the connection to PostgreSQL is encrypted and verified: `Disable`, `Allow`, `Prefer`, `Require`, `VerifyCA` or `VerifyFull`. The default is `Prefer` (encrypted when the server supports it, not verified). **For a database on another machine use `VerifyFull`.**
+  - RootCertificate: the path to the CA certificate (PEM or DER) used to verify the PostgreSQL server. When empty, `PGSSLROOTCERT`, the default `root.crt` and then the trust store of the operating system are used.
+  - ClientCertificate: optional client certificate (PEM, or PFX containing the key), only needed when PostgreSQL authenticates with certificates.
+  - ClientCertificateKey: the private key (PEM) of the client certificate, when it is not part of the `ClientCertificate` file.
+  - ClientCertificatePassword: the password of an encrypted private key or of a PFX file.
+  - CheckCertificateRevocation: a value indicating whether the revocation status of the server certificate is checked. The default is false.
+
+  > See [[TLS to PostgreSQL|TLS-PostgreSQL]] for how to configure TLS on both the WebServices and PostgreSQL, a Docker Compose example and the meaning of the related log messages.
 
 ```
 "Backtier": {
@@ -212,7 +226,13 @@ The `Backtier` section is used to configure the connection to the database
     "StatementTimeout": 180,
     "IsDbSeedEnabled": true,
     "IsDbRestoreEnabled": true,
-    "IsDbImportEnabled": false
+    "IsDbImportEnabled": false,
+    "SslMode": "Prefer",
+    "RootCertificate": "",
+    "ClientCertificate": "",
+    "ClientCertificateKey": "",
+    "ClientCertificatePassword": "",
+    "CheckCertificateRevocation": false
   }
 ```
 
