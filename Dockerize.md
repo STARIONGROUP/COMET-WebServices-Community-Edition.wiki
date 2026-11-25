@@ -12,6 +12,7 @@ This image can be pushed to a [private repository](https://www.sonatype.com/nexu
   1. Update the version number of the `CometServer` project and push to GitHub
   1. Verify that the integration test suite executed by the GitHub action passes. **If the tests fail FIX FIRST before you continue**
   1. Create a tag on GitHub
+  1. Build the image locally with `./docker-build-local.sh x.y.z` and verify it with `./docker-verify-tls.sh`, including the TLS connection to PostgreSQL and the integration test suite, as described in [Verify the local Docker container](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/wiki/Build#verify-the-local-docker-container). **If any check or test fails FIX FIRST before you continue**
   1. Build the image, attach the SBOM and provenance attestations, and push it to Docker Hub with the `latest` and version tags:
      ```
      ./docker-build-attested.sh x.y.z
