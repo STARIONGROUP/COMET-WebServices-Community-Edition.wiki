@@ -110,6 +110,14 @@ hostssl all  all  all  scram-sha-256
 
 For a test installation, a CA and a server certificate can be created with OpenSSL. The server certificate must be valid for the host name the WebServices connect to (`comet-db` in the examples). For production, use certificates from your organisation's CA.
 
+The repository contains a script that does this, [docker-create-test-certificates.sh](../blob/development/docker-create-test-certificates.sh). Run it from the root of the repository on Linux, macOS or in Git Bash on Windows. It writes the files below to `./certs`, gives the keys mode 600 and `ca.crt` mode 644, and refuses to overwrite existing certificates:
+
+```
+./docker-create-test-certificates.sh [host name, default comet-db] [days valid, default 365]
+```
+
+Without the script, the same can be done by hand:
+
 ```
 mkdir certs && cd certs
 openssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj "/CN=COMET Database CA" -keyout ca.key -out ca.crt
@@ -124,6 +132,18 @@ Keep `ca.key` out of the deployment: only `ca.crt` goes to the WebServices, and 
 ## Docker Compose example
 
 The example below runs PostgreSQL with TLS only, and WebServices that connect with `VerifyFull`. The `certs` folder is the one created above.
+
+The repository contains this example as [docker-compose-db-tls.yml](../blob/development/docker-compose-db-tls.yml), with a few more settings (a required `DB_POSTGRESPASSWORD`, and `WEBSERVICES_VERSION` and `WEBSERVICES_HOSTPORT` variables). From the root of the repository:
+
+```
+./docker-create-test-certificates.sh
+DB_POSTGRESPASSWORD=change-me docker compose -f docker-compose-db-tls.yml up -d
+docker compose -f docker-compose-db-tls.yml down
+```
+
+On Windows, `compose.bat dbtls` and `compose.bat dbtlsdown` do the same; `dbtls` first checks that `certs\server.key` exists.
+
+> **Create the certificates before the first start.** When the `certs` folder or `certs/ca.crt` does not exist, Docker creates empty folders in their place. On Linux, `docker-compose-db-tls.yml` prevents this with `create_host_path: false` and compose stops with `bind source path does not exist`. Docker Desktop (Windows, macOS) ignores that setting: it creates the folders, and the WebServices stop with `The file '/app/certs/db-ca.crt' ... does not exist`. Stop the containers, remove the `certs` folder and create the certificates; `docker-create-test-certificates.sh` detects these folders and says so.
 
 ```
 services:

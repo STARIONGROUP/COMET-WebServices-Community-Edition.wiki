@@ -18,6 +18,7 @@ The easiest way to deploy the CDP4-COMET backend (WebServices, Web application, 
 
   - [Deployment](../blob/master/docker-compose.yml): deployment to production, including PostgreSQL database, CDP4-COMET Application Server, RabbitMQ using volumes for storing data and logs. This compose file does not incldue a reverse proxy such as Nginx. Nginx (or other reverse proxy) should be installed to enable featuers such as SSL. The host machine can have Nginx installed and proxy  multiple docker-compose deployed CDP4-COMET servers.
   - [Deployment with Nginx](../blob/master/docker-compose-nginx.yml): deployment including PostgreSQL database, CDP4-COMET Application Server, RabbitMQ using volumes for storing data and logs. This compose file also includes an Nginx reverse proxy.
+  - [Deployment with TLS to PostgreSQL](../blob/development/docker-compose-db-tls.yml): PostgreSQL that only accepts encrypted connections, and the CDP4-COMET Application Server connecting with `Backtier:SslMode` `VerifyFull` (from version 11.0.0). See [[TLS to PostgreSQL|TLS-PostgreSQL]] for how to create the certificates and start it.
   
 
 > Make sure to tune your PostgreSQL database using the suggestions at [[PostgreSQL Tuning|PostgreSQL_Tuning]].
