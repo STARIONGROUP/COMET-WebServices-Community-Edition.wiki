@@ -75,8 +75,8 @@ Every `UPDATE` SQL statement creates a new audit record only if the audit_enable
 Every `UPDATE` SQL statement sets the validity (column validTo) of the most recently created existing audit record only if the audit_enabled setting in the transaction_info table is set to true.
 Every `DELETE` SQL statement creates a new audit record only if the audit_enabled setting in the transaction_info table is set to true.
 
-Audit tables are used by the `[ThingName]_Data()` database functions. 
-These database functions are able to retrieve data for a specific moment in time.
+Audit tables are used to read the data of a specific moment in time. 
+The SQL queries of the `Dao` classes of the [[CDP4-ORM]] then select the rows that were valid at that moment from the normal / cross table and from its audit table.
 
 Audit tables are defined for normal tables but also for cross tables.
 
@@ -119,7 +119,7 @@ A cache table contains the following data:
 - `Jsonb` -> The state of the Thing as Json data
 
 It is almost the same data as for a `[ThingName]_Revision` table, but in this case only the currently active version of the Thing is present in the table.
-In theory you can calculate the state of a non-abstract Thing using its `ValueTypeDictonary` data and its parent/generalization table's and cross tables' using the `[ThingName]_Data()` database Functions. That requires more database reads, thus slows down performance.
+The state of a non-abstract Thing can also be read from its normal table, its parent/generalization tables and its cross tables, by joining them. That requires more database reads, thus slows down performance.
 
 Only normal tables have `[ThingName]_cache` counterparts.
 

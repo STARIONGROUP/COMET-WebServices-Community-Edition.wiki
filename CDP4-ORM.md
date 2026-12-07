@@ -72,8 +72,8 @@ Queries DTOs of one type from a partition.
   - `transaction` : active `NpgsqlTransaction` provided by the service layer.
   - `partition` : PostgreSQL schema (see "Partitions" above).
   - `ids` : optional filter; if `null` or empty all rows are returned.
-  - `isCachedDtoReadEnabledAndInstant` : when `true`, reads from the JSONB `*_Cache` table (latest state only, fastest path). When `false`, reads through the per-class `*_View` view, which can return historical state via `instant`.
-  - `instant` : optional point-in-time. When supplied (and the cache path is not used), the read returns the state of the row as it was at that timestamp by joining the `*_Revision` audit tables. This is what powers historical queries from the [[REST API|ICD]].
+  - `isCachedDtoReadEnabledAndInstant` : when `true`, reads from the JSONB `*_Cache` table (latest state only, fastest path). When `false`, reads with a query that joins the table of the class with the tables of its superclasses and its cross tables, which can return historical state via `instant`.
+  - `instant` : optional point-in-time. When supplied (and the cache path is not used), the read returns the state of the row as it was at that timestamp by also selecting from the `*_Audit` tables. This is what powers historical queries from the [[REST API|ICD]].
 
 The full SQL of a representative read, including the `MapToDto` shape, is on [[ORM Dao|ORM-Dao]].
 

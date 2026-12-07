@@ -22,11 +22,11 @@ The CDP4-COMET Web Services soltuion contains the following projects:
 
 ## CometOrm
 
-The CometOrm project contains the classess and business logic that perform all [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) operations on the [[CDP4-COMET Database|Database]].
+The CometOrm project contains the classess and business logic that perform all [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) operations on the [[CDP4-COMET Database|Databases]].
 
 For each class in the CDP4-COMET Data Model a `Dao` class is generated. The `Dao` classess follow the inheritance of the classess in the CDP4-COMET Data Model. The generated `Dao` classes can be found in the _AutoGenDao_ folder.
 
-Each generated `Dao` class is responsible for performing the Read, Write, Update and Delete operation, where the Read operations are only available for **concrete** classes and not for **abstract** classes. The `Doa` classess map to tables in the [[CDP4-COMET Database|Database]] and basicaly map CDP4-COMET DTO's to tables and link-tables in the database.
+Each generated `Dao` class is responsible for performing the Read, Write, Update and Delete operation, where the Read operations are only available for **concrete** classes and not for **abstract** classes. The `Doa` classess map to tables in the [[CDP4-COMET Database|Databases]] and basicaly map CDP4-COMET DTO's to tables and link-tables in the database.
 
 The database design is such that for each class in the CDP4-COMET Data Model a table exists that is responsible for the persistence of the value and reference properties. This includes tables for **abstract** classes. Hence, for each write, update and delete operation the write, update and delete operation of the base class is invoked as well, concluding at the [ThingDao](https://github.com/STARIONGROUP/CDP4-WebServices-Community-Edition/blob/development/CDP4Orm/AutoGenDao/ThingDao.cs) class.
 
