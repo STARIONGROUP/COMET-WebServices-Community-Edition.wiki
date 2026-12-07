@@ -192,7 +192,72 @@ To support copy operations server side, the CDP4-COMET API also supports a `_cop
 }
 ```
 
-> MORE INFORMATION COMING SOON
+A copy operation makes the server copy an `ElementDefinition`, including what it contains, into an iteration. The source and the target may be the same iteration, two iterations of the same model or iterations of different models. The client does not have to read the source and POST every copied thing itself: one entry in `_copy` is enough. The POST is sent to the target iteration:
+
+```
+POST http[s]://cdp4services-public.cdp4.org/EngineeringModel/{id}/iteration/{id}
+```
+
+An entry in `_copy` takes the following form:
+
+```
+{
+  "_create": [],
+  "_update": [],
+  "_delete": [],
+  "_copy": [
+    {
+      "source": {
+        "thing": { "classKind": "ElementDefinition", "iid": "5ba0a5e8-6c4f-4e4a-9b7c-1b0a2b8d9e31" },
+        "topContainer": { "classKind": "EngineeringModel", "iid": "9ec982e4-ef72-4953-aa85-b158a95d8d56" },
+        "iterationId": "e163c5ad-f32b-4387-b805-f4b34600bc2c"
+      },
+      "target": {
+        "container": { "classKind": "Iteration", "iid": "b58ea73d-350d-4520-b9d9-a52c75ac2b5d" },
+        "topContainer": { "classKind": "EngineeringModel", "iid": "116f6253-89bb-47d4-aa24-d11d197e43c9" },
+        "iterationId": "b58ea73d-350d-4520-b9d9-a52c75ac2b5d"
+      },
+      "options": {
+        "copyKind": "Deep",
+        "keepValues": true,
+        "keepOwner": true
+      },
+      "activeOwner": "0e92edde-fdff-41db-9b1d-f2e484f12535"
+    }
+  ]
+}
+```
+
+| Property | Meaning |
+| -------- | ------- |
+| `source.thing` | the `ElementDefinition` to copy. Only an `ElementDefinition` can be copied |
+| `source.topContainer` | the `EngineeringModel` that contains the source |
+| `source.iterationId` | the iteration that contains the source |
+| `target.container` | the thing that will contain the copy: the target `Iteration` |
+| `target.topContainer` | the `EngineeringModel` that the copy is created in |
+| `target.iterationId` | the iteration that the copy is created in |
+| `options.copyKind` | `Deep` copies the element definition together with its parameter groups, parameters, parameter overrides, parameter subscriptions and element usages. `Shallow` copies only the element definition |
+| `options.keepValues` | `true` copies the values of the parameters, parameter overrides and parameter subscriptions. Otherwise the copies start with default values |
+| `options.keepOwner` | `true` keeps the owner of the copied things. `false` makes `activeOwner` the owner. When it is left out, the owner is not changed |
+| `activeOwner` | the `DomainOfExpertise` that owns the copied things when `keepOwner` is `false`, or when the original owner is not an active domain of the target model. Usually this is the domain the user has selected in the target iteration |
+
+The property names are not case sensitive. The values of `classKind` and `copyKind` are written as text, such as `"ElementDefinition"` or `"Deep"`, not as numbers.
+
+The server handles a copy operation as follows:
+
+  - Every copied thing gets a new `iid`.
+  - The `referencedElement` of the copied element definition is emptied.
+  - When the copy goes to another model, categories that are not defined in the reference data libraries of the target iteration are removed from the copy.
+  - When the copy goes to another iteration, the element definitions that the copied element usages refer to are copied as well, because they do not exist in the target iteration.
+  - The copy operations are carried out after the `_delete`, `_create` and `_update` operations of the same POST, in the same transaction. When a copy fails, nothing of the POST is stored.
+
+A copy operation is refused when:
+
+  - one of the `iid`s of `source.thing`, `source.topContainer`, `target.container` or `target.topContainer` is missing
+  - `keepOwner` is `false` and there is no `activeOwner`
+  - `source.thing` is not an `ElementDefinition`
+  - `source.topContainer` or `target.topContainer` is not an `EngineeringModel`
+  - the target model, target iteration or target container cannot be found
 
 ## Long Running Tasks
 
@@ -263,7 +328,39 @@ GET - http(s)://hostname:port/Data/Restore
 
 ## Export
 
-> More information coming soon
+One or more engineering models can be exported to an [ECSS-E-TM-10-25 Annex C.3](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/wiki/Annex-C#json-exchange-file-format---c3) zip file. The export is enabled with `Midtier:IsExportEnabled`, and the zip file is created in the `Midtier:ExportDirectory`, as documented in the [[Configuration]]. The file is deleted from that directory once it has been sent.
+
+| Method | endpoint                                                      | Notes       |
+| ------ | ------------------------------------------------------------- | ----------- | 
+| POST   | http[s]://cdp4services-public.cdp4.org/export                 | returns an Annex C.3 zip file with the requested engineering models | 
+| POST   | http[s]://cdp4services-public.cdp4.org/export?includeFileData=true | also adds the content of the files in the file stores of the requested engineering models | 
+
+The route requires authentication. The body of the POST is a JSON array with the `iid`s of the `EngineeringModelSetup`s of the models to export:
+
+```
+curl -u <username>:<password> \
+     -H "Content-Type: application/json" \
+     -d '["116f6253-89bb-47d4-aa24-d11d197e43c9", "9ec982e4-ef72-4953-aa85-b158a95d8d56"]' \
+     -o export.zip \
+     "http(s)://<hostname>/export?includeFileData=true"
+```
+
+The `Accept-CDP` header sets the version of the data model that the file is written in, see [[HTTP Headers|ICD#http-headers]].
+
+The zip file contains:
+
+  - the header of the exchange file, with the user who made the export as author
+  - the `SiteDirectory`, reduced to what the exported models need: their `EngineeringModelSetup`s, the persons that take part in them, the person roles and participant roles of those persons, the domains of expertise and the site reference data libraries the models use
+  - the site and model reference data libraries
+  - each exported `EngineeringModel` with all its iterations
+  - with `includeFileData=true`, the content of the files, stored as `EngineeringModels/{iid of the model}/FileRevisions/{content hash}`
+
+When a model uses organizational participation, the data is filtered the same way as for a GET of the user who makes the export. The zip file is not protected by a password.
+
+The response is the zip file, as `application/octet-stream`, with status 200. The request fails with:
+
+  - status 403, when the export is not enabled on the server
+  - status 500, when the array is empty, when the user has no access to one of the requested models, or when another query parameter than `includeFileData` is used. The response then contains the reason as text.
 
 ## Health
 
