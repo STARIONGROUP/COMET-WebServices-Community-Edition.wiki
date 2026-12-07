@@ -196,15 +196,29 @@ To support copy operations server side, the CDP4-COMET API also supports a `_cop
 
 ## Long Running Tasks
 
-CDP4-COMET supports long running tasks. These are tasks or operations that are executed in the background and do not return a result. Each POST operation to either `/SiteDirectory/{id}` or `/EnginereeringModel{id}/Iteration/{id}` in the REST API can become a long running task when its execution time exceeds the configurable maximum time a POST operation is allowed to execute. This can be configured by setting the `LongRunningTasks:RetentionTime` as documented in the [[Configuration]]. When a task becomes a long running task it is pushed to the background and the caller no longer has to wait for it to complete, the Task object is returned as a JSON object.
+CDP4-COMET supports long running tasks: a POST that takes longer than the client is willing to wait continues in the background. The client asks for this with the `waitTime` query parameter, a whole number of seconds, on a POST to either `/SiteDirectory/{id}` or `/EngineeringModel/{id}/iteration/{id}`:
 
-A user can request or cancel their initiated Tasks by quering the REST API:
+```
+POST http[s]://cdp4services-public.cdp4.org/EngineeringModel/{id}/iteration/{id}?waitTime=30
+```
+
+  - When the POST finishes within the wait time, the response is the normal result of the POST: the changed things, or the error.
+  - When it does not, the response is a `Task` object with `statusKind` PROCESSING, as JSON. The work continues in the background, and the client polls `/tasks/{id}` until the `statusKind` is SUCCEEDED or FAILED. A SUCCEEDED task carries the `revision` as which the POST has been committed. A FAILED task carries the `error`, and nothing has been stored.
+  - Without a `waitTime`, or with a `waitTime` of 0, a POST is never pushed to the background: the client waits until it has finished.
+
+A multipart POST (a file upload) may have a `waitTime` as well.
+
+A client that sends a `waitTime` must also expect a `Task` object with `statusKind` SUCCEEDED as the response to the POST itself. This happens when the POST has been committed, but the things to respond with could not be read afterwards. The POST must not be sent again; the client reads the changes with a GET. A POST without a `waitTime` is answered in that case with status 500 and the header `CDP-Error-Tag: #POST_COMMITTED`.
+
+A user reads the status of their tasks by querying the REST API. The routes require authentication, and a user only gets their own tasks:
 
 | Method | endpoint                                           | Notes       |
 | ------ | -------------------------------------------------- | ----------- | 
-| GET    | http[s]://cdp4services-public.cdp4.org/tasks       | returns a list of all running tasks for the current user | 
-| GET    | http[s]://cdp4services-public.cdp4.org/tasks/{id}  | returns the specified tasks for the current user | 
-| POST   | http[s]://cdp4services-public.cdp4.org/tasks/{id}  | cancels the specified tasks for the current user | 
+| GET    | http[s]://cdp4services-public.cdp4.org/tasks       | returns the tasks of the current user: the running ones, and the finished ones until their retention time has passed | 
+| GET    | http[s]://cdp4services-public.cdp4.org/tasks/{id}  | returns the specified task of the current user. A task that does not exist, or that belongs to another user, is answered with status 403 | 
+| POST   | http[s]://cdp4services-public.cdp4.org/tasks/{id}  | meant to cancel the specified task. Cancelling is not implemented: the route answers with status 501 | 
+
+A finished task stays available for the time that is set with `LongRunningTasks:RetentionTime`, as documented in the [[Configuration]]. A task that is still running is not removed.
 
 A Task object takes the following form:
 
@@ -213,7 +227,7 @@ A Task object takes the following form:
     "id": "5217e1a4-a261-4dbe-8ce6-62910a443481",
     "requestToken": "token-string",
     "actor": "14c06d9c-9b42-417f-a438-c23ebd9a2199",
-    "statusKind": "PROCESSING",
+    "statusKind": 0,
     "duration": 60,
     "startedAt": "2024-08-27T14:45:00Z",
     "finishedAt": null,
@@ -222,6 +236,14 @@ A Task object takes the following form:
     "error": null
 }
 ```
+
+The `statusKind` is serialized as a number:
+
+| statusKind | Meaning    |
+| ---------- | ---------- |
+| 0          | PROCESSING |
+| 1          | SUCCEEDED  |
+| 2          | FAILED     |
 
 ## Seed and Restore
 

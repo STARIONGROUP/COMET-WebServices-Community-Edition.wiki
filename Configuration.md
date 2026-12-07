@@ -312,13 +312,15 @@ The health services provide essential monitoring and management capabilities for
 
 ### LongRunningTasks
 
-CDP4-COMET supports long running tasks. These are tasks or operations that are executed in the background and do not return a typical ECSS-E-TM-10-25 result but a `Task` object.
+CDP4-COMET supports long running tasks. A POST that takes longer than the client is willing to wait continues in the background, and the client gets a `Task` object instead of the typical ECSS-E-TM-10-25 result. See the section Long Running Tasks of the [[REST API - ICD|ICD]].
 
-  - RetentionTime: the amount of time in seconds before a POST message becomes a long running task that is pushed to the background.
+  - RetentionTime: the time in seconds that a task stays available on `/tasks` after it has finished. A task that is still running is not removed. The default is 3600, the maximum is 86400 (one day).
+
+The time after which a POST is pushed to the background is not a setting: the client passes it with each POST as the `waitTime` query parameter.
 
 ```
 "LongRunningTasks": {
-    "RetentionTime": 3600,
+    "RetentionTime": 3600
   }
 ```
 
