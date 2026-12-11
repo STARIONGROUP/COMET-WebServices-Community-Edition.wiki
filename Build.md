@@ -18,7 +18,7 @@ The CDP4-COMET Web Services are released as a Docker image. The release process,
   1. Make sure the version number is incremented according to [SEMVER](https://semver.org/). The version is set in `Directory.Build.props` (`<Version>`).
   1. Verify correctness of fixes using the [[Integration Test Suite]].
   1. Build the Docker image locally and verify it, including the TLS connection to PostgreSQL, as described in [Verify the local Docker container](#verify-the-local-docker-container). **If any check or test fails FIX FIRST before you continue**
-  1. Tag, build and push the image, and create the GitHub release, as described in [Releasing a new Docker image](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/wiki/Dockerize#releasing-a-new-docker-image). The title of the release is `Version MAJOR.MINOR.PATCH`, and its notes follow the [release notes template](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/wiki/Dockerize#release-notes-template).
+  1. Push the version tag, which builds, tests and publishes the image, and create the GitHub release, as described in [Releasing a new Docker image](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/wiki/Dockerize#releasing-a-new-docker-image). The title of the release is `Version MAJOR.MINOR.PATCH`, and its notes follow the [release notes template](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/wiki/Dockerize#release-notes-template).
   1. Update any installation documentation on the Wiki to reflect version changes and potential updated installation instructions ([[Docker]], [[Configuration]], [[Upgrade]]).
 
 ## Verify the local Docker container
