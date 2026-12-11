@@ -1,6 +1,6 @@
 ## Development Environment
 
-The CDP4-COMET WebServices are developed using Visual Studio 2022. The COMET Webservices contains multiple projects that all target `net9.0`.
+The CDP4-COMET WebServices are developed using Visual Studio 2022. The COMET Webservices contains multiple projects that all target `net10.0`.
 
 The following tools are used by the Starion development team:
 
@@ -23,7 +23,7 @@ The CDP4-COMET Web Services are released as a Docker image. The release process,
 
 ## Verify the local Docker container
 
-Before a release is made, and before the image is pushed to Docker Hub, the locally built Docker image must be run and verified. The CI workflows do not cover this: `CodeQuality.yml` checks the TLS connection to PostgreSQL only for the API started with `dotnet run`, and `docker-integration-tests.yml` tests the Docker image without TLS.
+Before a release is made, and before the version tag is pushed (which publishes the image), the locally built Docker image must be run and verified. The CI workflows do not cover this: `CodeQuality.yml` checks the TLS connection to PostgreSQL only for the API started with `dotnet run`, and `docker-integration-tests.yml`, which the release workflow `release-image.yml` uses as well, tests the Docker image without TLS.
 
 The verification uses two scripts in the root of the repository, `docker-build-local.sh` and `docker-verify-tls.sh`, and the [ecss-10-25-annexc-integration-tests](https://github.com/STARIONGROUP/ecss-10-25-annexc-integration-tests) repository checked out next to this repository. Run the scripts from a Linux command line, or from Git Bash on Windows. Docker must be running.
 
@@ -75,4 +75,4 @@ docker rm -f comet-api comet-db && docker volume rm comet-db-tls
 
 `docker-verify-tls.sh` also removes the containers of a previous run when it starts. Because the database is in RAM, every run starts with a freshly seeded database.
 
-Only after these steps pass, build and push the attested image with `./docker-build-attested.sh x.y.z`, as described on the [[Dockerize]] page.
+Only after these steps pass, push the version tag, which builds, tests and publishes the image, as described on the [[Dockerize]] page.

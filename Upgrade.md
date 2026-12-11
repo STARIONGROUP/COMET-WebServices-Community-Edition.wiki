@@ -13,6 +13,8 @@ Two upgrade scenarios are covered:
 
 Use this procedure for any release where the comet_db image stays on the same PostgreSQL major version (for example webservices `10.0.0` → `10.0.1`, both running on the `cdp4-database-community-edition:4.x` image family).
 
+> A release that is made for a .NET security release is installed with this procedure as well. The .NET runtime is part of the image, so the fix is only applied by moving to the new image. The [[release notes|https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/releases]] state the .NET runtime version of a release and whether it contains a .NET security release; see [[Docker]].
+
   1. Create a backup:
      ```
      docker compose exec -T comet_db pg_dumpall -U postgres > comet-db-backup.sql

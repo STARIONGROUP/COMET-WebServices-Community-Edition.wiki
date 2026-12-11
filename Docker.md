@@ -12,6 +12,18 @@ The easiest way to deploy the CDP4-COMET Web Services Community Edition (inlcudi
 
 > MAKE SURE TO SETUP A BACKUP STRATEGY that suits your enviroment
 
+### Image registries, .NET runtime and security releases
+
+The image of the CDP4-COMET Web Services is published on Docker Hub (`stariongroup/comet-webservices-community-edition`). Releases after 11.0.0-RC3 are published on the GitHub Container Registry as well (`ghcr.io/stariongroup/comet-webservices-community-edition`): both registries hold the same image, with the same digest. These releases carry a signed build provenance attestation, which proves that the image was built by the release workflow of the repository:
+
+```
+gh attestation verify oci://ghcr.io/stariongroup/comet-webservices-community-edition:x.y.z --owner STARIONGROUP
+```
+
+The tag `latest` is only moved by a release without a pre-release suffix: a release candidate (for example `11.0.0-RC4`) can only be pulled by its version.
+
+The image contains the .NET runtime, so a .NET security fix reaches a deployment only through a new image. A new version of the CDP4-COMET Web Services is released for a .NET security release, even when nothing else changed. The [[release notes|https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/releases]] of these releases state the .NET runtime version and the base image of the release, and whether it contains a .NET security release. The running server logs its runtime at startup (`Runtime: .NET 10.0.16 on Alpine Linux v3.25 (linux-musl-x64)`). See [[Upgrade]] for how to move to a new image, and [[Dockerize]] for the release process.
+
 ## Docker Compose Deployment
 
 The easiest way to deploy the CDP4-COMET backend (WebServices, Web application, Database, MessageBroker) is to make use of Docker-Compose. We provide multiple Docker Compose files for deployment:
@@ -52,7 +64,7 @@ docker pull  stariongroup/cdp4-database-community-edition:4.2.0
 docker pull  stariongroup/comet-webservices-community-edition:10.0.1
 docker pull  stariongroup/comet-web-community-edition:web-7.0.0
 docker save -o cdp4-database-community-edition.4.2.0.tar stariongroup/cdp4-database-community-edition:4.2.0
-docker save -o comet-webservices-community-edition.10.0.1.tar stariongroup/comet-webservices-community-edition:9.1.1
+docker save -o comet-webservices-community-edition.10.0.1.tar stariongroup/comet-webservices-community-edition:10.0.1
 docker save -o comet-web-community-edition.web-7.0.0.tar stariongroup/comet-web-community-edition:web-7.0.0
 ```
 

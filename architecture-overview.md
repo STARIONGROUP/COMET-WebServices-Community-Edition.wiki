@@ -38,7 +38,7 @@ The structure of the ORM Dao classess is further explained [[here|ORM-Dao]].
 
 ## CometServer
 
-The `CometServer` project contains the application code and business logic to implement ECSS-E-TM-10-25 Annex C and the CDP4-COMET extensions. The `CometServer` is developed using [ASP.NET Core 8.0](https://learn.microsoft.com/en-us/aspnet/core/?view=aspnetcore-8.01) and a lightweight routing library called [Carter](https://github.com/CarterCommunity/Carter).
+The `CometServer` project contains the application code and business logic to implement ECSS-E-TM-10-25 Annex C and the CDP4-COMET extensions. The `CometServer` is developed using [ASP.NET Core 10.0](https://learn.microsoft.com/en-us/aspnet/core/?view=aspnetcore-10.0) and a lightweight routing library called [Carter](https://github.com/CarterCommunity/Carter).
 
 ## CometAuthentication
 

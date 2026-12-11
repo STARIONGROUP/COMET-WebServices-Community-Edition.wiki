@@ -1,4 +1,4 @@
-> THIS PAGE IS OUTDATED AND WILL BE UPDATED SOON TO REFLECT THE INSTRUCTIONS FOR VERSION 8.x.y INSTRUCTIONS. PLEASE USE DOCKER INSTEAD.
+> THIS PAGE IS OUTDATED. It describes the installation of the .NET Framework version of the CDP4-COMET Web Services on IIS. The current releases are published as a Docker image only and have no IIS zip file. PLEASE USE [[Docker]] INSTEAD.
 
 # Windows Server 2019 Installation Guide
 

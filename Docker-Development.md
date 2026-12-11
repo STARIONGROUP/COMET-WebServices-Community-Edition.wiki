@@ -15,7 +15,7 @@ Add the tool installation path (e.g. `C:\Program Files (x86)\Microsoft Visual St
 To compose the containers use the provided `compose.bat` file in a cmd environment like so:
 
 ```
-C:\path\to\CDP4-WebServices-Community-Edition>compose.bat [command]
+C:\path\to\COMET-WebServices-Community-Edition>compose.bat [command]
 ```
 
 Available commands:
@@ -26,9 +26,11 @@ Available commands:
 - `up` - runs containers without rebuilding them.
 - `down` - stops and removes the containers. Volume information is not lost.
 - `reboot` - performs the `down` and `up` commands in sequence.
-- `rebuild` - performs the `down` and `rebuild` commands in sequence.
+- `rebuild` - performs the `down` command, builds the solution again and runs the containers with rebuilt images.
 - `nginx` - builds the latest from solution and launches it behind an nginx container with basic setup. The services are accessible through `http://localhost:8088` and no longer through port `5000`.
 - `nginxdown` - stops and removes all containers in the nginx configuration.
+- `dbtls` - runs the released webservices image with a PostgreSQL that only accepts TLS connections (`docker-compose-db-tls.yml`). Create the certificates first with `docker-create-test-certificates.sh`, see [[TLS to PostgreSQL|TLS-PostgreSQL]].
+- `dbtlsdown` - stops and removes the containers of the `dbtls` configuration.
 
 ### For Developers
 

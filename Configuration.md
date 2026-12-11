@@ -156,7 +156,7 @@ A full example of the configuration file is presented below. Each secrion is exp
 
 ### Kestrel
 
-The [[Kestrel|https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel?view=aspnetcore-8.0]] configuration follows the format presribed by aspnetcore and microsoft. The part that is required by CDP4-COMET is to specify what the endpoint is that the web server should listen on for any incoming HTTP requests. In the example the protocal, hostname and port are specified. In this case `http` is specified, we typically use a reverse proxy to handle encryption using SSL. Our preferred solution for this is Nginx.
+The [[Kestrel|https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel?view=aspnetcore-10.0]] configuration follows the format presribed by aspnetcore and microsoft. The part that is required by CDP4-COMET is to specify what the endpoint is that the web server should listen on for any incoming HTTP requests. In the example the protocal, hostname and port are specified. In this case `http` is specified, we typically use a reverse proxy to handle encryption using SSL. Our preferred solution for this is Nginx.
 
 ```
 "Kestrel": {

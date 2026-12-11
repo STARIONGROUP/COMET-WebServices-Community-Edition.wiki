@@ -1,6 +1,6 @@
 # Introduction
 
-The CDP4-COMET Webservices and database are available as Docker images. This page describes how to create the Docker images locally. To deploy these images refer to the [[Docker]] page. For complete documentation on Docker itself, please refer to the [official docs](https://docs.docker.com/)
+The CDP4-COMET Webservices and database are available as Docker images. This page describes how a Docker image is released, what is done for a .NET security release, and how to build an image locally. To deploy these images refer to the [[Docker]] page. For complete documentation on Docker itself, please refer to the [official docs](https://docs.docker.com/)
 
 > These docs are written for developers that have access to the Starion Group account on Docker Hub. However, if you don't have such an account you can still use these steps to build, tag and push to your own private docker repository.
 
@@ -84,7 +84,7 @@ Microsoft publishes .NET servicing releases on the second Tuesday of the month (
   1. When there is one, it opens a pull request to `development` titled `[Bump]: Bump dotnet/aspnet from <old> to <new>`, on the branch `docker-base-image/aspnet-<new>`. The description states the .NET runtime version, a link to its release notes, and **`Security release: true`, `false` or `unknown`**. `unknown` means that Microsoft had not yet published the release metadata when the workflow ran: look it up in the release notes.
   1. It builds an image from that branch, runs the integration test suite against it, and reports the result as the `Docker image integration tests` status and in a comment on the pull request.
   1. A tag that has been proposed before, in an open or a closed pull request, is not proposed again.
-  1. Dependabot (`.github/dependabot.yml`) opens pull requests for the NuGet packages, with the .NET packages (`Microsoft.*` and `System.*`) grouped into one pull request. It does not update the Docker base image.
+  1. Dependabot (`.github/dependabot.yml`) opens pull requests for the NuGet packages, with the .NET packages (`Microsoft.*` and `System.*`) grouped into one pull request, and for the GitHub Actions that the workflows use. It does not update the Docker base image.
 
 ## What stays manual
 
