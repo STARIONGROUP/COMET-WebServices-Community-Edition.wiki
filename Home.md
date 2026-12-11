@@ -2,7 +2,7 @@
 
 The CDP4-COMET is the [[Starion Group|https://www.stariongroup.eu]] Concurrent Design Solution that allows a team of engineers to perform Concurrent Design. Concurrent Design is a methodology that is applied to the design of complex multidisciplinary systems. Concurrent Design is a design approach in which all design disciplines and stakeholders are brought together to create an integrated design in a collaborative way of working. CDP4-COMET is used to collaboratively work on the design of a sytem. The design information is shared by means of a central repository that is the **single-source-of-truth**. The CDP4-COMET Web Services function as the **single-source-of-truth** where all the relevant design information is stored and shared between the stakeholders.
 
-> The releases of the CDP4-COMET Web Services can be found [[here|https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/releases]] 
+> The releases of the CDP4-COMET Web Services can be found [[here|https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition/releases]]. How a release is made, and when a new image is released for a .NET security release, is described on the [[Dockerize]] page.
 
 ### ECSS-E-TM-10-25A
 
